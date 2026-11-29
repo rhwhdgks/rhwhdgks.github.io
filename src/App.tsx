@@ -498,7 +498,7 @@ export function App() {
               ['list', '공고'],
               ['calendar', '캘린더'],
               ['my-progress', '내 지원'],
-              ['cheatsheet', '자소서 치트시트'],
+              ['cheatsheet', '자소서·면접'],
             ] as const).map(([mode, label]) => (
               <button key={mode} type="button" aria-current={viewMode === mode ? 'page' : undefined}
                 onClick={() => setViewMode(mode)}>{label}</button>
@@ -547,7 +547,6 @@ export function App() {
       )}
 
       <main className="site-shell flex-1 w-full py-6 sm:py-10 space-y-5">
-        {/* "자소서 치트시트" 뷰일 때는 전용 치트시트 저장소 렌더링 */}
         {viewMode === 'cheatsheet' ? (
           <ResumeCheatsheetView />
         ) : viewMode === 'my-progress' ? (

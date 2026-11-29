@@ -48,17 +48,17 @@ type SectionKey = 'pitch30' | 'pitch2min' | 'motivation' | 'summary' | 'risks' |
 type ViewLevel = 'pitch30' | 'pitch2min' | 'detail' | 'qa' | 'activity';
 
 const VIEW_LEVELS: { id: ViewLevel; label: string; hint: string }[] = [
-  { id: 'pitch30', label: '30초 요약', hint: '면접 첫 프로젝트 소개용 (125~155자)' },
+  { id: 'pitch30', label: '30초 요약', hint: '면접에서 프로젝트를 짧게 소개할 때' },
   { id: 'pitch2min', label: '2분 설명', hint: '상황 → 구현 → 어려움 → 결과' },
-  { id: 'detail', label: '상세 4단계', hint: '포트폴리오·자소서·꼬리질문 전체' },
-  { id: 'qa', label: '꼬리질문 Q&A', hint: '설계 선택·한계 방어·심화 질의 연습' },
+  { id: 'detail', label: '프로젝트 상세', hint: '포트폴리오·자소서·꼬리질문 전체' },
+  { id: 'qa', label: '예상 질문', hint: '설계 선택·검증 범위·추가 질문 연습' },
   { id: 'activity', label: '지원서 경험란', hint: '학내외활동 양식: 활동구분 · 기관 및 조직명 · 활동기간 · 상세 내용' },
 ];
 
 const QA_KIND_META: Record<InterviewQA['kind'], { label: string; badgeClass: string }> = {
   tradeoff: { label: '설계 선택', badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-  defense: { label: '한계 방어', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' },
-  deepdive: { label: '심화 질의', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
+  defense: { label: '검증 범위', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' },
+  deepdive: { label: '추가 질문', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
 };
 
 const charCount = (text: string) => ({ withSpace: text.length, noSpace: text.replace(/\s/g, '').length });
@@ -253,7 +253,7 @@ export const ResumeCheatsheetView: React.FC = () => {
               </p>
             ) : (
               <p className="text-slate-400 text-xs italic pl-0 sm:pl-1">
-                소리 내어 답변해 본 뒤 우측 [답변 보기]를 눌러 핵심 논리와 수치를 확인하세요.
+                답변을 연습한 뒤 ‘답변 보기’를 눌러 확인하세요.
               </p>
             )}
           </div>
@@ -289,7 +289,7 @@ export const ResumeCheatsheetView: React.FC = () => {
       <section className="border-b border-slate-200 pb-5">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">자소서 치트시트</h1>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">자소서·면접</h1>
             <p className="mt-2 text-sm text-slate-600">
               프로젝트 {PROJECTS_STRUCTURED.length}개 · 최종 정리 {CHEATSHEET_UPDATED_AT}
             </p>
@@ -422,7 +422,7 @@ export const ResumeCheatsheetView: React.FC = () => {
             >
               <span className="tabular-nums text-slate-500">{idx + 1}.</span>
               {track && track.order.indexOf(p.id) < track.mainCount && (
-                <span className="text-indigo-800 text-[10px] font-semibold">주력</span>
+                <span className="text-indigo-800 text-[10px] font-semibold">추천</span>
               )}
               <span>{p.shortTitle}</span>
             </button>
@@ -435,7 +435,7 @@ export const ResumeCheatsheetView: React.FC = () => {
         <div className="flex items-start gap-2.5 px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
           <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong className="mr-1.5">{track.label} 포트폴리오 구성 가이드:</strong>
+            <strong className="mr-1.5">{track.label} 지원 시 참고할 사례</strong>
             {track.storyline}
           </p>
         </div>
@@ -496,7 +496,7 @@ export const ResumeCheatsheetView: React.FC = () => {
                             : 'bg-slate-100 text-slate-600 border-slate-200'
                         }`}
                       >
-                        {isMainForTrack ? '포트폴리오 주력' : '보조 · 추가질의'}
+                        {isMainForTrack ? '추천 사례' : '참고 사례'}
                       </span>
                     )}
                     <h3 className="text-base sm:text-lg font-bold text-slate-900">{p.title}</h3>
@@ -614,7 +614,7 @@ export const ResumeCheatsheetView: React.FC = () => {
                 </div>
               )}
 
-              {/* 꼬리질문 Q&A 연습 모드 */}
+              {/* 예상 질문 연습 모드 */}
               {viewLevel === 'qa' && (
                 <div className="p-5 sm:p-6 border-t border-slate-100 bg-white text-sm">
                   <div className="p-4 rounded-xl bg-indigo-50/30 border border-indigo-100 space-y-3">
@@ -718,11 +718,11 @@ export const ResumeCheatsheetView: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* 포트폴리오 작성 가이드: 1줄 요약 + 추천 시각자료 */}
+                  {/* 포트폴리오에 넣을 내용: 1줄 요약 + 추천 시각자료 */}
                   <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-2">
                     <div className="flex items-center gap-1.5 font-bold text-emerald-950 text-xs sm:text-sm">
                       <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>포트폴리오 작성 가이드</span>
+                      <span>포트폴리오에 넣을 내용</span>
                       {renderCopy(p.portfolio.headline, `copy-${p.id}-headline`, '1줄 요약만 복사')}
                     </div>
                     <p className="text-slate-900 font-semibold leading-relaxed pl-5">{p.portfolio.headline}</p>

@@ -1,5 +1,5 @@
 // src/data/resumeProjects.ts → docs/PORTFOLIO_RESUME_CHEATSHEET.md
-// 화면(자소서 치트시트 탭)과 마스터 문서가 같은 데이터에서 나오도록 생성합니다.
+// 화면(자소서·면접 탭)과 마스터 문서가 같은 데이터에서 나오도록 생성합니다.
 // 실행: npm run cheatsheet:md
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -19,7 +19,7 @@ const projectComps = (p) => [...new Set([...p.risksAndSolutions.flatMap((r) => r
 const byId = Object.fromEntries(PROJECTS_STRUCTURED.map((p) => [p.id, p]));
 
 const lines = [
-  '# 🎯 자소서·면접 프로젝트별 핵심 정리 (고종한 / rhwhdgks)',
+  '# 자소서·면접 프로젝트 정리 (고종한 / rhwhdgks)',
   '> **소속:** 고려대학교 컴퓨터학과 / 금융 연합 학회 **Find-A**  ',
   '> **핵심 스택:** Python, SQL, pandas, NumPy, PyTorch, FastAPI, MariaDB, Linux, TypeScript  ',
   '> **포맷:** [계기] ➔ [요약] ➔ [위험상황 및 해결한 방법(원인 → 해결 → 결과)] ➔ [한계]  ',
@@ -36,7 +36,7 @@ const lines = [
     `### ${t.label} — ${t.desc}`,
     '',
     `- 핵심 역량: ${compLabels(t.competencies)}`,
-    `- 포트폴리오 스토리라인: ${t.storyline}`,
+    `- 지원 시 참고할 사례: ${t.storyline}`,
     ...t.order.map((id, i) => {
       const tier = i < t.mainCount ? '주력' : '보조';
       return `${i + 1}. **[${tier}]** ${byId[id].shortTitle} — ${byId[id].trackFocus[t.id]}`;
@@ -123,8 +123,8 @@ PROJECTS_STRUCTURED.forEach((p, i) => {
     lines.push('');
   });
   lines.push('### 4. 한계 (Limitations)', '', ...p.limitations.map((l) => `- ${l}`), '');
-  const qaKindLabel = { tradeoff: '설계 선택', defense: '한계 방어', deepdive: '심화 질의' };
-  lines.push('### 5. 예상 꼬리질문 & 방어 답변 (Q&A)', '');
+  const qaKindLabel = { tradeoff: '설계 선택', defense: '검증 범위', deepdive: '추가 질문' };
+  lines.push('### 5. 예상 후속 질문과 답변', '');
   p.interviewQA.forEach((qa, qi) => {
     lines.push(`**Q${qi + 1} [${qaKindLabel[qa.kind]}]: ${qa.q}**`, '', `- ➔ A: ${qa.a}`, '');
   });
