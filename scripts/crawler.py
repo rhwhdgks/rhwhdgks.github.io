@@ -966,6 +966,21 @@ def _group_deadline(raw: str) -> Optional[str]:
     return f"{y:04d}-{mo:02d}-{d:02d}"
 
 
+# 제목 앞 [..]가 회사명이 아니라 전형·고용 형태인 경우 (예: "[인턴] 2027년 안랩 상반기 체험형 인턴 모집")
+GENERIC_BRACKET_RE = re.compile(
+    r"^(인턴|인턴십|신입|신입사원|경력|경력직|신입/경력|공채|공개채용|수시|수시채용|상시|상시채용|채용|모집|체험형|채용연계형|"
+    r"전환형|정규직|계약직|마감임박|긴급|채용중|NEW|HOT)$",
+    re.I,
+)
+
+
+def _bracket_company(title: str, default_company: str) -> str:
+    m = re.match(r"^\s*\[([^\]]+)\]", title)
+    if not m or GENERIC_BRACKET_RE.match(m.group(1).strip()):
+        return default_company
+    return m.group(1).strip()
+
+
 def _group_item(item_id: str, title: str, company: str, url: str, deadline: Optional[str], career: str,
                 fields: List[str], location: str = "") -> Optional[Dict[str, Any]]:
     """그룹사 공고 공통 판정: 신입·인턴 + (개발·데이터 직무 또는 금융 계열사 또는 IT 계열사 공채)"""
@@ -1072,8 +1087,7 @@ def _kt_jobs() -> List[Dict[str, Any]]:
     items: List[Dict[str, Any]] = []
     for row in payload.get("data") or []:
         title = str(row.get("recruitNoticeName") or "")
-        m = re.match(r"^\s*\[([^\]]+)\]", title)
-        company = m.group(1).strip() if m else "KT"
+        company = _bracket_company(title, "KT")
         item = _group_item(
             f"kt-{row.get('recruitNoticeSn')}", title, company, str(row.get("recruitNoticeUrl") or "https://recruit.kt.com/careers"),
             _group_deadline(str(row.get("receiveEndDatetime") or "")), str(row.get("recruitClassName") or ""),
@@ -1137,7 +1151,7 @@ RECRUITER_GROUP_SITES = {
     "ktng": "KT&G", "taekwang": "태광", "seah": "세아", "e1": "E1", "kumhotire": "금호타이어", "nexentire": "넥센타이어",
     "jejuair": "제주항공", "koreaaero": "KAI", "ligdna": "LIG D&A", "ahnlab": "안랩", "celltrion": "셀트리온",
     "yuhan": "유한양행", "hanmi": "한미약품", "ckd": "종근당", "daewoong": "대웅", "orion": "오리온", "bgf": "BGF",
-    "maeil": "매일유업", "fnf": "F&F", "webzen": "웹젠", "com2us": "컴투스",
+    "maeil": "매일유업", "fnf": "F&F", "webzen": "웹젠",
     "hi": "현대해상", "kbinsure": "KB손해보험",
 }
 # recruiter.co.kr 구버전(app/jobnotice) 사이트를 쓰는 그룹 계열사
@@ -1167,9 +1181,8 @@ def _recruiter_group_jobs(sub: str, default_company: str) -> List[Dict[str, Any]
             classification = str(pos.get("classificationCode") or "")
             if re.search(r"기간제|생산|계약", classification):
                 continue
-            m = re.match(r"^\s*\[([^\]]+)\]", title)
             item = _group_item(
-                f"recruiter-{sub}-{pos.get('positionSn')}", title, m.group(1).strip() if m else default_company,
+                f"recruiter-{sub}-{pos.get('positionSn')}", title, _bracket_company(title, default_company),
                 f"https://{sub}.recruiter.co.kr/career/jobs/{pos.get('positionSn')}",
                 _group_deadline(str(pos.get("endDateTime") or "")),
                 RECRUITER_GROUP_CAREER.get(str(pos.get("careerType") or ""), "") + f" {classification}",
@@ -1200,14 +1213,13 @@ def _recruiter_group_appsite_jobs(sub: str, default_company: str) -> List[Dict[s
         if not sn or notice.get("receiptState") not in ("접수중", "접수예정"):
             continue
         title = str(notice.get("jobnoticeName") or "")
-        m = re.match(r"^\s*\[([^\]]+)\]", title)
         deadline = None
         try:
             deadline = datetime.datetime.fromtimestamp(int(notice["applyEndDate"]["time"]) / 1000.0, tz=KST).strftime("%Y-%m-%d")
         except Exception:
             pass
         item = _group_item(
-            f"recruiter-{sub}-{sn}", title, m.group(1).strip() if m else default_company,
+            f"recruiter-{sub}-{sn}", title, _bracket_company(title, default_company),
             f"https://{sub}.recruiter.co.kr/app/jobnotice/view?systemKindCode={notice.get('systemKindCode') or 'MRS2'}&jobnoticeSn={sn}",
             deadline, str(notice.get("recruitClassName") or ""), [],
         )

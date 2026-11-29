@@ -33,11 +33,47 @@ import { ResumeCheatsheetView } from './components/ResumeCheatsheetView';
 import { FINANCE_GROUPS, FinanceGroup, matchesFinanceGroup } from './utils/financeGroup';
 import { createDismissMatcher, makeDismissKey } from './utils/dismissMatch';
 import { isStudentEligible } from './utils/studentFilter';
+import { getInternType, INTERN_TYPES, INTERN_TYPE_META, InternType } from './utils/internType';
 
 const BOOKMARK_STORAGE_KEY = 'career_radar_bookmarks_v1';
 const PROGRESS_STORAGE_KEY = 'career_radar_progress_v1';
 const DISMISSED_STORAGE_KEY = 'career_radar_dismissed_v1';
 const STUDENT_ONLY_STORAGE_KEY = 'career_radar_student_only_v1';
+
+type InternFilter = 'all' | InternType;
+const INTERN_FILTER_CATEGORIES: CategoryType[] = ['all', 'intern', 'kofia'];
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+/** 목록용 짧은 마감 표기 */
+const shortDdayLabel = (status: string, label: string) =>
+  status === 'today' ? '오늘 마감' : status === 'always' ? '상시' : label;
+
+/** 2026-12-04 → 12.04 (금) */
+const formatDeadline = (iso: string) => {
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return iso;
+  const day = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay();
+  return `${m[2]}.${m[3]} (${WEEKDAYS[day]})`;
+};
+
+/** 제목 앞 [회사명]이 위 줄 회사명과 같으면 지워 중복을 줄인다 */
+const normalizeOrg = (s: string) => s.replace(/\(주\)|㈜|주식회사|\s/g, '').toLowerCase();
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const displayOrg = (org: string) => org.replace(/^\s*(주식회사|\(주\)|㈜)\s*|\s*(\(주\)|㈜|주식회사)\s*$/g, '').trim() || org;
+const displayTitle = (item: OpportunityItem) => {
+  const org = displayOrg(item.organization || '');
+  const m = item.title.match(/^\s*\[([^\]]+)\]\s*(.+)$/);
+  if (m) {
+    const bracket = normalizeOrg(m[1]);
+    const norm = normalizeOrg(org);
+    return bracket && norm && (bracket === norm || norm.includes(bracket) || bracket.includes(norm)) ? m[2] : item.title;
+  }
+  if (org.length >= 2) {
+    const lead = item.title.match(new RegExp(`^\\s*${escapeRe(org)}\\s*(\\(주\\)|㈜)?\\s+(.{6,})$`));
+    if (lead) return lead[2];
+  }
+  return item.title;
+};
 
 const POPULAR_KEYWORDS = [
   '인턴',
@@ -67,6 +103,7 @@ export function App() {
   const [hideClosed, setHideClosed] = useState<boolean>(true);
   const [onlyUrgent, setOnlyUrgent] = useState<boolean>(false);
   const [onlyBookmarked, setOnlyBookmarked] = useState<boolean>(false);
+  const [internFilter, setInternFilter] = useState<InternFilter>('all');
   const [studentOnly, setStudentOnly] = useState<boolean>(() => {
     try {
       return localStorage.getItem(STUDENT_ONLY_STORAGE_KEY) !== 'false';
@@ -182,12 +219,36 @@ export function App() {
   }, [data, isDismissed]);
 
   // 재학 중 지원 가능한 비연계 인턴 · 해커톤/공모전만 보기 필터
+  // 채용연계형만 볼 때는 재학 필터를 적용하지 않음 (재학 필터가 채용연계형을 제외하기 때문)
+  const showInternFilter = INTERN_FILTER_CATEGORIES.includes(selectedCategory);
+  const studentFilterActive = studentOnly && !(showInternFilter && internFilter === 'conversion');
   const scopedAllItems = useMemo(
-    () => (studentOnly ? visibleAllItems.filter(isStudentEligible) : visibleAllItems),
-    [visibleAllItems, studentOnly]
+    () => (studentFilterActive ? visibleAllItems.filter(isStudentEligible) : visibleAllItems),
+    [visibleAllItems, studentFilterActive]
   );
 
-  const hiddenByStudentFilterCount = visibleAllItems.length - scopedAllItems.length;
+  const internTypeMap = useMemo(() => {
+    const m = new Map<string, InternType | null>();
+    for (const it of visibleAllItems) m.set(it.id, getInternType(it));
+    return m;
+  }, [visibleAllItems]);
+
+  // 인턴 유형별 개수 (현재 분야 탭 기준, 채용연계형은 재학 필터와 무관하게 셈)
+  const internTypeCounts = useMemo(() => {
+    const counts: Record<InternType, number> = { experience: 0, conversion: 0, unspecified: 0 };
+    for (const it of visibleAllItems) {
+      const type = internTypeMap.get(it.id);
+      if (!type) continue;
+      if (selectedCategory !== 'all' && it.category !== selectedCategory) continue;
+      if (hideClosed && getDdayInfo(it.deadline, it.isAlwaysOpen).status === 'closed') continue;
+      if (type !== 'conversion' && studentOnly && !isStudentEligible(it)) continue;
+      counts[type]++;
+    }
+    return counts;
+  }, [visibleAllItems, internTypeMap, selectedCategory, hideClosed, studentOnly]);
+
+
+  const hiddenByStudentFilterCount = studentFilterActive ? visibleAllItems.length - scopedAllItems.length : 0;
 
   // 공고 지우기 (영구 숨김) 핸들러
   const handleDismissItem = (item: OpportunityItem) => {
@@ -327,6 +388,9 @@ export function App() {
       if (selectedSource !== 'all' && item.source !== selectedSource) {
         return false;
       }
+      if (showInternFilter && internFilter !== 'all' && internTypeMap.get(item.id) !== internFilter) {
+        return false;
+      }
       if (selectedCategory === 'kofia' && !matchesFinanceGroup(item, financeGroup)) {
         return false;
       }
@@ -400,6 +464,9 @@ export function App() {
     selectedSource,
     financeGroup,
     sortBy,
+    showInternFilter,
+    internFilter,
+    internTypeMap,
   ]);
 
   // 금융권 탭 세부 필터별 개수
@@ -414,6 +481,7 @@ export function App() {
     setSelectedCategory('all');
     setSelectedSource('all');
     setFinanceGroup('all');
+    setInternFilter('all');
     setSearchQuery('');
     setOnlyUrgent(false);
     setOnlyBookmarked(false);
@@ -553,6 +621,28 @@ export function App() {
                 </div>
               )}
 
+              {/* 인턴 유형 */}
+              {showInternFilter && (
+                <div className="segmented" role="group" aria-label="인턴 유형">
+                  <span className="seg-label">인턴 유형</span>
+                  <button type="button" aria-pressed={internFilter === 'all'} onClick={() => setInternFilter('all')}>
+                    전체
+                  </button>
+                  {INTERN_TYPES.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      title={INTERN_TYPE_META[type].hint}
+                      aria-pressed={internFilter === type}
+                      onClick={() => setInternFilter(internFilter === type ? 'all' : type)}
+                    >
+                      {INTERN_TYPE_META[type].label}
+                      <span className="count">{internTypeCounts[type]}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* 검색창 + 출처 필터 + 정렬 옵션 */}
               <div className="filter-grid">
                 {/* 키워드 검색 입력 */}
@@ -680,11 +770,15 @@ export function App() {
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
                   {CATEGORY_META[selectedCategory].label}
+                  {showInternFilter && internFilter !== 'all' && ` · ${INTERN_TYPE_META[internFilter].label} 인턴`}
                 </h2>
                 <span className="text-xs font-medium text-slate-600 tabular-nums">
                   {filteredItems.length}건
                 </span>
-                {studentOnly && hiddenByStudentFilterCount > 0 && (
+                {studentOnly && showInternFilter && internFilter === 'conversion' && (
+                  <span className="text-xs text-slate-600">대부분 졸업(예정)자 대상이라 재학 필터와 관계없이 표시</span>
+                )}
+                {studentFilterActive && hiddenByStudentFilterCount > 0 && (
                   <button
                     type="button"
                     onClick={() => setStudentOnly(false)}
@@ -700,7 +794,8 @@ export function App() {
                   financeGroup !== 'all' ||
                   searchQuery ||
                   onlyUrgent ||
-                  onlyBookmarked) && (
+                  onlyBookmarked ||
+                  internFilter !== 'all') && (
                   <button
                     type="button"
                     onClick={resetFilters}
@@ -767,24 +862,35 @@ export function App() {
                   const isBookmarked = bookmarkedIds.includes(item.id);
                   const progressEntry = progressMap.get(item.id);
                   const fit = analyzeOpportunityFit(item);
-                  const urgent = dday.daysLeft !== null && dday.daysLeft >= 0 && dday.daysLeft <= 7;
+
+                  const internType = internTypeMap.get(item.id);
 
                   return (
                     <article key={item.id} className="opportunity-row">
+                      <div className={`deadline-cell is-${dday.status}`}>
+                        <strong>{shortDdayLabel(dday.status, dday.label)}</strong>
+                        {!item.isAlwaysOpen && item.deadline && (
+                          <time dateTime={item.deadline}>{formatDeadline(item.deadline)}</time>
+                        )}
+                      </div>
                       <div className="opportunity-main">
-                        <p className="opportunity-company">{item.organization}</p>
+                        <p className="opportunity-company">
+                          <span>{displayOrg(item.organization)}</span>
+                          {internType && internType !== 'unspecified' && (
+                            <span className={`intern-badge is-${internType}`} title={INTERN_TYPE_META[internType].hint}>
+                              {INTERN_TYPE_META[internType].label} 인턴
+                            </span>
+                          )}
+                        </p>
                         <h3>
-                          <button type="button" onClick={() => setActiveItem(item)}>{item.title}</button>
+                          <button type="button" onClick={() => setActiveItem(item)} title={item.title}>{displayTitle(item)}</button>
                         </h3>
                         <p className="opportunity-meta">
-                          <span>{meta.shortLabel}</span><span>{item.source}</span>
+                          {selectedCategory === 'all' && <span>{meta.shortLabel}</span>}
+                          <span>{item.source}</span>
                           {item.location && <span>{item.location}</span>}
-                          <span title={fit.targetRole}>직무 적합도 {fit.matchScore}%</span>
+                          <span title={`직무 적합도 · ${fit.targetRole}`}>적합도 {fit.matchScore}%</span>
                         </p>
-                      </div>
-                      <div className="opportunity-date">
-                        <strong className={urgent ? 'deadline-urgent' : undefined}>{dday.label}</strong>
-                        {!item.isAlwaysOpen && item.deadline && <time dateTime={item.deadline}>{item.deadline}</time>}
                       </div>
                       <div className="row-actions">
                         <button type="button" aria-pressed={Boolean(progressEntry)}

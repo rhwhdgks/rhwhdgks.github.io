@@ -1,7 +1,7 @@
 import { OpportunityItem } from '../types';
 
-const INTERN_TITLE_RE = /인턴|intern|\bra\s*\(|\bra\b|어시스턴트|assistant/i;
-const CONVERSION_RE =
+export const INTERN_TITLE_RE = /인턴|intern|\bra\s*\(|\bra\b|어시스턴트|assistant/i;
+export const CONVERSION_RE =
   /채용\s*연계|채용\s*전환|전환형|채용형\s*인턴|정규직\s*전환|정규\s*전환|유급\s*스프린트\s*후\s*정규직/i;
 const NON_INTERN_TITLE_RE =
   /정규직원|정규직|단기계약직|계약직|전문연구요원|피크타이머|아카데미|직무체험캠프/i;
