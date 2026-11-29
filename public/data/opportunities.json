@@ -1,243 +1,16 @@
 {
-  "updatedAt": "2026-11-29 18:35 KST",
-  "totalCount": 150,
+  "updatedAt": "2026-11-30 04:03 KST",
+  "totalCount": 143,
   "sourceCounts": {
-    "금융사 채용사이트": 13,
-    "기업 채용사이트": 30,
-    "링커리어": 79,
     "금융투자협회(KOFIA)": 11,
-    "위비티(Wevity)": 2,
+    "기업 채용사이트": 26,
+    "링커리어": 77,
+    "금융사 채용사이트": 12,
     "점핏(Jumpit)": 14,
+    "위비티(Wevity)": 2,
     "토스 채용": 1
   },
   "items": [
-    {
-      "id": "recruiter-knbank-135221",
-      "title": "BNK경남은행 외국인전용센터 피크타이머 채용",
-      "organization": "경남은행",
-      "category": "kofia",
-      "source": "금융사 채용사이트",
-      "sourceUrl": "https://knbank.recruiter.co.kr/career/jobs/135221",
-      "startDate": "2026-11-20",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "은행",
-        "경력무관"
-      ],
-      "location": "국내",
-      "reward": "은행 채용",
-      "summary": "경남은행 | BNK경남은행 외국인전용센터 피크타이머 채용 | 경력무관",
-      "isFeatured": true
-    },
-    {
-      "id": "gh-daangn-8204751003",
-      "title": "Software Engineer, Backend (인턴) - 서비스 운영 (운영개발)",
-      "organization": "당근",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://about.daangn.com?gh_jid=8204751003",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "백엔드",
-        "대기업",
-        "백엔드/서버개발"
-      ],
-      "location": "서울",
-      "reward": "인턴/신입",
-      "summary": "당근 | Software Engineer, Backend (인턴) - 서비스 운영 (운영개발) | 인턴",
-      "isFeatured": true,
-      "aliases": [
-        "linkareer-365947"
-      ]
-    },
-    {
-      "id": "gh-daangn-8206277003",
-      "title": "Software Engineer, Backend(인턴) - 숏폼",
-      "organization": "당근",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://about.daangn.com?gh_jid=8206277003",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "백엔드",
-        "대기업",
-        "백엔드/서버개발"
-      ],
-      "location": "서울",
-      "reward": "인턴/신입",
-      "summary": "당근 | Software Engineer, Backend(인턴) - 숏폼 | 인턴",
-      "isFeatured": true,
-      "aliases": [
-        "linkareer-365314"
-      ]
-    },
-    {
-      "id": "recruiter-ligdna-117192",
-      "title": "LIG D&A SW(AI/사이버보안) 상시채용",
-      "organization": "LIG D&A",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://ligdna.recruiter.co.kr/career/jobs/117192",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/경력",
-        "AI/데이터",
-        "보안",
-        "대기업"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "LIG D&A | LIG D&A SW(AI/사이버보안) 상시채용 | 신입/경력",
-      "isFeatured": true
-    },
-    {
-      "id": "recruiter-ahnlab-131873",
-      "title": "2026 신입/경력 공개채용 (연구소)",
-      "organization": "안랩",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://ahnlab.recruiter.co.kr/career/jobs/131873",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/경력",
-        "대기업"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "안랩 | 2026 신입/경력 공개채용 (연구소) | 신입/경력",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-366468",
-      "title": "[모아저축은행] 2027년 상반기 채용연계형 인턴 공개 모집",
-      "organization": "모아저축은행",
-      "category": "kofia",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/366468",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴",
-        "데이터분석",
-        "QA/기술지원",
-        "증권/투자/애널리스트"
-      ],
-      "location": "국내",
-      "reward": "금융권 채용",
-      "summary": "모아저축은행 | [모아저축은행] 2027년 상반기 채용연계형 인턴 공개 모집 | 직무: 데이터분석, QA/기술지원, 증권/투자/애널리스트",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-365555",
-      "title": "[EY한영] 금융감사부문 디지털 감사 & AI 리스크 분석 인턴",
-      "organization": "EY한영",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/365555",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "데이터분석",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "EY한영 | [EY한영] 금융감사부문 디지털 감사 & AI 리스크 분석 인턴 | 직무: 데이터분석, AI/ML엔지니어",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-366476",
-      "title": "[SFA반도체] [공채] 2026년 5차 수시채용_정보보안(팀원) 부문 (11월 29일 마감)",
-      "organization": "SFA반도체",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/366476",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "DevOps/클라우드/보안"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "SFA반도체 | [SFA반도체] [공채] 2026년 5차 수시채용_정보보안(팀원) 부문 (11월 29일 마감) | 직무: DevOps/클라우드/보안",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-364399",
-      "title": "[보스반도체] '26년 하반기 보스반도체 신입 엔지니어 채용 (HW·SW·AI)",
-      "organization": "보스반도체",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/364399",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "AI/ML엔지니어",
-        "전기/전자/반도체"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "보스반도체 | [보스반도체] '26년 하반기 보스반도체 신입 엔지니어 채용 (HW·SW·AI) | 직무: AI/ML엔지니어, 전기/전자/반도체",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-366450",
-      "title": "Build with Qwen: AutoRAG Hackathon 2026",
-      "organization": "알리바바 클라우드",
-      "category": "hackathon",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/366450",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "해커톤/경진대회",
-        "과학/공학"
-      ],
-      "location": "국내",
-      "reward": "해커톤/경진대회",
-      "summary": "알리바바 클라우드 | Build with Qwen: AutoRAG Hackathon 2026 | 직무: 과학/공학",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-364965",
-      "title": "[마감임박]   AI 기반 디지털 헬스케어 서비스기획 PM 과정 교육생 모집",
-      "organization": "주식회사 하이테커",
-      "category": "activity",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/364965",
-      "startDate": "2026-11-29",
-      "deadline": "2026-11-29",
-      "isAlwaysOpen": false,
-      "tags": [
-        "대외활동/교육",
-        "기타"
-      ],
-      "location": "국내",
-      "reward": "대외활동/교육",
-      "summary": "주식회사 하이테커 | [마감임박]   AI 기반 디지털 헬스케어 서비스기획 PM 과정 교육생 모집 | 직무: 기타",
-      "isFeatured": true
-    },
     {
       "id": "kofia-43234",
       "title": "[비욘드자산운용] 투자운용본부 신입직원(운용역) 채용공고(~11/30)",
@@ -265,7 +38,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://ahnlab.recruiter.co.kr/career/jobs/134679",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -284,7 +57,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://celltrion.recruiter.co.kr/career/jobs/134581",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -305,7 +78,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367506",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -323,7 +96,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366183",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -341,7 +114,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365352",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -360,7 +133,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/364407",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -380,7 +153,7 @@
       "category": "hackathon",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/362988",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-11-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -424,7 +197,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005752",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-01",
       "isAlwaysOpen": false,
       "tags": [
@@ -449,7 +222,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367101",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-01",
       "isAlwaysOpen": false,
       "tags": [
@@ -469,7 +242,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365369",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-01",
       "isAlwaysOpen": false,
       "tags": [
@@ -488,7 +261,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367004",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -507,7 +280,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365446",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -529,7 +302,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366277",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -547,7 +320,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365438",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -566,7 +339,7 @@
       "category": "activity",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367503",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -605,7 +378,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/361790",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-03",
       "isAlwaysOpen": false,
       "tags": [
@@ -725,7 +498,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367142",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -747,7 +520,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366628",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -766,7 +539,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365132",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -785,7 +558,7 @@
       "category": "contest",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367359",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -804,7 +577,7 @@
       "category": "hackathon",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/364802",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -846,7 +619,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005757",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -866,7 +639,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005756",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -885,7 +658,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005648",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -910,7 +683,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=8201153003",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -935,7 +708,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=8201152003",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -960,7 +733,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=8201151003",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -985,7 +758,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kt.recruiter.co.kr/career/jobs/134448",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -1004,7 +777,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366155",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -1023,7 +796,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366343",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -1043,7 +816,7 @@
       "category": "hackathon",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367086",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-06",
       "isAlwaysOpen": false,
       "tags": [
@@ -1104,7 +877,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366434",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-07",
       "isAlwaysOpen": false,
       "tags": [
@@ -1144,7 +917,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366932",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-08",
       "isAlwaysOpen": false,
       "tags": [
@@ -1182,7 +955,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367081",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-09",
       "isAlwaysOpen": false,
       "tags": [
@@ -1204,7 +977,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363703",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-10",
       "isAlwaysOpen": false,
       "tags": [
@@ -1218,33 +991,13 @@
       "isFeatured": true
     },
     {
-      "id": "wevity-112438",
-      "title": "2026년 서울교육 AI 활용 공모전",
-      "organization": "서울특별시동부교육지원청",
-      "category": "hackathon",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112438",
-      "startDate": "2026-11-29",
-      "deadline": "2026-12-11",
-      "isAlwaysOpen": false,
-      "tags": [
-        "해커톤/경진대회",
-        "AI/데이터",
-        "SW개발"
-      ],
-      "location": "온/오프라인",
-      "reward": "시상금 및 상장",
-      "summary": "서울특별시동부교육지원청 주최 | 2026년 서울교육 AI 활용 공모전",
-      "isFeatured": true
-    },
-    {
       "id": "jumpit-55570183",
       "title": "AI Builder(AI 빌더) [신입]",
       "organization": "톤28",
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55570183",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-12",
       "isAlwaysOpen": false,
       "tags": [
@@ -1257,6 +1010,26 @@
       "location": "경기 성남시 수정구",
       "reward": "IT 신입/인턴",
       "summary": "톤28 | AI Builder(AI 빌더) [신입] | 기술스택: Figma, Git, GitHub, Python, AI/인공지능, Airtable, Notion",
+      "isFeatured": true
+    },
+    {
+      "id": "wevity-112438",
+      "title": "2026년 서울교육 AI 활용 공모전",
+      "organization": "서울특별시동부교육지원청",
+      "category": "hackathon",
+      "source": "위비티(Wevity)",
+      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112438",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-12",
+      "isAlwaysOpen": false,
+      "tags": [
+        "해커톤/경진대회",
+        "AI/데이터",
+        "SW개발"
+      ],
+      "location": "온/오프라인",
+      "reward": "시상금 및 상장",
+      "summary": "서울특별시동부교육지원청 주최 | 2026년 서울교육 AI 활용 공모전",
       "isFeatured": true
     },
     {
@@ -1326,7 +1099,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005739",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-13",
       "isAlwaysOpen": false,
       "tags": [
@@ -1346,7 +1119,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55566568",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-13",
       "isAlwaysOpen": false,
       "tags": [
@@ -1368,7 +1141,7 @@
       "category": "hackathon",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363775",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-13",
       "isAlwaysOpen": false,
       "tags": [
@@ -1437,7 +1210,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365945",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-14",
       "isAlwaysOpen": false,
       "tags": [
@@ -1456,7 +1229,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55596561",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-16",
       "isAlwaysOpen": false,
       "tags": [
@@ -1499,7 +1272,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55633324",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-19",
       "isAlwaysOpen": false,
       "tags": [
@@ -1521,7 +1294,7 @@
       "category": "hackathon",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365707",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-20",
       "isAlwaysOpen": false,
       "tags": [
@@ -1540,8 +1313,8 @@
       "category": "hackathon",
       "source": "위비티(Wevity)",
       "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
-      "startDate": "2026-11-29",
-      "deadline": "2026-12-20",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-21",
       "isAlwaysOpen": false,
       "tags": [
         "해커톤/경진대회",
@@ -1560,7 +1333,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55648516",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -1582,7 +1355,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55655165",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -1604,7 +1377,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55672473",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -1626,7 +1399,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55671101",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -1651,7 +1424,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55679696",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -1673,7 +1446,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55679678",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -1693,7 +1466,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55678113",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -1714,7 +1487,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55690503",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-26",
       "isAlwaysOpen": false,
       "tags": [
@@ -1736,7 +1509,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55690449",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-26",
       "isAlwaysOpen": false,
       "tags": [
@@ -1758,7 +1531,7 @@
       "category": "intern",
       "source": "점핏(Jumpit)",
       "sourceUrl": "https://jumpit.saramin.co.kr/position/55688458",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-26",
       "isAlwaysOpen": false,
       "tags": [
@@ -1780,7 +1553,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367316",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1798,7 +1571,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367242",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1818,7 +1591,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/360208",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1838,7 +1611,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/360204",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1858,7 +1631,7 @@
       "category": "hackathon",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365130",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-10",
       "isAlwaysOpen": false,
       "tags": [
@@ -1872,13 +1645,51 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-356803",
+      "title": "[정규직]빅데이터 AI 플랫폼 개발",
+      "organization": "휴라",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/356803",
+      "startDate": "2026-11-30",
+      "deadline": "2027-01-12",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "시스템/ERP개발"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "휴라 | [정규직]빅데이터 AI 플랫폼 개발 | 직무: 시스템/ERP개발",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-356750",
+      "title": "[정규직]전파 신호 분석 알고리즘 및 SW개발",
+      "organization": "휴라",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/356750",
+      "startDate": "2026-11-30",
+      "deadline": "2027-01-12",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "시스템/ERP개발"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "휴라 | [정규직]전파 신호 분석 알고리즘 및 SW개발 | 직무: 시스템/ERP개발",
+      "isFeatured": true
+    },
+    {
       "id": "linkareer-358038",
       "title": "[인피니언테크놀로지스코리아] Internship - Edge AI",
       "organization": "인피니언테크놀로지스코리아",
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/358038",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-17",
       "isAlwaysOpen": false,
       "tags": [
@@ -1897,7 +1708,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/358036",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-17",
       "isAlwaysOpen": false,
       "tags": [
@@ -1910,13 +1721,52 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-357837",
+      "title": "메이아이 머신러닝 엔지니어 (ML Engineer) 채용",
+      "organization": "(주)메이아이",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/357837",
+      "startDate": "2026-11-30",
+      "deadline": "2027-01-17",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "AI/ML엔지니어"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "(주)메이아이 | 메이아이 머신러닝 엔지니어 (ML Engineer) 채용 | 직무: AI/ML엔지니어",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-357809",
+      "title": "[LG경영개발원] AI Engineer Internship - Agentic AI (Backend)",
+      "organization": "LG경영개발원",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/357809",
+      "startDate": "2026-11-30",
+      "deadline": "2027-01-17",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴",
+        "백엔드/서버개발",
+        "AI/ML엔지니어"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "LG경영개발원 | [LG경영개발원] AI Engineer Internship - Agentic AI (Backend) | 직무: 백엔드/서버개발, AI/ML엔지니어",
+      "isFeatured": true
+    },
+    {
       "id": "naver-30005632",
       "title": "NAVER Global Internship, Summer 2027",
       "organization": "NAVER",
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005632",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -1935,7 +1785,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/358498",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-19",
       "isAlwaysOpen": false,
       "tags": [
@@ -1958,7 +1808,7 @@
       "category": "kofia",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/358453",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-19",
       "isAlwaysOpen": false,
       "tags": [
@@ -1979,7 +1829,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/360095",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -1998,7 +1848,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/359944",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -2016,7 +1866,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/359878",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -2035,7 +1885,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/360652",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-27",
       "isAlwaysOpen": false,
       "tags": [
@@ -2055,7 +1905,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/361519",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -2075,7 +1925,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/361518",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -2094,7 +1944,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/361425",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -2112,7 +1962,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/361409",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-01-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -2131,7 +1981,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/362172",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -2151,7 +2001,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/362167",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -2170,7 +2020,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/362159",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-02",
       "isAlwaysOpen": false,
       "tags": [
@@ -2188,7 +2038,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363731",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-09",
       "isAlwaysOpen": false,
       "tags": [
@@ -2207,7 +2057,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363702",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-09",
       "isAlwaysOpen": false,
       "tags": [
@@ -2227,7 +2077,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363687",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-09",
       "isAlwaysOpen": false,
       "tags": [
@@ -2246,7 +2096,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363578",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-09",
       "isAlwaysOpen": false,
       "tags": [
@@ -2265,7 +2115,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363925",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-10",
       "isAlwaysOpen": false,
       "tags": [
@@ -2284,7 +2134,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/363817",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-10",
       "isAlwaysOpen": false,
       "tags": [
@@ -2303,7 +2153,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/364422",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-11",
       "isAlwaysOpen": false,
       "tags": [
@@ -2322,7 +2172,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/364178",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-11",
       "isAlwaysOpen": false,
       "tags": [
@@ -2341,7 +2191,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365572",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-17",
       "isAlwaysOpen": false,
       "tags": [
@@ -2361,7 +2211,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365888",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -2380,7 +2230,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/365911",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -2399,7 +2249,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366404",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-21",
       "isAlwaysOpen": false,
       "tags": [
@@ -2418,7 +2268,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366397",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-21",
       "isAlwaysOpen": false,
       "tags": [
@@ -2439,7 +2289,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366395",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-21",
       "isAlwaysOpen": false,
       "tags": [
@@ -2460,7 +2310,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366390",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-21",
       "isAlwaysOpen": false,
       "tags": [
@@ -2481,7 +2331,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366302",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-21",
       "isAlwaysOpen": false,
       "tags": [
@@ -2499,7 +2349,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366792",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -2518,7 +2368,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366651",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -2538,7 +2388,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366472",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -2557,7 +2407,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366829",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -2576,7 +2426,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366825",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -2595,7 +2445,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366922",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -2614,7 +2464,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/366961",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -2634,7 +2484,7 @@
       "category": "activity",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367367",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -2653,7 +2503,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14593",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -2677,7 +2527,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14595",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -2702,7 +2552,7 @@
       "category": "intern",
       "source": "링커리어",
       "sourceUrl": "https://linkareer.com/activity/367500",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -2721,7 +2571,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.lg.com/apply/detail?id=1002176",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": "2027-03-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -2780,7 +2630,7 @@
     },
     {
       "id": "toss-7787980003",
-      "title": "[토스증권] 국내주식 결제 담당자 (주니어) (Securities Settlement Manager)",
+      "title": "[토스증권] Securities Settlement Manager (국내주식 - 주니어)",
       "organization": "토스증권",
       "category": "kofia",
       "source": "금융사 채용사이트",
@@ -2795,12 +2645,12 @@
       ],
       "location": "국내",
       "reward": "증권 채용",
-      "summary": "토스증권 | 국내주식 결제 담당자 (주니어) (Securities Settlement Manager) | 주니어",
+      "summary": "토스증권 | Securities Settlement Manager (국내주식 - 주니어) | 주니어",
       "isFeatured": true
     },
     {
       "id": "toss-7723266003",
-      "title": "[토스증권] 해외주식 결제 담당자 (주니어) (Securities Settlement Manager)",
+      "title": "[토스증권] Securities Settlement Manager (해외주식 - 주니어)",
       "organization": "토스증권",
       "category": "kofia",
       "source": "금융사 채용사이트",
@@ -2815,7 +2665,7 @@
       ],
       "location": "국내",
       "reward": "증권 채용",
-      "summary": "토스증권 | 해외주식 결제 담당자 (주니어) (Securities Settlement Manager) | 주니어",
+      "summary": "토스증권 | Securities Settlement Manager (해외주식 - 주니어) | 주니어",
       "isFeatured": true
     },
     {
@@ -2845,7 +2695,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14581",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2864,7 +2714,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14558",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2884,7 +2734,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14559",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2904,7 +2754,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=7980543003",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2923,7 +2773,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8332845",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2943,7 +2793,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/235177",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2965,7 +2815,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/214480",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -2986,7 +2836,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/236791",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -3006,7 +2856,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kurly.career.greetinghr.com/ko/o/216526",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -3025,7 +2875,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kurly.career.greetinghr.com/ko/o/215234",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -3044,7 +2894,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://hybe.career.greetinghr.com/ko/o/226791",
-      "startDate": "2026-11-29",
+      "startDate": "2026-11-30",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
