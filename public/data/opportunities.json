@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29 15:22 KST",
+  "updatedAt": "2026-11-29 18:35 KST",
   "totalCount": 150,
   "sourceCounts": {
     "금융사 채용사이트": 13,
@@ -261,7 +261,7 @@
     {
       "id": "recruiter-ahnlab-134679",
       "title": "[인턴] 2027년 안랩 상반기 체험형 인턴 모집",
-      "organization": "인턴",
+      "organization": "안랩",
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://ahnlab.recruiter.co.kr/career/jobs/134679",
@@ -274,7 +274,7 @@
       ],
       "location": "국내",
       "reward": "인턴/신입",
-      "summary": "인턴 | [인턴] 2027년 안랩 상반기 체험형 인턴 모집 | 인턴",
+      "summary": "안랩 | [인턴] 2027년 안랩 상반기 체험형 인턴 모집 | 인턴",
       "isFeatured": true
     },
     {
