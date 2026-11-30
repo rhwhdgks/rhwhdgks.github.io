@@ -38,6 +38,8 @@ jobs:
         env:
           # 사람인 Open API 키 (없으면 사람인 수집만 건너뜀)
           SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
+          # KOFIA는 이 서버에서 접속이 막혀 로컬 PC가 수집해 올린 public/data/kofia.json을 사용
+          KOFIA_FROM_FILE: "1"
         run: python3 scripts/crawler.py
 
       - name: Commit updated opportunities.json (if changed)

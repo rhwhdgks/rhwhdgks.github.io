@@ -1,0 +1,13 @@
+[Unit]
+Description=CareerRadar: KOFIA collection 30 minutes before each scheduled site update
+
+[Timer]
+# 사이트 자동 수집(09:00·14:00·20:00 KST) 30분 전에 실행
+OnCalendar=*-*-* 08:30:00
+OnCalendar=*-*-* 13:30:00
+OnCalendar=*-*-* 19:30:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

@@ -13,6 +13,7 @@ import json
 import os
 import re
 import ssl
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -283,6 +284,12 @@ def _kofia_seed_seq(prev_items: List[Dict[str, Any]]) -> Optional[int]:
     return max(seqs) if seqs else None
 
 
+# 마지막 KOFIA 수집이 실제로 상세 페이지를 읽었는지 (--kofia-only 모드에서 파일 갱신 여부 판단)
+KOFIA_STATUS: Dict[str, Any] = {"ok": False}
+KOFIA_FILE_NAME = "kofia.json"
+KOFIA_FILE_STALE_HOURS = 48
+
+
 def crawl_kofia(prev_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     """
     금융투자협회 회원사 채용안내 (https://www.kofia.or.kr/brd/m_96/list.do) 수집
@@ -292,6 +299,7 @@ def crawl_kofia(prev_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[
     - 수집이 대부분 실패하면 이전 결과 중 마감 전 공고를 유지한다.
     """
     print("[1/7] 금융투자협회(KOFIA) 회원사 증권·운용·금융IT 신입/인턴 공고 수집 중...")
+    KOFIA_STATUS["ok"] = False
     prev_kofia = [i for i in (prev_items or []) if i.get("source") == "금융투자협회(KOFIA)"]
     results: List[Dict[str, Any]] = []
 
@@ -396,6 +404,7 @@ def crawl_kofia(prev_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[
         f"  -> 글 번호 {top}부터 상세 {fetched}건 확인 (잘린 응답 {truncated}건, 조회 실패 {failed}건) "
         f"→ 신입/인턴 공고 {len(results)}건 선별"
     )
+    KOFIA_STATUS["ok"] = fetched > 0 and failed <= fetched
     if fetched == 0 or failed > fetched:
         print("  - KOFIA 조회 실패가 많아 이전 수집 결과 중 마감 전 공고를 함께 유지합니다.")
         kept_ids = {r["id"] for r in results}
@@ -2113,6 +2122,53 @@ def merge_duplicate_items(primary: Dict[str, Any], secondary: Dict[str, Any]) ->
     return base
 
 
+def load_kofia_file(data_dir: str) -> Optional[List[Dict[str, Any]]]:
+    """로컬 PC에서 수집해 올린 kofia.json의 마감 전 공고 (파일이 없으면 None)"""
+    path = os.path.join(data_dir, KOFIA_FILE_NAME)
+    if not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    try:
+        updated = datetime.datetime.fromisoformat(str(payload.get("updatedAtUtc")))
+        age_h = (datetime.datetime.now(datetime.timezone.utc) - updated).total_seconds() / 3600
+    except (TypeError, ValueError):
+        age_h = None
+    items = [i for i in payload.get("items") or [] if i.get("isAlwaysOpen") or not i.get("deadline") or i["deadline"][:10] >= TODAY_STR]
+    age_text = f"{age_h:.0f}시간 전" if age_h is not None else "시각 불명"
+    print(f"  -> 로컬 수집 kofia.json ({payload.get('updatedAt', '?')}, {age_text}) 마감 전 공고 {len(items)}건 사용")
+    if age_h is None or age_h > KOFIA_FILE_STALE_HOURS:
+        print(f"  - 경고: kofia.json이 {KOFIA_FILE_STALE_HOURS}시간 넘게 갱신되지 않았습니다. 로컬 수집 타이머를 확인하세요.")
+    return items
+
+
+def run_kofia_only() -> None:
+    """국내 회선(로컬 PC)에서 KOFIA만 수집해 public/data/kofia.json을 갱신. 상세 조회에 실패하면 파일을 그대로 둔다"""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(base_dir, "public", "data")
+    prev: List[Dict[str, Any]] = []
+    for name in (KOFIA_FILE_NAME, "opportunities.json"):
+        path = os.path.join(data_dir, name)
+        if os.path.exists(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    prev.extend(json.load(f).get("items", []) or [])
+            except Exception as e:
+                print(f"{name} 로드 오류: {e}")
+    items = crawl_kofia(prev)
+    if not KOFIA_STATUS["ok"]:
+        print("KOFIA 상세 조회에 실패해 kofia.json을 갱신하지 않습니다.")
+        sys.exit(1)
+    payload = {
+        "updatedAt": NOW.strftime("%Y-%m-%d %H:%M KST"),
+        "updatedAtUtc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "items": items,
+    }
+    with open(os.path.join(data_dir, KOFIA_FILE_NAME), "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"✅ KOFIA 공고 {len(items)}건을 {KOFIA_FILE_NAME}에 저장했습니다.")
+
+
 def main() -> None:
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_dir = os.path.join(base_dir, "public", "data")
@@ -2142,7 +2198,16 @@ def main() -> None:
         except Exception as e:
             print(f"manual.json 로드 오류: {e}")
 
-    all_items.extend(crawl_kofia(prev_items))
+    if os.getenv("KOFIA_FROM_FILE") == "1":
+        # GitHub Actions 서버에서는 KOFIA 접속이 막혀(2026-11-27~) 로컬 PC가 수집해 올린 파일을 사용
+        print("[1/7] 금융투자협회(KOFIA) 공고: 로컬 PC 수집 파일 사용")
+        file_items = load_kofia_file(data_dir)
+        if file_items is None:
+            print("  - kofia.json이 없어 이전 수집 결과 중 마감 전 공고를 유지합니다.")
+            file_items = _kofia_carry_over([i for i in prev_items if i.get("source") == "금융투자협회(KOFIA)"])
+        all_items.extend(file_items)
+    else:
+        all_items.extend(crawl_kofia(prev_items))
     all_items.extend(crawl_banks())
     all_items.extend(crawl_bigtech())
     all_items.extend(crawl_jumpit())
@@ -2256,4 +2321,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--kofia-only" in sys.argv:
+        run_kofia_only()
+    else:
+        main()

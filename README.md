@@ -18,7 +18,7 @@ IT·금융 직무의 신입·인턴 채용, 해커톤, 공모전, 대외활동 �
 
 | 구분 | 출처 | 기준 |
 |---|---|---|
-| 금융권 | 금융투자협회(KOFIA) 회원사 채용안내 | 증권·운용·금융IT 신입·인턴. 목록 응답이 잘려 와서 최신 글 번호부터 상세 페이지를 역순 조회 |
+| 금융권 | 금융투자협회(KOFIA) 회원사 채용안내 | 증권·운용·금융IT 신입·인턴. 목록 응답이 잘려 와서 최신 글 번호부터 상세 페이지를 역순 조회. GitHub 서버에서는 접속이 막혀 로컬 PC에서 수집(아래 참고) |
 | 금융권 | 은행 11곳, 증권사 8곳 채용사이트 (recruiter.co.kr) | 접수 중인 신입·인턴 |
 | 금융권 | ALIO 공공기관 채용정보 | 국책은행, 금융공기업 |
 | 금융권 | 토스 채용 | 개발 직무는 인턴·신입 탭, 토스뱅크·토스증권·Treasury·리스크 직무는 금융권 탭 |
@@ -58,6 +58,18 @@ npm run dev
 ## 배포
 
 `.github/workflows/deploy.yml`이 일정(하루 세 번)과 `main` 푸시 때마다 수집 → 빌드 → GitHub Pages 배포를 실행하고, 갱신된 데이터를 커밋합니다. 처음 설정할 때는 저장소 Settings → Pages → Source를 `GitHub Actions`로 바꿉니다.
+
+KOFIA는 2026-11-27부터 GitHub Actions 서버에서 접속이 되지 않아, 국내 회선 PC에서 하루 세 번(08:30·13:30·19:30 KST) KOFIA만 수집해 `public/data/kofia.json`을 푸시하고 자동 수집은 이 파일을 읽습니다(`KOFIA_FROM_FILE=1`). PC 설정:
+
+```bash
+mkdir -p ~/.local/share/careerradar ~/.config/systemd/user
+cp scripts/run_kofia_local.sh ~/.local/share/careerradar/
+cp deploy/systemd/careerradar-kofia.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now careerradar-kofia.timer
+```
+
+수동 실행은 `systemctl --user start careerradar-kofia.service`, 기록은 `journalctl --user -u careerradar-kofia.service`로 봅니다. 스크립트는 전용 클론(`~/.local/share/careerradar/kofia-runner`)에서만 작업합니다.
 
 사람인 공고를 받으려면 [사람인 Open API](https://oapi.saramin.co.kr)에서 access-key를 발급받아 저장소 Secret `SARAMIN_ACCESS_KEY`로 등록합니다 (`gh secret set SARAMIN_ACCESS_KEY`).
 

@@ -1,0 +1,9 @@
+[Unit]
+Description=CareerRadar: collect KOFIA postings from this PC and push kofia.json
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/careerradar/run_kofia_local.sh
+TimeoutStartSec=30min
