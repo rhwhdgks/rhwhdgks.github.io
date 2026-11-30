@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-30 10:59 KST",
-  "totalCount": 145,
+  "updatedAt": "2026-11-30 16:02 KST",
+  "totalCount": 148,
   "sourceCounts": {
     "금융투자협회(KOFIA)": 11,
     "기업 채용사이트": 28,
-    "링커리어": 77,
+    "링커리어": 80,
     "금융사 채용사이트": 12,
-    "점핏(Jumpit)": 14,
     "위비티(Wevity)": 2,
+    "점핏(Jumpit)": 14,
     "토스 채용": 1
   },
   "items": [
@@ -643,13 +643,18 @@
       "isAlwaysOpen": false,
       "tags": [
         "인턴",
+        "채용전환형",
         "AI/데이터",
-        "대기업"
+        "대기업",
+        "시스템/ERP개발"
       ],
       "location": "성남·서울",
       "reward": "인턴/신입",
       "summary": "NAVER WEBTOON | [2027 상반기 채용연계형 인턴십] 네이버웹툰 AI Researcher | 인턴",
-      "isFeatured": true
+      "isFeatured": true,
+      "aliases": [
+        "linkareer-367814"
+      ]
     },
     {
       "id": "naver-30005756",
@@ -663,12 +668,18 @@
       "isAlwaysOpen": false,
       "tags": [
         "인턴",
-        "대기업"
+        "채용전환형",
+        "대기업",
+        "백엔드/서버개발",
+        "시스템/ERP개발"
       ],
       "location": "성남·서울",
       "reward": "인턴/신입",
       "summary": "NAVER WEBTOON | [2027 상반기 채용연계형 인턴십] 네이버웹툰 Search Intelligence Engineer | 인턴",
-      "isFeatured": true
+      "isFeatured": true,
+      "aliases": [
+        "linkareer-367818"
+      ]
     },
     {
       "id": "naver-30005648",
@@ -968,6 +979,42 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-367888",
+      "title": "[NAVER Cloud] AI 클라우드 포털 서비스 기획 (체험형 인턴)",
+      "organization": "네이버클라우드 주식회사",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/367888",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-09",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "네이버클라우드 주식회사 | [NAVER Cloud] AI 클라우드 포털 서비스 기획 (체험형 인턴)",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-367848",
+      "title": "[NAVER Cloud] 음성 AI 기술 연구 (체험형 인턴)",
+      "organization": "네이버클라우드 주식회사",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/367848",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-09",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "네이버클라우드 주식회사 | [NAVER Cloud] 음성 AI 기술 연구 (체험형 인턴)",
+      "isFeatured": true
+    },
+    {
       "id": "linkareer-367081",
       "title": "[아이엔지 은행/증권] (Sec) Debt Capital Markets Intern – 2027 1H",
       "organization": "아이엔지 은행/증권",
@@ -1010,28 +1057,6 @@
       "isFeatured": true
     },
     {
-      "id": "jumpit-55570183",
-      "title": "AI Builder(AI 빌더) [신입]",
-      "organization": "톤28",
-      "category": "intern",
-      "source": "점핏(Jumpit)",
-      "sourceUrl": "https://jumpit.saramin.co.kr/position/55570183",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-12",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/인턴",
-        "인공지능/머신러닝",
-        "Figma",
-        "Git",
-        "GitHub"
-      ],
-      "location": "경기 성남시 수정구",
-      "reward": "IT 신입/인턴",
-      "summary": "톤28 | AI Builder(AI 빌더) [신입] | 기술스택: Figma, Git, GitHub, Python, AI/인공지능, Airtable, Notion",
-      "isFeatured": true
-    },
-    {
       "id": "wevity-112438",
       "title": "2026년 서울교육 AI 활용 공모전",
       "organization": "서울특별시동부교육지원청",
@@ -1039,7 +1064,7 @@
       "source": "위비티(Wevity)",
       "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112438",
       "startDate": "2026-11-30",
-      "deadline": "2026-12-12",
+      "deadline": "2026-12-11",
       "isAlwaysOpen": false,
       "tags": [
         "해커톤/경진대회",
@@ -1151,28 +1176,6 @@
       "isFeatured": true
     },
     {
-      "id": "jumpit-55566568",
-      "title": "프라이빗 클라우드(HCI) 가상화 전문연구요원",
-      "organization": "파이오링크",
-      "category": "intern",
-      "source": "점핏(Jumpit)",
-      "sourceUrl": "https://jumpit.saramin.co.kr/position/55566568",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/인턴",
-        "devops/시스템 엔지니어",
-        "서버/백엔드 개발자",
-        "Git",
-        "Go"
-      ],
-      "location": "서울 금천구",
-      "reward": "IT 신입/인턴",
-      "summary": "파이오링크 | 프라이빗 클라우드(HCI) 가상화 전문연구요원 | 기술스택: Git, Go, Kubernetes, Linux, Python, AWS, AZURE, OpenStack",
-      "isFeatured": true
-    },
-    {
       "id": "linkareer-367523",
       "title": "2027년 상반기 신입공채 (차세대 금융 보안 전문가 모집)",
       "organization": "하나금융티아이",
@@ -1262,6 +1265,48 @@
       ]
     },
     {
+      "id": "linkareer-367870",
+      "title": "[NH아문디자산운용] 경영관리부문 경영지원실 인턴사원 채용공고",
+      "organization": "NH아문디자산운용",
+      "category": "kofia",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/367870",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-14",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "총무/법무/비서",
+        "사무/문서관리"
+      ],
+      "location": "국내",
+      "reward": "금융권 채용",
+      "summary": "NH아문디자산운용 | [NH아문디자산운용] 경영관리부문 경영지원실 인턴사원 채용공고 | 직무: 총무/법무/비서, 사무/문서관리",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-367867",
+      "title": "[NH아문디자산운용] 대체투자부문 기업금융본부 인턴사원 채용공고",
+      "organization": "NH아문디자산운용",
+      "category": "kofia",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/367867",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-14",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "시장조사/리서치",
+        "자산운용/펀드"
+      ],
+      "location": "국내",
+      "reward": "금융권 채용",
+      "summary": "NH아문디자산운용 | [NH아문디자산운용] 대체투자부문 기업금융본부 인턴사원 채용공고 | 직무: 시장조사/리서치, 자산운용/펀드",
+      "isFeatured": true
+    },
+    {
       "id": "linkareer-365945",
       "title": "[Kearney Korea] RA(인턴) 모집 공고 (백엔드 개발 및 데이터베이스 관리)",
       "organization": "에이티커니코리아",
@@ -1278,28 +1323,6 @@
       "location": "국내",
       "reward": "인턴/신입",
       "summary": "에이티커니코리아 | [Kearney Korea] RA(인턴) 모집 공고 (백엔드 개발 및 데이터베이스 관리) | 직무: 백엔드/서버개발",
-      "isFeatured": true
-    },
-    {
-      "id": "jumpit-55596561",
-      "title": "Bioinformatics 연구원 [신입]",
-      "organization": "소바젠",
-      "category": "intern",
-      "source": "점핏(Jumpit)",
-      "sourceUrl": "https://jumpit.saramin.co.kr/position/55596561",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-16",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/인턴",
-        "빅데이터 엔지니어",
-        "Linux",
-        "Python",
-        "R Language"
-      ],
-      "location": "대전 유성구",
-      "reward": "IT 신입/인턴",
-      "summary": "소바젠 | Bioinformatics 연구원 [신입] | 기술스택: Linux, Python, R Language, R, DeepLearning",
       "isFeatured": true
     },
     {
@@ -1321,28 +1344,6 @@
       "location": "국내",
       "reward": "은행 채용",
       "summary": "카카오뱅크 | 콘텐츠 제작 어시스턴트 (체험형 인턴)",
-      "isFeatured": true
-    },
-    {
-      "id": "jumpit-55633324",
-      "title": "Robot System Engineer (신입)",
-      "organization": "플라잎",
-      "category": "intern",
-      "source": "점핏(Jumpit)",
-      "sourceUrl": "https://jumpit.saramin.co.kr/position/55633324",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-19",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/인턴",
-        "SW/솔루션",
-        "C++",
-        "Linux",
-        "Python"
-      ],
-      "location": "경기 성남시 분당구",
-      "reward": "IT 신입/인턴",
-      "summary": "플라잎 | Robot System Engineer (신입) | 기술스택: C++, Linux, Python, ROS",
       "isFeatured": true
     },
     {
@@ -1372,7 +1373,7 @@
       "source": "위비티(Wevity)",
       "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
       "startDate": "2026-11-30",
-      "deadline": "2026-12-21",
+      "deadline": "2026-12-20",
       "isAlwaysOpen": false,
       "tags": [
         "해커톤/경진대회",
@@ -1404,28 +1405,6 @@
       "location": "서울 강남구",
       "reward": "IT 신입/인턴",
       "summary": "드림어스컴퍼니 | 콘텐츠 플랫폼 백엔드 개발(신입) | 기술스택: Elasticsearch, Java, Kafka, Kotlin, MongoDB, MySQL, RabbitMQ, Golang, FFMPEG",
-      "isFeatured": true
-    },
-    {
-      "id": "jumpit-55655165",
-      "title": "멀웨어 분석가 신입 (Malware Analyst)",
-      "organization": "에스투더블유",
-      "category": "intern",
-      "source": "점핏(Jumpit)",
-      "sourceUrl": "https://jumpit.saramin.co.kr/position/55655165",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-23",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입/인턴",
-        "정보보안 담당자",
-        "C",
-        "C++",
-        "Docker"
-      ],
-      "location": "경기 성남시 분당구",
-      "reward": "IT 신입/인턴",
-      "summary": "에스투더블유 | 멀웨어 분석가 신입 (Malware Analyst) | 기술스택: C, C++, Docker, Git, Go, Jira, Kubernetes, Python, Rust, Notion",
       "isFeatured": true
     },
     {
@@ -1605,6 +1584,114 @@
       "isFeatured": true
     },
     {
+      "id": "jumpit-55706657",
+      "title": "정보보안 담당자 (경력1~3년)",
+      "organization": "에스비앤파트너스",
+      "category": "intern",
+      "source": "점핏(Jumpit)",
+      "sourceUrl": "https://jumpit.saramin.co.kr/position/55706657",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/인턴",
+        "정보보안 담당자",
+        "VPN",
+        "IPS"
+      ],
+      "location": "서울 금천구",
+      "reward": "IT 신입/인턴",
+      "summary": "에스비앤파트너스 | 정보보안 담당자 (경력1~3년) | 기술스택: VPN, IPS",
+      "isFeatured": true
+    },
+    {
+      "id": "jumpit-55706571",
+      "title": "정보보안 담당자 (신입)",
+      "organization": "에스비앤파트너스",
+      "category": "intern",
+      "source": "점핏(Jumpit)",
+      "sourceUrl": "https://jumpit.saramin.co.kr/position/55706571",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/인턴",
+        "정보보안 담당자",
+        "VPN",
+        "IPS"
+      ],
+      "location": "서울 금천구",
+      "reward": "IT 신입/인턴",
+      "summary": "에스비앤파트너스 | 정보보안 담당자 (신입) | 기술스택: VPN, IPS",
+      "isFeatured": true
+    },
+    {
+      "id": "jumpit-55706180",
+      "title": "백엔드/서버 개발자 (신입)",
+      "organization": "에스비앤파트너스",
+      "category": "intern",
+      "source": "점핏(Jumpit)",
+      "sourceUrl": "https://jumpit.saramin.co.kr/position/55706180",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/인턴",
+        "서버/백엔드 개발자",
+        "Java",
+        "JavaScript",
+        "Python"
+      ],
+      "location": "서울 금천구",
+      "reward": "IT 신입/인턴",
+      "summary": "에스비앤파트너스 | 백엔드/서버 개발자 (신입) | 기술스택: Java, JavaScript, Python",
+      "isFeatured": true
+    },
+    {
+      "id": "jumpit-55706174",
+      "title": "빅데이터 엔지니어 신입 모집",
+      "organization": "펫박스",
+      "category": "intern",
+      "source": "점핏(Jumpit)",
+      "sourceUrl": "https://jumpit.saramin.co.kr/position/55706174",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/인턴",
+        "프론트엔드 개발자",
+        "웹퍼블리셔",
+        "axios",
+        "CSS 3"
+      ],
+      "location": "서울 마포구",
+      "reward": "IT 신입/인턴",
+      "summary": "펫박스 | 빅데이터 엔지니어 신입 모집 | 기술스택: axios, CSS 3, HTML5, React, React Native, Vue.js, REST API",
+      "isFeatured": true
+    },
+    {
+      "id": "jumpit-55703516",
+      "title": "반도체 검사장비 SW 개발",
+      "organization": "디아이",
+      "category": "intern",
+      "source": "점핏(Jumpit)",
+      "sourceUrl": "https://jumpit.saramin.co.kr/position/55703516",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/인턴",
+        "SW/솔루션",
+        "C++",
+        "Linux",
+        "Qt"
+      ],
+      "location": "경기 화성시 동탄구",
+      "reward": "IT 신입/인턴",
+      "summary": "디아이 | 반도체 검사장비 SW 개발 | 기술스택: C++, Linux, Qt, Mfc, Visual C++",
+      "isFeatured": true
+    },
+    {
       "id": "linkareer-367316",
       "title": "[채용전환형/월 500만원] 모두닥 Problem Solver (Engineering Focused) 인턴",
       "organization": "모두닥 주식회사",
@@ -1700,25 +1787,6 @@
       "location": "국내",
       "reward": "해커톤/경진대회",
       "summary": "비디에이아이(BDAI) | 2027 제 2회 Superb AI X BDAI Vision AI 해커톤 | 직무: 과학/공학, 학술",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-356803",
-      "title": "[정규직]빅데이터 AI 플랫폼 개발",
-      "organization": "휴라",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/356803",
-      "startDate": "2026-11-30",
-      "deadline": "2027-01-12",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "시스템/ERP개발"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "휴라 | [정규직]빅데이터 AI 플랫폼 개발 | 직무: 시스템/ERP개발",
       "isFeatured": true
     },
     {
@@ -2709,7 +2777,7 @@
     },
     {
       "id": "toss-8099818003",
-      "title": "[토스] Treasury Manager(Junior)",
+      "title": "[토스] Treasury Manager (Junior)",
       "organization": "토스",
       "category": "kofia",
       "source": "토스 채용",
@@ -2724,7 +2792,7 @@
       ],
       "location": "국내",
       "reward": "핀테크 채용",
-      "summary": "토스 | Treasury Manager(Junior) | 주니어",
+      "summary": "토스 | Treasury Manager (Junior) | 주니어",
       "isFeatured": true
     },
     {
