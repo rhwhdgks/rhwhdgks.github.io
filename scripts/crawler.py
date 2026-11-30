@@ -153,6 +153,7 @@ KOFIA_LIST_URL = "https://www.kofia.or.kr/brd/m_96/list.do"
 KOFIA_VIEW_URL = "https://www.kofia.or.kr/brd/m_96/view.do?seq={seq}"
 KOFIA_SCAN_WINDOW = 120    # 최신 글 번호부터 거꾸로 확인할 최대 개수 (하루 3~5건 기준 약 4주)
 KOFIA_MAX_AGE_DAYS = 30    # 등록일이 이보다 오래된 공고가 연속으로 나오면 스캔 종료
+KOFIA_FAIL_STREAK_LIMIT = 6  # 상세 조회가 연속으로 이만큼 실패하면 접속이 막힌 것으로 보고 중단 (건당 최대 30초 대기 방지)
 
 # 제목(회사명 괄호 제외)에 있으면 제외할 무관 직무
 KOFIA_TITLE_BLACKLIST = [
@@ -242,6 +243,8 @@ def _kofia_field(page_html: str, label: str) -> str:
 def _kofia_detail(seq: int) -> Optional[Dict[str, Any]]:
     """상세 페이지 1건 파싱. 글이 없거나(삭제·다른 게시판) 제목을 못 읽으면 None"""
     page_html, complete = fetch_complete(KOFIA_VIEW_URL.format(seq=seq), tries=3, timeout=10)
+    if "서비스 중단 안내" in page_html or "Scheduled maintenance" in page_html:
+        return None  # 사이트 점검 공지 페이지 (조회 실패로 셈)
     title = _kofia_field(page_html, "제목")
     if not title:
         return {"_missing": True, "_complete": complete} if page_html else None
@@ -266,9 +269,13 @@ def _kofia_seed_seq(prev_items: List[Dict[str, Any]]) -> Optional[int]:
     urls = [f"{KOFIA_LIST_URL}?page={p}" for p in (1, 2, 3)] + [
         f"{KOFIA_LIST_URL}?srchTp=0&srchWord={urllib.parse.quote(w)}" for w in ["신입", "인턴", "운용"]
     ]
+    empty = 0
     for url in urls:
         page_html, _ = fetch_complete(url, tries=2, timeout=10)
         seqs.extend(int(s) for s in re.findall(r"view\.do\?seq=(\d+)", page_html))
+        empty = 0 if page_html else empty + 1
+        if empty >= 2:  # 목록이 연속으로 비면 접속이 막힌 것으로 보고 나머지 목록 요청 생략
+            break
     for item in prev_items:
         m = re.match(r"^kofia-(\d+)$", str(item.get("id", "")))
         if m:
@@ -294,24 +301,33 @@ def crawl_kofia(prev_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[
         return _kofia_carry_over(prev_kofia)
 
     # 시드보다 새 글이 있는지 위로 확인 (빈 번호 5개 연속이면 중단)
-    top, misses, probe = seed, 0, seed + 1
+    top, misses, probe, probe_failed = seed, 0, seed + 1, 0
     while misses < 5 and probe <= seed + 60:
         d = _kofia_detail(probe)
         if d and not d.get("_missing"):
             top, misses = probe, 0
         else:
             misses += 1
+            probe_failed += d is None
         probe += 1
         time.sleep(0.15)
+    if probe_failed >= 5:
+        print("  - KOFIA 상세 페이지를 열 수 없습니다(사이트 점검 또는 접속 차단). 이전 수집 결과를 유지합니다.")
+        return _kofia_carry_over(prev_kofia)
 
     fetched = truncated = failed = 0
-    old_streak = 0
+    old_streak = fail_streak = 0
     for seq in range(top, top - KOFIA_SCAN_WINDOW, -1):
         d = _kofia_detail(seq)
         time.sleep(0.15)
         if d is None:
             failed += 1
+            fail_streak += 1
+            if fail_streak >= KOFIA_FAIL_STREAK_LIMIT:
+                print(f"  - KOFIA 상세 조회가 {fail_streak}건 연속 실패해 스캔을 중단합니다.")
+                break
             continue
+        fail_streak = 0
         if d.get("_missing"):
             continue
         fetched += 1

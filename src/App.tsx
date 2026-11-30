@@ -33,15 +33,15 @@ import { ResumeCheatsheetView } from './components/ResumeCheatsheetView';
 import { FINANCE_GROUPS, FinanceGroup, matchesFinanceGroup } from './utils/financeGroup';
 import { createDismissMatcher, makeDismissKey } from './utils/dismissMatch';
 import { isStudentEligible } from './utils/studentFilter';
-import { getInternType, INTERN_TYPES, INTERN_TYPE_META, InternType } from './utils/internType';
+import { getInternType, getJobTrack, getPostingBadge, InternType, JOB_TRACKS, JOB_TRACK_META, JobTrack } from './utils/internType';
 
 const BOOKMARK_STORAGE_KEY = 'career_radar_bookmarks_v1';
 const PROGRESS_STORAGE_KEY = 'career_radar_progress_v1';
 const DISMISSED_STORAGE_KEY = 'career_radar_dismissed_v1';
 const STUDENT_ONLY_STORAGE_KEY = 'career_radar_student_only_v1';
 
-type InternFilter = 'all' | InternType;
-const INTERN_FILTER_CATEGORIES: CategoryType[] = ['all', 'intern', 'kofia'];
+type TrackFilter = 'all' | JobTrack;
+const TRACK_FILTER_CATEGORIES: CategoryType[] = ['all', 'intern', 'kofia'];
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 목록용 짧은 마감 표기 */
@@ -103,7 +103,7 @@ export function App() {
   const [hideClosed, setHideClosed] = useState<boolean>(true);
   const [onlyUrgent, setOnlyUrgent] = useState<boolean>(false);
   const [onlyBookmarked, setOnlyBookmarked] = useState<boolean>(false);
-  const [internFilter, setInternFilter] = useState<InternFilter>('all');
+  const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
   const [studentOnly, setStudentOnly] = useState<boolean>(() => {
     try {
       return localStorage.getItem(STUDENT_ONLY_STORAGE_KEY) !== 'false';
@@ -220,8 +220,9 @@ export function App() {
 
   // 재학 중 지원 가능한 비연계 인턴 · 해커톤/공모전만 보기 필터
   // 채용연계형만 볼 때는 재학 필터를 적용하지 않음 (재학 필터가 채용연계형을 제외하기 때문)
-  const showInternFilter = INTERN_FILTER_CATEGORIES.includes(selectedCategory);
-  const studentFilterActive = studentOnly && !(showInternFilter && internFilter === 'conversion');
+  // 신입·채용연계형만 볼 때는 재학 필터를 적용하지 않음 (재학 필터가 신입·채용연계형을 제외하기 때문)
+  const showTrackFilter = TRACK_FILTER_CATEGORIES.includes(selectedCategory);
+  const studentFilterActive = studentOnly && !(showTrackFilter && trackFilter === 'entry');
   const scopedAllItems = useMemo(
     () => (studentFilterActive ? visibleAllItems.filter(isStudentEligible) : visibleAllItems),
     [visibleAllItems, studentFilterActive]
@@ -233,20 +234,25 @@ export function App() {
     return m;
   }, [visibleAllItems]);
 
-  // 인턴 유형별 개수 (현재 분야 탭 기준, 채용연계형은 재학 필터와 무관하게 셈)
-  const internTypeCounts = useMemo(() => {
-    const counts: Record<InternType, number> = { experience: 0, conversion: 0, unspecified: 0 };
+  const trackMap = useMemo(() => {
+    const m = new Map<string, JobTrack | null>();
+    for (const it of visibleAllItems) m.set(it.id, getJobTrack(it, internTypeMap.get(it.id) ?? null));
+    return m;
+  }, [visibleAllItems, internTypeMap]);
+
+  // 구분별 개수 (현재 분야 탭 기준, 신입·채용연계형은 재학 필터와 무관하게 셈)
+  const trackCounts = useMemo(() => {
+    const counts: Record<JobTrack, number> = { entry: 0, trial: 0 };
     for (const it of visibleAllItems) {
-      const type = internTypeMap.get(it.id);
-      if (!type) continue;
+      const track = trackMap.get(it.id);
+      if (!track) continue;
       if (selectedCategory !== 'all' && it.category !== selectedCategory) continue;
       if (hideClosed && getDdayInfo(it.deadline, it.isAlwaysOpen).status === 'closed') continue;
-      if (type !== 'conversion' && studentOnly && !isStudentEligible(it)) continue;
-      counts[type]++;
+      if (track === 'trial' && studentOnly && !isStudentEligible(it)) continue;
+      counts[track]++;
     }
     return counts;
-  }, [visibleAllItems, internTypeMap, selectedCategory, hideClosed, studentOnly]);
-
+  }, [visibleAllItems, trackMap, selectedCategory, hideClosed, studentOnly]);
 
   const hiddenByStudentFilterCount = studentFilterActive ? visibleAllItems.length - scopedAllItems.length : 0;
 
@@ -388,7 +394,7 @@ export function App() {
       if (selectedSource !== 'all' && item.source !== selectedSource) {
         return false;
       }
-      if (showInternFilter && internFilter !== 'all' && internTypeMap.get(item.id) !== internFilter) {
+      if (showTrackFilter && trackFilter !== 'all' && trackMap.get(item.id) !== trackFilter) {
         return false;
       }
       if (selectedCategory === 'kofia' && !matchesFinanceGroup(item, financeGroup)) {
@@ -464,9 +470,9 @@ export function App() {
     selectedSource,
     financeGroup,
     sortBy,
-    showInternFilter,
-    internFilter,
-    internTypeMap,
+    showTrackFilter,
+    trackFilter,
+    trackMap,
   ]);
 
   // 금융권 탭 세부 필터별 개수
@@ -481,7 +487,7 @@ export function App() {
     setSelectedCategory('all');
     setSelectedSource('all');
     setFinanceGroup('all');
-    setInternFilter('all');
+    setTrackFilter('all');
     setSearchQuery('');
     setOnlyUrgent(false);
     setOnlyBookmarked(false);
@@ -620,23 +626,23 @@ export function App() {
                 </div>
               )}
 
-              {/* 인턴 유형 */}
-              {showInternFilter && (
-                <div className="segmented" role="group" aria-label="인턴 유형">
-                  <span className="seg-label">인턴 유형</span>
-                  <button type="button" aria-pressed={internFilter === 'all'} onClick={() => setInternFilter('all')}>
+              {/* 신입·채용연계형 / 체험형 인턴 */}
+              {showTrackFilter && (
+                <div className="segmented" role="group" aria-label="채용 구분">
+                  <span className="seg-label">구분</span>
+                  <button type="button" aria-pressed={trackFilter === 'all'} onClick={() => setTrackFilter('all')}>
                     전체
                   </button>
-                  {INTERN_TYPES.map((type) => (
+                  {JOB_TRACKS.map((track) => (
                     <button
-                      key={type}
+                      key={track}
                       type="button"
-                      title={INTERN_TYPE_META[type].hint}
-                      aria-pressed={internFilter === type}
-                      onClick={() => setInternFilter(internFilter === type ? 'all' : type)}
+                      title={JOB_TRACK_META[track].hint}
+                      aria-pressed={trackFilter === track}
+                      onClick={() => setTrackFilter(trackFilter === track ? 'all' : track)}
                     >
-                      {INTERN_TYPE_META[type].label}
-                      <span className="count">{internTypeCounts[type]}</span>
+                      {JOB_TRACK_META[track].label}
+                      <span className="count">{trackCounts[track]}</span>
                     </button>
                   ))}
                 </div>
@@ -769,13 +775,13 @@ export function App() {
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
                   {CATEGORY_META[selectedCategory].label}
-                  {showInternFilter && internFilter !== 'all' && ` · ${INTERN_TYPE_META[internFilter].label} 인턴`}
+                  {showTrackFilter && trackFilter !== 'all' && ` · ${JOB_TRACK_META[trackFilter].label}`}
                 </h2>
                 <span className="text-xs font-medium text-slate-600 tabular-nums">
                   {filteredItems.length}건
                 </span>
-                {studentOnly && showInternFilter && internFilter === 'conversion' && (
-                  <span className="text-xs text-slate-600">대부분 졸업(예정)자 대상이라 재학 필터와 관계없이 표시</span>
+                {studentOnly && showTrackFilter && trackFilter === 'entry' && (
+                  <span className="text-xs text-slate-600">졸업(예정)자 대상이 많아 재학 필터와 관계없이 표시</span>
                 )}
                 {studentFilterActive && hiddenByStudentFilterCount > 0 && (
                   <button
@@ -794,7 +800,7 @@ export function App() {
                   searchQuery ||
                   onlyUrgent ||
                   onlyBookmarked ||
-                  internFilter !== 'all') && (
+                  trackFilter !== 'all') && (
                   <button
                     type="button"
                     onClick={resetFilters}
@@ -862,7 +868,7 @@ export function App() {
                   const progressEntry = progressMap.get(item.id);
                   const fit = analyzeOpportunityFit(item);
 
-                  const internType = internTypeMap.get(item.id);
+                  const badge = getPostingBadge(item, internTypeMap.get(item.id) ?? null);
 
                   return (
                     <article key={item.id} className="opportunity-row">
@@ -875,9 +881,9 @@ export function App() {
                       <div className="opportunity-main">
                         <p className="opportunity-company">
                           <span>{displayOrg(item.organization)}</span>
-                          {internType && internType !== 'unspecified' && (
-                            <span className={`intern-badge is-${internType}`} title={INTERN_TYPE_META[internType].hint}>
-                              {INTERN_TYPE_META[internType].label} 인턴
+                          {badge && (
+                            <span className={`intern-badge is-${badge.kind}`} title={badge.hint}>
+                              {badge.label}
                             </span>
                           )}
                         </p>

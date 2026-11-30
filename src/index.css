@@ -118,6 +118,8 @@
 .intern-badge { padding: 1px 7px; border: 1px solid; border-radius: 4px; font-size: 12px; font-weight: 700; line-height: 1.5; }
 .intern-badge.is-experience { color: #1d6440; background: #eaf5ef; border-color: #c3e1cf; }
 .intern-badge.is-conversion { color: var(--accent); background: var(--selection); border-color: #d6d1f1; }
+.intern-badge.is-unspecified { color: #4f554f; background: #f1f1ec; border-color: #dcddd5; }
+.intern-badge.is-entry { color: #1d4f8a; background: #eaf1fa; border-color: #c8d9ef; }
 .opportunity-main h3 { margin-block: 5px 6px; font-size: 16px; font-weight: 650; line-height: 1.45; letter-spacing: -.01em; }
 .opportunity-main h3 button { text-align: left; overflow-wrap: anywhere; }
 .opportunity-main h3 button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
