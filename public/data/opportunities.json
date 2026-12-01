@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-01 08:57 KST",
-  "totalCount": 143,
+  "updatedAt": "2026-12-01 10:39 KST",
+  "totalCount": 145,
   "sourceCounts": {
     "금융사 채용사이트": 12,
-    "기업 채용사이트": 19,
-    "링커리어": 77,
+    "기업 채용사이트": 20,
+    "링커리어": 78,
     "금융투자협회(KOFIA)": 17,
     "위비티(Wevity)": 3,
     "점핏(Jumpit)": 14,
@@ -765,6 +765,24 @@
       "location": "국내",
       "reward": "은행 채용",
       "summary": "카카오뱅크 | AI Native 인증 서비스 기획자 (채용연계형 인턴)",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-368025",
+      "title": "[EY한영] 컨설팅부문 글로벌 AI프로젝트 PMO 인턴",
+      "organization": "EY한영",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/368025",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-07",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "EY한영 | [EY한영] 컨설팅부문 글로벌 AI프로젝트 PMO 인턴",
       "isFeatured": true
     },
     {
@@ -1654,6 +1672,25 @@
       "location": "경기 화성시 동탄구",
       "reward": "IT 신입/인턴",
       "summary": "디아이 | 반도체 검사장비 SW 개발 | 기술스택: C++, Linux, Qt, Mfc, Visual C++",
+      "isFeatured": true
+    },
+    {
+      "id": "kt-274051",
+      "title": "[kt nasmedia] 2026년 12월 kt nasmedia 채용 (채용 시 마감)",
+      "organization": "kt nasmedia",
+      "category": "intern",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://kt.recruiter.co.kr/career/jobs/136134",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-31",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/경력",
+        "대기업"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "kt nasmedia | [kt nasmedia] 2026년 12월 kt nasmedia 채용 (채용 시 마감) | 신입/경력",
       "isFeatured": true
     },
     {
