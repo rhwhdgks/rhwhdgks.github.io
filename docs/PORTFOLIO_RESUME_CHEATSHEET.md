@@ -11,7 +11,7 @@
 2. 미래에셋 AI Festival · DART 공시 질의응답 Agent (`mirae-asset-dart`) · 2026.07 ~ 2026.09
 3. 제6회 K-인공지능 제조데이터 분석 경진대회 · 사출성형 품질불량 예측 (`camp-molding`) · 2026.09 ~ 2026.10
 4. 제7회 공군 창의·혁신 해커톤 · 쓰레기통 최적 배치 시뮬레이터 (`Air-Force-Hackathon`) · 2025.05 ~ 2025.08
-5. AI피셜 · LLM이 심판을 보는 실시간 멀티플레이 파티게임 (`llmgame`) · 2026.08 ~ 2026.11
+5. AI피셜 · LLM이 심판을 보는 실시간 멀티플레이 파티게임 (`aipicial`) · 2026.08 ~ 2026.11
 
 ## 지원 직무별 추천 순서와 핵심 역량
 
@@ -491,7 +491,7 @@ Binance·OKX·Hyperliquid·Gate 선물 거래소를 같은 구조로 연동하�
 
 ---
 
-## 5. AI피셜 · LLM이 심판을 보는 실시간 멀티플레이 파티게임 (`llmgame`)
+## 5. AI피셜 · LLM이 심판을 보는 실시간 멀티플레이 파티게임 (`aipicial`)
 
 | 항목 | 내용 |
 | --- | --- |
@@ -500,7 +500,7 @@ Binance·OKX·Hyperliquid·Gate 선물 거래소를 같은 구조로 연동하�
 | 역할 | 개인 프로젝트 · 기획·백엔드·웹 클라이언트·배포 전담 |
 | 기술 | TypeScript, Cloudflare Workers, Durable Objects, R2, WebSocket, Analytics Engine, Gemini Flash-Lite, SwiftUI (iOS 준비) |
 | 역량 | 실시간 처리, 성능·자원 최적화, 상태 일관성, 동시성, LLM 설계·검증 |
-| 저장소 | `rhwhdgks/llmgame` (비공개 저장소) |
+| 저장소 | [rhwhdgks/aipicial](https://github.com/rhwhdgks/aipicial) |
 | 서비스 | [aips.kr](https://aips.kr) |
 
 **포트폴리오 1줄 요약:** 플레이테스트 지표를 근거로 LLM 사진 판정 실패와 긴 대기 시간을 크게 줄인 실시간 멀티플레이 웹게임
