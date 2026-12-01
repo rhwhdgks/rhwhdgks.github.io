@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-01 10:39 KST",
-  "totalCount": 145,
+  "updatedAt": "2026-12-01 18:07 KST",
+  "totalCount": 150,
   "sourceCounts": {
-    "금융사 채용사이트": 12,
-    "기업 채용사이트": 20,
+    "금융사 채용사이트": 13,
+    "기업 채용사이트": 25,
     "링커리어": 78,
-    "금융투자협회(KOFIA)": 17,
+    "금융투자협회(KOFIA)": 16,
     "위비티(Wevity)": 3,
     "점핏(Jumpit)": 14,
     "토스 채용": 1
@@ -196,25 +196,6 @@
       "location": "국내",
       "reward": "대외활동/교육",
       "summary": "건강보험심사평가원 | 2026년 보건의료 빅데이터 미래포럼 | 직무: 기타, 강연",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43232",
-      "title": "[이지스자산운용] 리얼에셋부문 투자3그룹 단기계약직 모집",
-      "organization": "이지스자산운용",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43232",
-      "startDate": "2026-11-20",
-      "deadline": "2026-12-03",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입 가능"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "IGIS자산운용 리얼에셋부문 투자3그룹 단기계약직 모집에 많은 관심과 지원 바랍니다 . 1. 모집부문 : - 리얼에셋부문 투자3그룹 - 단기계약직 O명 2. 담당업무 : - 국내 부동산 개발사업 및 투자검토 관련 리서치 지원 - 부동산 시장자료 및 투자 관련 데이터 취합·가공·분석 - 사업성 검토 및 투자 관련 보고서 작성 지원 - 기타 부동산 투자·개발 관련 업무 보조 3. 지원자격 및 우...",
       "isFeatured": true
     },
     {
@@ -923,6 +904,26 @@
       "isFeatured": true
     },
     {
+      "id": "wevity-112601",
+      "title": "2026년 생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
+      "organization": "사립학교교직원연금공단",
+      "category": "hackathon",
+      "source": "위비티(Wevity)",
+      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112601",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-09",
+      "isAlwaysOpen": false,
+      "tags": [
+        "해커톤/경진대회",
+        "AI/데이터",
+        "SW개발"
+      ],
+      "location": "온/오프라인",
+      "reward": "시상금 및 상장",
+      "summary": "사립학교교직원연금공단 주최 | 2026년 생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
+      "isFeatured": true
+    },
+    {
       "id": "linkareer-363703",
       "title": "[체험형인턴십] 금융권 직무체험캠프",
       "organization": "(주)글로벌금융판매",
@@ -940,26 +941,6 @@
       "location": "국내",
       "reward": "금융권 채용",
       "summary": "(주)글로벌금융판매 | [체험형인턴십] 금융권 직무체험캠프",
-      "isFeatured": true
-    },
-    {
-      "id": "wevity-112601",
-      "title": "2026년 생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
-      "organization": "사립학교교직원연금공단",
-      "category": "hackathon",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112601",
-      "startDate": "2026-12-01",
-      "deadline": "2026-12-10",
-      "isAlwaysOpen": false,
-      "tags": [
-        "해커톤/경진대회",
-        "AI/데이터",
-        "SW개발"
-      ],
-      "location": "온/오프라인",
-      "reward": "시상금 및 상장",
-      "summary": "사립학교교직원연금공단 주최 | 2026년 생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
       "isFeatured": true
     },
     {
@@ -989,7 +970,7 @@
       "source": "위비티(Wevity)",
       "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112438",
       "startDate": "2026-12-01",
-      "deadline": "2026-12-12",
+      "deadline": "2026-12-11",
       "isAlwaysOpen": false,
       "tags": [
         "해커톤/경진대회",
@@ -1179,6 +1160,25 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-368109",
+      "title": "신입인데 실무경험은 어디서? 서비스기획 기초부터 AI 앱 구현까지! (~12/13)",
+      "organization": "주식회사 하이테커",
+      "category": "activity",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/368109",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-13",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "기타"
+      ],
+      "location": "국내",
+      "reward": "대외활동/교육",
+      "summary": "주식회사 하이테커 | 신입인데 실무경험은 어디서? 서비스기획 기초부터 AI 앱 구현까지! (~12/13) | 직무: 기타",
+      "isFeatured": true
+    },
+    {
       "id": "kofia-43340",
       "title": "[다올투자증권] 금융기관 세일즈 신입 및 경력사원 채용",
       "organization": "다올투자증권",
@@ -1309,6 +1309,25 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-368128",
+      "title": "[토스뱅크] 인프라 전직군 집중채용",
+      "organization": "토스뱅크",
+      "category": "kofia",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/368128",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-14",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "국내",
+      "reward": "금융권 채용",
+      "summary": "토스뱅크 | [토스뱅크] 인프라 전직군 집중채용",
+      "isFeatured": true
+    },
+    {
       "id": "recruiter-kakaobank-273858",
       "title": "[카카오뱅크] 콘텐츠 제작 어시스턴트 (체험형 인턴)",
       "organization": "카카오뱅크",
@@ -1356,7 +1375,7 @@
       "source": "위비티(Wevity)",
       "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
       "startDate": "2026-12-01",
-      "deadline": "2026-12-21",
+      "deadline": "2026-12-20",
       "isAlwaysOpen": false,
       "tags": [
         "해커톤/경진대회",
@@ -1827,45 +1846,6 @@
       "location": "국내",
       "reward": "인턴/신입",
       "summary": "인피니언테크놀로지스코리아 | [인피니언테크놀로지스코리아] Internship - Engineering (AI & Embedded Solutions) | 직무: AI/ML엔지니어",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-357837",
-      "title": "메이아이 머신러닝 엔지니어 (ML Engineer) 채용",
-      "organization": "(주)메이아이",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/357837",
-      "startDate": "2026-12-01",
-      "deadline": "2027-01-17",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "(주)메이아이 | 메이아이 머신러닝 엔지니어 (ML Engineer) 채용 | 직무: AI/ML엔지니어",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-357809",
-      "title": "[LG경영개발원] AI Engineer Internship - Agentic AI (Backend)",
-      "organization": "LG경영개발원",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/357809",
-      "startDate": "2026-12-01",
-      "deadline": "2027-01-17",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "백엔드/서버개발",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "LG경영개발원 | [LG경영개발원] AI Engineer Internship - Agentic AI (Backend) | 직무: 백엔드/서버개발, AI/ML엔지니어",
       "isFeatured": true
     },
     {
@@ -2606,44 +2586,53 @@
       "isFeatured": true
     },
     {
-      "id": "linkareer-367450",
-      "title": "[카카오] Multimodal LLM Application Research Engineer_인턴",
+      "id": "kakao-P-14593",
+      "title": "Foundation Model Research Engineer_인턴",
       "organization": "카카오",
       "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/367450",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14593",
       "startDate": "2026-12-01",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
         "인턴",
+        "대기업",
         "시스템/ERP개발",
         "AI/ML엔지니어"
       ],
-      "location": "국내",
+      "location": "판교",
       "reward": "인턴/신입",
-      "summary": "카카오 | [카카오] Multimodal LLM Application Research Engineer_인턴 | 직무: 시스템/ERP개발, AI/ML엔지니어",
-      "isFeatured": true
+      "summary": "카카오 | Foundation Model Research Engineer_인턴 | 인턴",
+      "isFeatured": true,
+      "aliases": [
+        "linkareer-367446"
+      ]
     },
     {
-      "id": "linkareer-367446",
-      "title": "[카카오] Foundation Model Research Engineer_인턴",
+      "id": "kakao-P-14595",
+      "title": "Multimodal LLM Application Research Engineer_인턴",
       "organization": "카카오",
       "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/367446",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14595",
       "startDate": "2026-12-01",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
         "인턴",
+        "AI/데이터",
+        "대기업",
         "시스템/ERP개발",
         "AI/ML엔지니어"
       ],
-      "location": "국내",
+      "location": "판교",
       "reward": "인턴/신입",
-      "summary": "카카오 | [카카오] Foundation Model Research Engineer_인턴 | 직무: 시스템/ERP개발, AI/ML엔지니어",
-      "isFeatured": true
+      "summary": "카카오 | Multimodal LLM Application Research Engineer_인턴 | 인턴",
+      "isFeatured": true,
+      "aliases": [
+        "linkareer-367450"
+      ]
     },
     {
       "id": "linkareer-367500",
@@ -2681,6 +2670,45 @@
       "location": "국내",
       "reward": "인턴/신입",
       "summary": "LG경영개발원 | [LG경영개발원] NLP Research Engineer Internship | 직무: AI/ML엔지니어",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-368251",
+      "title": "메이아이 주니어 소프트웨어 엔지니어 (Junior Software Engineer) · 채용 전환형 인턴",
+      "organization": "(주)메이아이",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/368251",
+      "startDate": "2026-12-01",
+      "deadline": "2027-03-01",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴",
+        "백엔드/서버개발"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "(주)메이아이 | 메이아이 주니어 소프트웨어 엔지니어 (Junior Software Engineer) · 채용 전환형 인턴 | 직무: 백엔드/서버개발",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-368175",
+      "title": "{SNJ LAB] 대만 주식시장 리서치 단기 인턴 채용",
+      "organization": "SNJ LAB",
+      "category": "kofia",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/368175",
+      "startDate": "2026-12-01",
+      "deadline": "2027-03-01",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "증권/투자/애널리스트"
+      ],
+      "location": "국내",
+      "reward": "금융권 채용",
+      "summary": "SNJ LAB | {SNJ LAB] 대만 주식시장 리서치 단기 인턴 채용 | 직무: 증권/투자/애널리스트",
       "isFeatured": true
     },
     {
@@ -2726,6 +2754,26 @@
       "aliases": [
         "linkareer-367023"
       ]
+    },
+    {
+      "id": "recruiter-kbank-134977",
+      "title": "[케이뱅크] 지출 담당자",
+      "organization": "케이뱅크",
+      "category": "kofia",
+      "source": "금융사 채용사이트",
+      "sourceUrl": "https://kbank.recruiter.co.kr/career/jobs/134977",
+      "startDate": "2026-12-01",
+      "deadline": null,
+      "isAlwaysOpen": true,
+      "tags": [
+        "금융권",
+        "은행",
+        "신입/경력"
+      ],
+      "location": "국내",
+      "reward": "은행 채용",
+      "summary": "케이뱅크 | 지출 담당자 | 신입/경력",
+      "isFeatured": true
     },
     {
       "id": "recruiter-kbank-134839",
@@ -2805,6 +2853,65 @@
       "location": "국내",
       "reward": "핀테크 채용",
       "summary": "토스 | Treasury Manager (Junior) | 주니어",
+      "isFeatured": true
+    },
+    {
+      "id": "kakao-P-14581",
+      "title": "생성형 모델 Research Engineer (Post-training) (신입/경력)",
+      "organization": "카카오",
+      "category": "intern",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14581",
+      "startDate": "2026-12-01",
+      "deadline": null,
+      "isAlwaysOpen": true,
+      "tags": [
+        "신입",
+        "대기업"
+      ],
+      "location": "판교",
+      "reward": "인턴/신입",
+      "summary": "카카오 | 생성형 모델 Research Engineer (Post-training) (신입/경력) | 신입",
+      "isFeatured": true
+    },
+    {
+      "id": "kakao-P-14558",
+      "title": "LLM Research Engineer (Post-training) (신입/경력)",
+      "organization": "카카오",
+      "category": "intern",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14558",
+      "startDate": "2026-12-01",
+      "deadline": null,
+      "isAlwaysOpen": true,
+      "tags": [
+        "신입",
+        "AI/데이터",
+        "대기업"
+      ],
+      "location": "판교",
+      "reward": "인턴/신입",
+      "summary": "카카오 | LLM Research Engineer (Post-training) (신입/경력) | 신입",
+      "isFeatured": true
+    },
+    {
+      "id": "kakao-P-14559",
+      "title": "LLM Research Engineer (Pre-training) (신입/경력)",
+      "organization": "카카오",
+      "category": "intern",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14559",
+      "startDate": "2026-12-01",
+      "deadline": null,
+      "isAlwaysOpen": true,
+      "tags": [
+        "신입",
+        "AI/데이터",
+        "대기업"
+      ],
+      "location": "판교",
+      "reward": "인턴/신입",
+      "summary": "카카오 | LLM Research Engineer (Pre-training) (신입/경력) | 신입",
       "isFeatured": true
     },
     {
