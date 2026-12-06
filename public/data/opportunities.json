@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 04:09 KST",
+  "updatedAt": "2026-12-06 15:32 KST",
   "totalCount": 152,
   "sourceCounts": {
     "금융투자협회(KOFIA)": 14,
@@ -1287,6 +1287,26 @@
       "isFeatured": true
     },
     {
+      "id": "wevity-112285",
+      "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
+      "organization": "세종사이버대학교",
+      "category": "hackathon",
+      "source": "위비티(Wevity)",
+      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
+      "startDate": "2026-12-06",
+      "deadline": "2026-12-20",
+      "isAlwaysOpen": false,
+      "tags": [
+        "해커톤/경진대회",
+        "AI/데이터",
+        "SW개발"
+      ],
+      "location": "온/오프라인",
+      "reward": "시상금 및 상장",
+      "summary": "세종사이버대학교 주최 | 세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
+      "isFeatured": true
+    },
+    {
       "id": "kofia-43392",
       "title": "[서스틴베스트] 2027년 정기주주총회 시즌 의안분석 인턴 채용",
       "organization": "서스틴베스트",
@@ -1322,26 +1342,6 @@
       "location": "국내",
       "reward": "인턴/신입",
       "summary": "kt p&m | [kt p&m] 2027년 상반기 신입사원 채용 | 신입",
-      "isFeatured": true
-    },
-    {
-      "id": "wevity-112285",
-      "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
-      "organization": "세종사이버대학교",
-      "category": "hackathon",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
-      "startDate": "2026-12-06",
-      "deadline": "2026-12-21",
-      "isAlwaysOpen": false,
-      "tags": [
-        "해커톤/경진대회",
-        "AI/데이터",
-        "SW개발"
-      ],
-      "location": "온/오프라인",
-      "reward": "시상금 및 상장",
-      "summary": "세종사이버대학교 주최 | 세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
       "isFeatured": true
     },
     {
