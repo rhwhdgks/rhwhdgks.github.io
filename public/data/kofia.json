@@ -1,7 +1,45 @@
 {
-  "updatedAt": "2026-12-07 08:30 KST",
-  "updatedAtUtc": "2026-12-06T23:31:46+00:00",
+  "updatedAt": "2026-12-07 13:30 KST",
+  "updatedAtUtc": "2026-12-07T04:32:20+00:00",
   "items": [
+    {
+      "id": "kofia-43432",
+      "title": "[코리아에셋투자증권] IB본부 신입사원 모집",
+      "organization": "코리아에셋투자증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43432",
+      "startDate": "2026-12-07",
+      "deadline": "2026-12-21",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "코리아에셋투자증권은 중소벤처기업금융, 비상장주식거래, 대체투자 분야 특화 증권사로서 투자가로부터 신뢰받는 우량 금융투자회사로 도약하고 있습니다. 1. 접수기간 : 12월 07일(월)~12월 14일(월) 23:55까지 2. 모집형태 : 계약직원(1년) 3. 근무지 : 여의도 4. 지원자격 - 신입 또는 경력 1년 미만자 - 4년제 졸업 또는 2027년 2월 이내 졸업 예정자 - MS Offic...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43431",
+      "title": "[리딩자산운용] 체험형 인턴 채용(3개월)",
+      "organization": "리딩자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43431",
+      "startDate": "2026-12-07",
+      "deadline": "2026-12-13",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "■ 모집부문 - 3개월 체험형 인턴 ■ 담당업무 - 선발 과정을 통해 업무 적합도에 따라 투자, 운용, 경영관리팀 내 배치 예정 - 각 팀의 업무 보조 - 인턴 기간 종료 후 평가에 따라 계약기간 연장 가능 ■ 자격 및 우대사항 - 정규 4년제 대학(이상) 기졸업자 및 졸업예정자로 근무에 지장에 없는 자 - 해외여행의 결격사유가 없는 자 - 금융 관련 자격증 (투자자산운용사 등) 소지자 우대...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43424",
       "title": "[에픽투자일임] 운용지원 백오피스 채용 안내",
