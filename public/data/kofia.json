@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-09 13:30 KST",
-  "updatedAtUtc": "2026-12-09T04:31:37+00:00",
+  "updatedAt": "2026-12-09 19:31 KST",
+  "updatedAtUtc": "2026-12-09T10:33:16+00:00",
   "items": [
+    {
+      "id": "kofia-43470",
+      "title": "[현대자산운용] 채권운용본부 인턴 채용",
+      "organization": "현대자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43470",
+      "startDate": "2026-12-09",
+      "deadline": "2026-12-15",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "현대자산운용 채권운용본부 인턴 채용을 아래와 같이 진행합니다. - 아 래 - 1. 채용 분야 - 채권운용본부 2. 채용 직급 및 인원 : 인턴 0명 3. 주요 업무 - 채권 운용 및 매매 업무 보조 - 채권 펀드 설정 및 사후관리 업무 보조 - 기타 채권운용그룹 업무 지원 4. 자격 및 우대사항 - MS Office 사용에 능숙한 자 - 금융기관 근무경력 또는 금융관련 자격증 보유자 - 보훈...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43432",
       "title": "[코리아에셋투자증권] IB본부 신입사원 모집",
