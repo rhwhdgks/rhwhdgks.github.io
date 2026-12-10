@@ -1,7 +1,66 @@
 {
-  "updatedAt": "2026-12-10 08:30 KST",
-  "updatedAtUtc": "2026-12-09T23:33:07+00:00",
+  "updatedAt": "2026-12-10 13:31 KST",
+  "updatedAtUtc": "2026-12-10T04:32:37+00:00",
   "items": [
+    {
+      "id": "kofia-43481",
+      "title": "[에픽투자일임] 운용지원 백오피스 채용 안내",
+      "organization": "에픽투자일임",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43481",
+      "startDate": "2026-12-10",
+      "deadline": "2026-12-31",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입 가능",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "에픽투자일임은 정확성과 신뢰를 바탕으로 백오피스 및 운용지원 역량을 강화하고, 회사와 함께 성장할 인재를 모집합니다. 1. 회사 소개 에픽투자일임은 2025년 설립된 신생 투자일임회사로 국내외 주식시장에서 구조적으로 성장하는 혁신기업을 발굴합니다. 글로벌 주식 운용 경험을 바탕으로 산업의 변화와 기업의 실적을 분석하고, AI와 데이터를 활용한 리서치를 통해 고객 자산의 장기적인 성장을 추구합...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43477",
+      "title": "[키움투자자산운용] 투자솔루션본부 상품2팀 인턴 모집",
+      "organization": "키움투자자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43477",
+      "startDate": "2026-12-10",
+      "deadline": "2026-12-13",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "1. 채용부문 ● 모집부문 : 투자솔루션본부 상품2팀 인턴 ● 인원 : 인턴 1명 (비전환형) ● 근무기간 : 채용 후 27년 2월 말일까지 근무 2. 담당업무 ● 정기 갱신 관련 문서작업 업무 지원 3. 자격요건 및 우대사항 [자격요건] ● 재학생 또는 수료생 ● 27년 2월 말일까지 근무 가능해야 함 [우대사항] ● 상경계열 전공자 ● MS Office 능통자 ● 관련업무 지식 보유자 4...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43476",
+      "title": "[한국투자증권] 리서치본부 인턴 모집 (PM업무)",
+      "organization": "한국투자증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43476",
+      "startDate": "2026-12-10",
+      "deadline": "2026-12-18",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "한국투자증권 리서치본부에서 Product Manager 업무 인턴을 모집합니다. 1. 모집인원(역할) : 1명 (Product Manager 업무 보조) 2. 근무시간: 주 5일, 오전 8시~오후 5시 (점심시간 1시간 제외) 3. 근무기간: 6개월 4. 근무처 : 한국투자증권 본사 리서치본부 5. 지원조건 및 우대사항 - 채용 결격 사유 (파산자, 금고 이상 형의 종료 또는 유예 5년 미경...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43470",
       "title": "[현대자산운용] 채권운용본부 인턴 채용",
