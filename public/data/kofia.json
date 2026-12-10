@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-10 13:31 KST",
-  "updatedAtUtc": "2026-12-10T04:32:37+00:00",
+  "updatedAt": "2026-12-10 19:31 KST",
+  "updatedAtUtc": "2026-12-10T10:33:08+00:00",
   "items": [
+    {
+      "id": "kofia-43499",
+      "title": "KIDB자금중개㈜ 자금시장본부 Back Office 신입(채용 연계형 인턴) 채용공고",
+      "organization": "케이아이디비채권중개",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43499",
+      "startDate": "2026-12-10",
+      "deadline": "2026-12-20",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "KIDB자금중개㈜ 에서 아래와 같이 신입(채용 연계형 인턴) 채용을 진행합니다. (당사 소개는 홈페이지 참조 http://www.kidb.com) - 아 래 - 1. 채용 분야 및 구분 ① 모집부문 : 자금시장본부 Back Office 신입(채용 연계형 인턴) - 금융기관간 자금중개(Call자금/REPO) Back Office 업무 - 영업지원 및 일반행정업무 ② 모집인원 : 신입 (채용 연...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43481",
       "title": "[에픽투자일임] 운용지원 백오피스 채용 안내",
@@ -235,46 +255,6 @@
       "location": "서울",
       "reward": "인턴십",
       "summary": "2027년 정기주주총회 시즌 의안분석 인턴 채용 서스틴베스트는 2012년 의안분석 서비스를 론칭한 국내 대표 의결권 자문사로, 2026년 정기주주총회 시즌을 함께할 인재를 모집하고 있습니다. 적극적인 주주권 행사를 비롯해 기업 지배구조, 스튜어드십 활동 등에 관심과 열정을 갖고 계신 분들의 많은 지원 부탁드립니다. → 근무기간 · 2027.01.18.(월) ~ 2027.03.31.(수) → ...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43375",
-      "title": "[넥스체인지] 시장감시·운영 (신입/경력) / IT영역 (경력)",
-      "organization": "넥스트레이드",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43375",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-11",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입",
-        "금융IT/보안"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "넥스체인지 주식회사(조각투자 장외거래소)는 금융당국으로부터 2026년 2월 13일(금) 예비인가를 받았으며, 높은 안정성과 경쟁력 있는 최고의 시스템을 구축하여 본인가를 취득하고 다양한 거래 서비스를 제공할 계획입니다. 넥스체인지에서 핵심 역할을 담당할 유능한 인재를 모집합니다. 1. 모집분야 (정규직) 1) 시장감시·운영 (신입/경력) 2) IT영역 (경력) - 시스템운영 및 DevOps ...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43366",
-      "title": "[넥스트증권] 해외주식 야간데스크 담당자 (신입/계약직)*",
-      "organization": "넥스트증권",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43366",
-      "startDate": "2026-12-01",
-      "deadline": "2026-12-15",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입",
-        "운용/리서치"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "직무 Summary 넥스트증권과 함께 해외주식 야간 데스크를 운영할 신입 담당자를 찾습니다. 해외주식 거래는 국내 심야 시간대에 집중되는 만큼, 안정적인 야간 운영은 넥스트증권 해외주식 서비스의 핵심입니다. 관련 실무 경험이 없더라도, 체계적인 교육과 OJT를 통해 야간 운영 전문가로 성장하고자 하는 분의 지원을 기다립니다! [주요 업무책임] - 해외주식 주문 내역 점검 및 브로커 협의 지원...",
       "isFeatured": true
     }
   ]
