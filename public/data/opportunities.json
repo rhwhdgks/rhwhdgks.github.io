@@ -1,33 +1,34 @@
 {
-  "updatedAt": "2026-12-11 05:39 KST",
-  "totalCount": 151,
+  "updatedAt": "2026-12-11 23:13 KST",
+  "totalCount": 158,
   "sourceCounts": {
-    "금융투자협회(KOFIA)": 12,
+    "금융투자협회(KOFIA)": 18,
     "링커리어": 86,
     "금융사 채용사이트": 14,
-    "기업 채용사이트": 22,
+    "기업 채용사이트": 23,
     "위비티(Wevity)": 2,
     "점핏(Jumpit)": 14,
     "토스 채용": 1
   },
   "items": [
     {
-      "id": "kofia-43399",
-      "title": "[IBK자산운용(주)] 전주사무소 인턴사원(계약직) 채용공고",
-      "organization": "아이비케이자산운용",
+      "id": "kofia-43470",
+      "title": "[현대자산운용] 채권운용본부 인턴 채용",
+      "organization": "현대자산운용",
       "category": "kofia",
       "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43399",
-      "startDate": "2026-12-01",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43470",
+      "startDate": "2026-12-09",
       "deadline": "2026-12-11",
       "isAlwaysOpen": false,
       "tags": [
         "금융권",
-        "인턴"
+        "인턴",
+        "운용/리서치"
       ],
       "location": "서울",
       "reward": "인턴십",
-      "summary": "1. 채용 분야 및 인원 ㅇ 마케팅본부 전주사무소 인턴사원 계약직 : ○명 - 국민연금 등 기관 마케팅 지원 - 전주사무소 운영 관련 제반 행정 업무 - 본사 및 전주사무소 간 업무 지원 2. 지원 자격 - 국민연금공단 사무소 (전북 전주시 덕진구 만성동) 근무 가능자 - 대학교 재학생 및 졸업자 (Full-Time 근무 가능자) - 엑셀, 파워포인트 활용 우수자 3. 가점 요건 - 취업지원...",
+      "summary": "현대자산운용 채권운용본부 인턴 채용을 아래와 같이 진행합니다. - 아 래 - 1. 채용 분야 - 채권운용본부 2. 채용 직급 및 인원 : 인턴 0명 3. 주요 업무 - 채권 운용 및 매매 업무 보조 - 채권 펀드 설정 및 사후관리 업무 보조 - 기타 채권운용그룹 업무 지원 4. 자격 및 우대사항 - MS Office 사용에 능숙한 자 - 금융기관 근무경력 또는 금융관련 자격증 보유자 - 보훈...",
       "isFeatured": true
     },
     {
@@ -86,66 +87,6 @@
       "location": "서울",
       "reward": "인턴십",
       "summary": "■ 모집부문 - 3개월 체험형 인턴 ■ 담당업무 - 선발 과정을 통해 업무 적합도에 따라 투자, 운용, 경영관리팀 내 배치 예정 - 각 팀의 업무 보조 - 인턴 기간 종료 후 평가에 따라 계약기간 연장 가능 ■ 자격 및 우대사항 - 정규 4년제 대학(이상) 기졸업자 및 졸업예정자로 근무에 지장에 없는 자 - 해외여행의 결격사유가 없는 자 - 금융 관련 자격증 (투자자산운용사 등) 소지자 우대...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43413",
-      "title": "[우리자산신탁] 채용연계형 인턴 모집 (12/4~12/13)",
-      "organization": "우리자산신탁",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43413",
-      "startDate": "2026-12-04",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴",
-        "신입"
-      ],
-      "location": "서울",
-      "reward": "인턴십",
-      "summary": "■ 모집내용 - 부문: 채용연계형 인턴 - 고용형태 : 기간제 근로자(6개월) ※ 인턴 기간 종료 후 평가(업무 적합도·근무태도·성과) 및 면접 등 전환심사를 거쳐 정규직 채용 여부 결정 - 필수요건 : 4년제 대학 졸업자 및 2027년 2월 졸업예정자(2027년 1월부터 근무가 가능한 자) - 우대사항 : 부동산 관련 학과 전공자 ■ 근무장소 : 서울 (서울특별시 강남구 테헤란로 301) ...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43409",
-      "title": "[DS투자증권] 리서치센터 투자전략팀 내부시스템 인프라 개발자 채용( ~12/18)",
-      "organization": "DS투자증권",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43409",
-      "startDate": "2026-12-04",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입 가능",
-        "운용/리서치",
-        "금융IT/보안"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "┃DS투자증권 리서치센터 투자전략팀 내부시스템 인프라 개발자 채용┃ 1. 채용부문 - 리서치센터 투자전략팀 내부시스템 인프라 개발자 0명 2. 담당업무 - 리서치센터 내부 시스템 및 데이터 인프라 설계/개발/운영 - 매크로/퀀트/자산배분 관련 데이터베이스 구축 및 관리 (수집,정제,가공,저장 자동화) - 국내외 경제지표, 금리, 환율, 원자재, 금융시장 데이터 파이프라인 개발 및 운영 - 리...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43407",
-      "title": "[아이엠증권] 각 부문별 신입(계약직) 채용",
-      "organization": "아이엠증권",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43407",
-      "startDate": "2026-12-04",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "[iM증권 각 부문별 신입(계약직) 채용] ※상세 공고내용은 채용홈페이지(https://imfnsec.recruiter.co.kr/career/jobs/136576) 또는 공고문(첨부파일)을 참조해 주시기 바랍니다.",
       "isFeatured": true
     },
     {
@@ -429,24 +370,22 @@
       "isFeatured": true
     },
     {
-      "id": "linkareer-367870",
-      "title": "[NH아문디자산운용] 경영관리부문 경영지원실 인턴사원 채용공고",
-      "organization": "NH아문디자산운용",
+      "id": "linkareer-368128",
+      "title": "[토스뱅크] 인프라 전직군 집중채용",
+      "organization": "토스뱅크",
       "category": "kofia",
       "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/367870",
+      "sourceUrl": "https://linkareer.com/activity/368128",
       "startDate": "2026-12-11",
       "deadline": "2026-12-14",
       "isAlwaysOpen": false,
       "tags": [
         "금융권",
-        "인턴",
-        "총무/법무/비서",
-        "사무/문서관리"
+        "신입"
       ],
       "location": "국내",
       "reward": "금융권 채용",
-      "summary": "NH아문디자산운용 | [NH아문디자산운용] 경영관리부문 경영지원실 인턴사원 채용공고 | 직무: 총무/법무/비서, 사무/문서관리",
+      "summary": "토스뱅크 | [토스뱅크] 인프라 전직군 집중채용",
       "isFeatured": true
     },
     {
@@ -468,25 +407,6 @@
       "location": "국내",
       "reward": "금융권 채용",
       "summary": "NH아문디자산운용 | [NH아문디자산운용] 대체투자부문 기업금융본부 인턴사원 채용공고 | 직무: 시장조사/리서치, 자산운용/펀드",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-368128",
-      "title": "[토스뱅크] 인프라 전직군 집중채용",
-      "organization": "토스뱅크",
-      "category": "kofia",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/368128",
-      "startDate": "2026-12-11",
-      "deadline": "2026-12-14",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입"
-      ],
-      "location": "국내",
-      "reward": "금융권 채용",
-      "summary": "토스뱅크 | [토스뱅크] 인프라 전직군 집중채용",
       "isFeatured": true
     },
     {
@@ -526,26 +446,6 @@
       "location": "국내",
       "reward": "금융권 채용",
       "summary": "(주)글로벌금융판매 | 신입도 경력을 보는시대. 인턴십으로 돌파하라",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43470",
-      "title": "[현대자산운용] 채권운용본부 인턴 채용",
-      "organization": "현대자산운용",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43470",
-      "startDate": "2026-12-09",
-      "deadline": "2026-12-15",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴",
-        "운용/리서치"
-      ],
-      "location": "서울",
-      "reward": "인턴십",
-      "summary": "현대자산운용 채권운용본부 인턴 채용을 아래와 같이 진행합니다. - 아 래 - 1. 채용 분야 - 채권운용본부 2. 채용 직급 및 인원 : 인턴 0명 3. 주요 업무 - 채권 운용 및 매매 업무 보조 - 채권 펀드 설정 및 사후관리 업무 보조 - 기타 채권운용그룹 업무 지원 4. 자격 및 우대사항 - MS Office 사용에 능숙한 자 - 금융기관 근무경력 또는 금융관련 자격증 보유자 - 보훈...",
       "isFeatured": true
     },
     {
@@ -674,6 +574,26 @@
       "isFeatured": true
     },
     {
+      "id": "kofia-43517",
+      "title": "[GB투자자문] 채권 리서치·투자콘텐츠 대학생 인턴 채용 (~12/18)",
+      "organization": "금융투자협회",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43517",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-18",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "[GB투자자문] 대학생 인턴 채용 공고 GB투자자문은 채권투자를 중심으로 시장을 분석하고 투자 포트폴리오를 자문하는 투자자문사입니다. 금융시장을 함께 공부하고 리서치와 투자 콘텐츠 제작에 참여할 대학생 인턴을 다음과 같이 모집하오니 많은 지원 바랍니다. ■ 모집부문 ? 대학생 인턴 1명 (채권 리서치 및 투자 콘텐츠) ■ 담당업무 ? 국내외 금융시장 및 채권 관련 자료 조사 ? 리서치 자료와...",
+      "isFeatured": true
+    },
+    {
       "id": "kofia-43476",
       "title": "[한국투자증권] 리서치본부 인턴 모집 (PM업무)",
       "organization": "한국투자증권",
@@ -752,26 +672,6 @@
       "isFeatured": true
     },
     {
-      "id": "recruiter-knbank-137085",
-      "title": "BNK경남은행 자금부 계약직 채용",
-      "organization": "경남은행",
-      "category": "kofia",
-      "source": "금융사 채용사이트",
-      "sourceUrl": "https://knbank.recruiter.co.kr/career/jobs/137085",
-      "startDate": "2026-12-10",
-      "deadline": "2026-12-20",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "은행",
-        "경력무관"
-      ],
-      "location": "국내",
-      "reward": "은행 채용",
-      "summary": "경남은행 | BNK경남은행 자금부 계약직 채용 | 경력무관",
-      "isFeatured": true
-    },
-    {
       "id": "linkareer-370215",
       "title": "[다날] 금융·투자 분석 인턴 채용 (6개월)",
       "organization": "다날",
@@ -809,6 +709,46 @@
       "isFeatured": true
     },
     {
+      "id": "wevity-112815",
+      "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집",
+      "organization": "한국원자력협력재단",
+      "category": "hackathon",
+      "source": "위비티(Wevity)",
+      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112815",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-20",
+      "isAlwaysOpen": false,
+      "tags": [
+        "해커톤/경진대회",
+        "AI/데이터",
+        "SW개발"
+      ],
+      "location": "온/오프라인",
+      "reward": "시상금 및 상장",
+      "summary": "한국원자력협력재단 주최 | [한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집",
+      "isFeatured": true
+    },
+    {
+      "id": "wevity-112285",
+      "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
+      "organization": "세종사이버대학교",
+      "category": "hackathon",
+      "source": "위비티(Wevity)",
+      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-20",
+      "isAlwaysOpen": false,
+      "tags": [
+        "해커톤/경진대회",
+        "AI/데이터",
+        "SW개발"
+      ],
+      "location": "온/오프라인",
+      "reward": "시상금 및 상장",
+      "summary": "세종사이버대학교 주최 | 세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
+      "isFeatured": true
+    },
+    {
       "id": "kofia-43432",
       "title": "[코리아에셋투자증권] IB본부 신입사원 모집",
       "organization": "코리아에셋투자증권",
@@ -825,25 +765,6 @@
       "location": "서울",
       "reward": "신입/인턴 채용",
       "summary": "코리아에셋투자증권은 중소벤처기업금융, 비상장주식거래, 대체투자 분야 특화 증권사로서 투자가로부터 신뢰받는 우량 금융투자회사로 도약하고 있습니다. 1. 접수기간 : 12월 07일(월)~12월 14일(월) 23:55까지 2. 모집형태 : 계약직원(1년) 3. 근무지 : 여의도 4. 지원자격 - 신입 또는 경력 1년 미만자 - 4년제 졸업 또는 2027년 2월 이내 졸업 예정자 - MS Offic...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43392",
-      "title": "[서스틴베스트] 2027년 정기주주총회 시즌 의안분석 인턴 채용",
-      "organization": "서스틴베스트",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43392",
-      "startDate": "2026-12-07",
-      "deadline": "2026-12-21",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴"
-      ],
-      "location": "서울",
-      "reward": "인턴십",
-      "summary": "2027년 정기주주총회 시즌 의안분석 인턴 채용 서스틴베스트는 2012년 의안분석 서비스를 론칭한 국내 대표 의결권 자문사로, 2026년 정기주주총회 시즌을 함께할 인재를 모집하고 있습니다. 적극적인 주주권 행사를 비롯해 기업 지배구조, 스튜어드십 활동 등에 관심과 열정을 갖고 계신 분들의 많은 지원 부탁드립니다. → 근무기간 · 2027.01.18.(월) ~ 2027.03.31.(수) → ...",
       "isFeatured": true
     },
     {
@@ -866,43 +787,23 @@
       "isFeatured": true
     },
     {
-      "id": "wevity-112815",
-      "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집",
-      "organization": "한국원자력협력재단",
-      "category": "hackathon",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112815",
+      "id": "linkareer-370639",
+      "title": "[무료 웨비나 초대] AI 시대에서 살아남는 방법!",
+      "organization": "스마트인재원",
+      "category": "activity",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/370639",
       "startDate": "2026-12-11",
       "deadline": "2026-12-21",
       "isAlwaysOpen": false,
       "tags": [
-        "해커톤/경진대회",
-        "AI/데이터",
-        "SW개발"
+        "대외활동/교육",
+        "강연",
+        "기타"
       ],
-      "location": "온/오프라인",
-      "reward": "시상금 및 상장",
-      "summary": "한국원자력협력재단 주최 | [한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집",
-      "isFeatured": true
-    },
-    {
-      "id": "wevity-112285",
-      "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
-      "organization": "세종사이버대학교",
-      "category": "hackathon",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&gp=1&ix=112285",
-      "startDate": "2026-12-11",
-      "deadline": "2026-12-21",
-      "isAlwaysOpen": false,
-      "tags": [
-        "해커톤/경진대회",
-        "AI/데이터",
-        "SW개발"
-      ],
-      "location": "온/오프라인",
-      "reward": "시상금 및 상장",
-      "summary": "세종사이버대학교 주최 | 세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
+      "location": "국내",
+      "reward": "대외활동/교육",
+      "summary": "스마트인재원 | [무료 웨비나 초대] AI 시대에서 살아남는 방법! | 직무: 강연, 기타",
       "isFeatured": true
     },
     {
@@ -968,6 +869,46 @@
       "isFeatured": true
     },
     {
+      "id": "kofia-43515",
+      "title": "[유안타증권] Equity솔루션팀 신입/경력직원 채용(~12/23)",
+      "organization": "유안타증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43515",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-23",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "[유안타증권] Equity솔루션팀 신입/경력직원 채용(~12/23) [모집분야] · 신입(종합직) · 경력(종합직) [주요업무] · 장외파생상품 영업(홀세일/리테일) 및 Sourcing Line 관리 · 팀내 Middle/Back 업무 지원 [자격요건] · 국내외 4년제 대학교 이상 학위 취득자(2027년 2월 졸업예정자 가능) [우대사항] · MS Office 활용능력 우수자 · 영어 능통...",
+      "isFeatured": true
+    },
+    {
+      "id": "recruiter-kakaobank-275165",
+      "title": "[카카오뱅크] 브랜드 디자인 어시스턴트 (체험형 인턴)",
+      "organization": "카카오뱅크",
+      "category": "kofia",
+      "source": "금융사 채용사이트",
+      "sourceUrl": "https://kakaobank.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275165",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-23",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "은행",
+        "인턴",
+        "체험형"
+      ],
+      "location": "국내",
+      "reward": "은행 채용",
+      "summary": "카카오뱅크 | 브랜드 디자인 어시스턴트 (체험형 인턴)",
+      "isFeatured": true
+    },
+    {
       "id": "recruiter-sks-274888",
       "title": "[SK증권] 리서치 AI 엔지니어 신입 및 경력 채용",
       "organization": "SK증권",
@@ -985,6 +926,25 @@
       "location": "국내",
       "reward": "증권 채용",
       "summary": "SK증권 | [SK증권] 리서치 AI 엔지니어 신입 및 경력 채용",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-370546",
+      "title": "【LG유플러스볼트업】 운영 데이터 체험형 인턴 모집 (3개월, 최대 6개월)",
+      "organization": "엘지유플러스볼트업",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/370546",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-23",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴",
+        "서비스기획/운영"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "엘지유플러스볼트업 | 【LG유플러스볼트업】 운영 데이터 체험형 인턴 모집 (3개월, 최대 6개월) | 직무: 서비스기획/운영",
       "isFeatured": true
     },
     {
@@ -1034,25 +994,102 @@
       "isFeatured": true
     },
     {
-      "id": "jumpit-55679696",
-      "title": "시스템 백엔드 개발자(주니어)",
-      "organization": "블랭크앤오토",
-      "category": "intern",
-      "source": "점핏(Jumpit)",
-      "sourceUrl": "https://jumpit.saramin.co.kr/position/55679696",
+      "id": "kofia-43535",
+      "title": "[하나펀드서비스] 인재개발부문 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43535",
       "startDate": "2026-12-11",
       "deadline": "2026-12-25",
       "isAlwaysOpen": false,
       "tags": [
-        "신입/인턴",
-        "서버/백엔드 개발자",
-        "Kotlin",
-        "MySQL",
-        "Node.js"
+        "금융권",
+        "신입",
+        "금융IT/보안"
       ],
-      "location": "경기 용인시 기흥구",
-      "reward": "IT 신입/인턴",
-      "summary": "블랭크앤오토 | 시스템 백엔드 개발자(주니어) | 기술스택: Kotlin, MySQL, Node.js, TypeScript",
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : 인재개발(HRD) (1) 업무 - 중장기 인재육성 전략 및 연간...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43532",
+      "title": "[하나펀드서비스] IT부문 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43532",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : IT (1) 업무 - Java 기반 어플리케이션 프레임워크 관리...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43530",
+      "title": "[하나펀드서비스] 투자정보 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43530",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : 투자정보 (1) 업무 - 운용사·보험사·연기금 등 기관의 운용정...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43529",
+      "title": "[하나펀드서비스] 주문관리(IT) 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43529",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : 주문관리(IT) (1) 업무 - 주문관리/펀드회계 시스템 개발 ...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43528",
+      "title": "[하나펀드서비스] AI/데이터 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43528",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "AI/데이터"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : AI/데이터 (1) 업무 - AI 활용 전략 수립 및 과제 발굴...",
       "isFeatured": true
     },
     {
@@ -1076,6 +1113,28 @@
       "isFeatured": true
     },
     {
+      "id": "jumpit-55679696",
+      "title": "시스템 백엔드 개발자(주니어)",
+      "organization": "블랭크앤오토",
+      "category": "intern",
+      "source": "점핏(Jumpit)",
+      "sourceUrl": "https://jumpit.saramin.co.kr/position/55679696",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입/인턴",
+        "서버/백엔드 개발자",
+        "Kotlin",
+        "MySQL",
+        "Node.js"
+      ],
+      "location": "경기 용인시 기흥구",
+      "reward": "IT 신입/인턴",
+      "summary": "블랭크앤오토 | 시스템 백엔드 개발자(주니어) | 기술스택: Kotlin, MySQL, Node.js, TypeScript",
+      "isFeatured": true
+    },
+    {
       "id": "jumpit-55678113",
       "title": "SW팀 소프트웨어 개발 보조 채용",
       "organization": "제이브이엠",
@@ -1094,6 +1153,45 @@
       "location": "대구",
       "reward": "IT 신입/인턴",
       "summary": "제이브이엠 | SW팀 소프트웨어 개발 보조 채용 | 기술스택: DeepLearning, SW",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-370823",
+      "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
+      "organization": "나인뮤직 아카데미",
+      "category": "contest",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/370823",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "공모전",
+        "예체능/패션"
+      ],
+      "location": "국내",
+      "reward": "공모전",
+      "summary": "나인뮤직 아카데미 | AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전 | 직무: 예체능/패션",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-370555",
+      "title": "[선착순 40명, 무료] AI로 콘텐츠 기획하는 법부터 현직자와의 네트워킹까지 | 마케터들의 은밀한 파티",
+      "organization": "위시스트",
+      "category": "activity",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/370555",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "대외활동/교육",
+        "마케터",
+        "강연"
+      ],
+      "location": "국내",
+      "reward": "대외활동/교육",
+      "summary": "위시스트 | [선착순 40명, 무료] AI로 콘텐츠 기획하는 법부터 현직자와의 네트워킹까지 | 마케터들의 은밀한 파티 | 직무: 마케터, 강연",
       "isFeatured": true
     },
     {
@@ -1160,6 +1258,48 @@
       "location": "경기 성남시 분당구",
       "reward": "IT 신입/인턴",
       "summary": "티엔에이치 | 백엔드 개발자 (신입) | 기술스택: Amazon EMR, Docker, Git, JavaScript, Jira, Node.js, PostgreSQL, TypeScript, SQL",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43506",
+      "title": "[한국펀드파트너스(舊 미래에셋펀드서비스)] 인프라 및 정보보호(디지털부문) 신입 또는 경력직원 채용(~12/27)",
+      "organization": "한국펀드파트너스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43506",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-27",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안",
+        "AI/데이터"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "한국펀드파트너스 (舊 미래에셋펀드서비스)는 500조원이 넘는 국내외 투자 운용자산을 관리하고 있는 TOP 3 펀드사무관리 전문회사입니다. 전문 IT 기술을 기반으로 정확한 펀드회계 처리, 편리한 주문관리, 다양한 펀드운용지원, 체계적인 컴플라이언스 점검 및 자동화된 리포트 생성 등 다양한 시스템을 자체 구축해서 운영하고 있습니다. 펀드회계, 금융IT 핵심 전문인력과 다양한 자체개발 시스템을 ...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43505",
+      "title": "[한국펀드파트너스(舊 미래에셋펀드서비스)] SW엔지니어(디지털부문) 신입직원 채용(~12/27)",
+      "organization": "한국펀드파트너스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43505",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-27",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안",
+        "AI/데이터"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "한국펀드파트너스 (舊 미래에셋펀드서비스)는 500조원이 넘는 국내외 투자 운용자산을 관리하고 있는 TOP 3 펀드사무관리 전문회사입니다. 전문 IT 기술을 기반으로 정확한 펀드회계 처리, 편리한 주문관리, 다양한 펀드운용지원, 체계적인 컴플라이언스 점검 및 자동화된 리포트 생성 등 다양한 시스템을 자체 구축해서 운영하고 있습니다. 펀드회계, 금융IT 핵심 전문인력과 다양한 자체개발 시스템을 ...",
       "isFeatured": true
     },
     {
@@ -1356,6 +1496,26 @@
       "location": "국내",
       "reward": "대외활동/교육",
       "summary": "금융사관학교 | [금융사관학교] 79기 모집(~12/30) | 직무: 강연",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43521",
+      "title": "[토브자산운용] 주식운용본부 인턴 채용",
+      "organization": "토브자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43521",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-31",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "철저한 기업분석을 기반으로 고객의 자산을 운용하는 토브자산운용에서 주식운용 인턴을 모집합니다. 주식 운용역으로 성장을 희망하는 역량있는 인재들의 지원을 기대합니다. 1. 모집부문 : 주식운용본부 인턴 2. 주요 업무 - 국내외 산업 및 기업 조사 분석 및 Raw data 관리 - 운용 관련 제반업무 지원 3. 채용조건 - 고용형태 : 인턴(정규직 전환 가능) - 계약기간 : 채용일로부터 3개...",
       "isFeatured": true
     },
     {
@@ -1643,45 +1803,6 @@
       "isFeatured": true
     },
     {
-      "id": "linkareer-362172",
-      "title": "[커넥트웨이브] [메이크샵] 프라이빗 클라우드 엔지니어 (신입)",
-      "organization": "커넥트웨이브",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/362172",
-      "startDate": "2026-12-11",
-      "deadline": "2027-02-02",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "시스템/ERP개발",
-        "DevOps/클라우드/보안"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "커넥트웨이브 | [커넥트웨이브] [메이크샵] 프라이빗 클라우드 엔지니어 (신입) | 직무: 시스템/ERP개발, DevOps/클라우드/보안",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-362167",
-      "title": "[주식회사 뷰티셀렉션] [바이오던스] 데이터 애널리스트 DA 인턴 (채용연계형)",
-      "organization": "주식회사 뷰티셀렉션",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/362167",
-      "startDate": "2026-12-11",
-      "deadline": "2027-02-02",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "데이터분석"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "주식회사 뷰티셀렉션 | [주식회사 뷰티셀렉션] [바이오던스] 데이터 애널리스트 DA 인턴 (채용연계형) | 직무: 데이터분석",
-      "isFeatured": true
-    },
-    {
       "id": "linkareer-363731",
       "title": "[Solution] AI Engineer Intern (체험형)",
       "organization": "주식회사 노타",
@@ -1737,25 +1858,6 @@
       "location": "국내",
       "reward": "인턴/신입",
       "summary": "카카오스타일 | [카카오스타일] [인턴] 데이터 품질 운영(DQ) | 직무: 데이터분석",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-363578",
-      "title": "[도루코] (상시) AI 개발 및 PoC 엔지니어 인턴사원(6개월) 상시채용",
-      "organization": "도루코",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/363578",
-      "startDate": "2026-12-11",
-      "deadline": "2027-02-09",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "도루코 | [도루코] (상시) AI 개발 및 PoC 엔지니어 인턴사원(6개월) 상시채용 | 직무: AI/ML엔지니어",
       "isFeatured": true
     },
     {
@@ -2420,27 +2522,6 @@
       "isFeatured": true
     },
     {
-      "id": "linkareer-369395",
-      "title": "[브리디] 풀스택 프로덕트 개발자 채용 (신입~경력 5년)",
-      "organization": "브리디",
-      "category": "intern",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/369395",
-      "startDate": "2026-12-11",
-      "deadline": "2027-03-07",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "프론트엔드개발",
-        "백엔드/서버개발",
-        "iOS/Android앱개발"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "브리디 | [브리디] 풀스택 프로덕트 개발자 채용 (신입~경력 5년) | 직무: 프론트엔드개발, 백엔드/서버개발, iOS/Android앱개발",
-      "isFeatured": true
-    },
-    {
       "id": "linkareer-370056",
       "title": "[디케이테크인] 카카오뱅크 상암 데이터센터 운영 채용",
       "organization": "디케이테크인",
@@ -2716,6 +2797,25 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-370636",
+      "title": "[아기 유니콘] Backend Engineer (Intern)",
+      "organization": "(주)에스티씨랩",
+      "category": "intern",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/370636",
+      "startDate": "2026-12-11",
+      "deadline": "2027-03-11",
+      "isAlwaysOpen": false,
+      "tags": [
+        "인턴",
+        "백엔드/서버개발"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "(주)에스티씨랩 | [아기 유니콘] Backend Engineer (Intern) | 직무: 백엔드/서버개발",
+      "isFeatured": true
+    },
+    {
       "id": "lg-1002176",
       "title": "[CDO] AI/빅데이터 분야 상시 모집",
       "organization": "LG에너지솔루션",
@@ -2733,6 +2833,26 @@
       "location": "서울특별시",
       "reward": "인턴/신입",
       "summary": "LG에너지솔루션 | [CDO] AI/빅데이터 분야 상시 모집 | 신입/경력",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43526",
+      "title": "[차파트너스자산운용] 운용지원본부 신입/경력 채용(~채용시까지)",
+      "organization": "차파트너스자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43526",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-20",
+      "isAlwaysOpen": true,
+      "tags": [
+        "금융권",
+        "신입",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "차파트너스자산운용㈜에서 함께할 인재를 아래와 같이 모집합니다. 1. 모집부문 - 채용인원: 1인 (신입~경력 2년 이하) - 부서: 운용지원본부 2. 담당업무 - 펀드 설정·해지 등 펀드 오퍼레이션 - 운용지시서 작성 및 매매 결제 지원 - 수탁사·사무관리사·판매사 커뮤니케이션 - 기준가격 검증 및 펀드 결산 지원 - 운용보고서 작성 및 유관기관 보고·공시 지원 - 기타 운용지원 업무 전반 ...",
       "isFeatured": true
     },
     {
@@ -2895,12 +3015,33 @@
       "isFeatured": true
     },
     {
-      "id": "gh-coupang-8332845",
-      "title": "[쿠팡] 이츠 카탈로그 데이터 분석 및 운영개선 담당자 (SQL/자동화) - 주니어",
+      "id": "line-3170",
+      "title": "Quantitative Researcher 채용연계형 인턴",
+      "organization": "LINE Investment Technologies ",
+      "category": "kofia",
+      "source": "기업 채용사이트",
+      "sourceUrl": "https://careers.linecorp.com/ko/jobs/3170",
+      "startDate": "2026-12-11",
+      "deadline": null,
+      "isAlwaysOpen": true,
+      "tags": [
+        "금융권",
+        "퀀트/트레이딩",
+        "인턴",
+        "대기업"
+      ],
+      "location": "분당",
+      "reward": "금융권 채용",
+      "summary": "LINE Investment Technologies  | Quantitative Researcher 채용연계형 인턴 | 인턴",
+      "isFeatured": true
+    },
+    {
+      "id": "gh-coupang-8475745",
+      "title": "[쿠팡] Data Protection & Governance (주니어)",
       "organization": "쿠팡",
       "category": "intern",
       "source": "기업 채용사이트",
-      "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8332845",
+      "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8475745",
       "startDate": "2026-12-11",
       "deadline": null,
       "isAlwaysOpen": true,
@@ -2911,7 +3052,7 @@
       ],
       "location": "서울",
       "reward": "인턴/신입",
-      "summary": "쿠팡 | [쿠팡] 이츠 카탈로그 데이터 분석 및 운영개선 담당자 (SQL/자동화) - 주니어 | 주니어",
+      "summary": "쿠팡 | [쿠팡] Data Protection & Governance (주니어) | 주니어",
       "isFeatured": true
     },
     {
