@@ -1,7 +1,185 @@
 {
-  "updatedAt": "2026-12-11 13:31 KST",
-  "updatedAtUtc": "2026-12-11T04:33:01+00:00",
+  "updatedAt": "2026-12-11 19:30 KST",
+  "updatedAtUtc": "2026-12-11T10:31:50+00:00",
   "items": [
+    {
+      "id": "kofia-43535",
+      "title": "[하나펀드서비스] 인재개발부문 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43535",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : 인재개발(HRD) (1) 업무 - 중장기 인재육성 전략 및 연간...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43532",
+      "title": "[하나펀드서비스] IT부문 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43532",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : IT (1) 업무 - Java 기반 어플리케이션 프레임워크 관리...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43530",
+      "title": "[하나펀드서비스] 투자정보 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43530",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : 투자정보 (1) 업무 - 운용사·보험사·연기금 등 기관의 운용정...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43529",
+      "title": "[하나펀드서비스] 주문관리(IT) 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43529",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : 주문관리(IT) (1) 업무 - 주문관리/펀드회계 시스템 개발 ...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43528",
+      "title": "[하나펀드서비스] AI/데이터 신입/경력직원 채용(~12/31)",
+      "organization": "하나펀드서비스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43528",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-25",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "AI/데이터"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "하나펀드서비스는 2003년 설립된 하나금융그룹 계열의 일반사무관리회사로, 펀드 회계와 기준가격 산출, 성과·리스크 관리 및 정보시스템을 제공합니다. 자산운용사와 연기금 고객의 신뢰를 바탕으로 2025년 업계 최초 수탁고 700조원을 돌파했습니다. 전문성을 갖추고 함께 성장할 인재 여러분의 많은 지원을 바랍니다. 1. 채용부문 : AI/데이터 (1) 업무 - AI 활용 전략 수립 및 과제 발굴...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43526",
+      "title": "[차파트너스자산운용] 운용지원본부 신입/경력 채용(~채용시까지)",
+      "organization": "차파트너스자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43526",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-20",
+      "isAlwaysOpen": true,
+      "tags": [
+        "금융권",
+        "신입",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "차파트너스자산운용㈜에서 함께할 인재를 아래와 같이 모집합니다. 1. 모집부문 - 채용인원: 1인 (신입~경력 2년 이하) - 부서: 운용지원본부 2. 담당업무 - 펀드 설정·해지 등 펀드 오퍼레이션 - 운용지시서 작성 및 매매 결제 지원 - 수탁사·사무관리사·판매사 커뮤니케이션 - 기준가격 검증 및 펀드 결산 지원 - 운용보고서 작성 및 유관기관 보고·공시 지원 - 기타 운용지원 업무 전반 ...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43521",
+      "title": "[토브자산운용] 주식운용본부 인턴 채용",
+      "organization": "토브자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43521",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-31",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "철저한 기업분석을 기반으로 고객의 자산을 운용하는 토브자산운용에서 주식운용 인턴을 모집합니다. 주식 운용역으로 성장을 희망하는 역량있는 인재들의 지원을 기대합니다. 1. 모집부문 : 주식운용본부 인턴 2. 주요 업무 - 국내외 산업 및 기업 조사 분석 및 Raw data 관리 - 운용 관련 제반업무 지원 3. 채용조건 - 고용형태 : 인턴(정규직 전환 가능) - 계약기간 : 채용일로부터 3개...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43517",
+      "title": "[GB투자자문] 채권 리서치·투자콘텐츠 대학생 인턴 채용 (~12/18)",
+      "organization": "금융투자협회",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43517",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-18",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "[GB투자자문] 대학생 인턴 채용 공고 GB투자자문은 채권투자를 중심으로 시장을 분석하고 투자 포트폴리오를 자문하는 투자자문사입니다. 금융시장을 함께 공부하고 리서치와 투자 콘텐츠 제작에 참여할 대학생 인턴을 다음과 같이 모집하오니 많은 지원 바랍니다. ■ 모집부문 ? 대학생 인턴 1명 (채권 리서치 및 투자 콘텐츠) ■ 담당업무 ? 국내외 금융시장 및 채권 관련 자료 조사 ? 리서치 자료와...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43515",
+      "title": "[유안타증권] Equity솔루션팀 신입/경력직원 채용(~12/23)",
+      "organization": "유안타증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43515",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-23",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "[유안타증권] Equity솔루션팀 신입/경력직원 채용(~12/23) [모집분야] · 신입(종합직) · 경력(종합직) [주요업무] · 장외파생상품 영업(홀세일/리테일) 및 Sourcing Line 관리 · 팀내 Middle/Back 업무 지원 [자격요건] · 국내외 4년제 대학교 이상 학위 취득자(2027년 2월 졸업예정자 가능) [우대사항] · MS Office 활용능력 우수자 · 영어 능통...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43506",
       "title": "[한국펀드파트너스(舊 미래에셋펀드서비스)] 인프라 및 정보보호(디지털부문) 신입 또는 경력직원 채용(~12/27)",
@@ -199,104 +377,6 @@
       "location": "서울",
       "reward": "신입/인턴 채용",
       "summary": "에픽투자일임은 정확성과 신뢰를 바탕으로 백오피스 및 운용지원 역량을 강화하고, 회사와 함께 성장할 인재를 모집합니다. 1. 회사 소개 에픽투자일임은 2025년 설립된 신생 투자일임회사로 국내외 주식시장에서 구조적으로 성장하는 혁신기업을 발굴합니다. 글로벌 주식 운용 경험을 바탕으로 산업의 변화와 기업의 실적을 분석하고, AI와 데이터를 활용한 리서치를 통해 고객 자산의 장기적인 성장을 추구합...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43413",
-      "title": "[우리자산신탁] 채용연계형 인턴 모집 (12/4~12/13)",
-      "organization": "우리자산신탁",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43413",
-      "startDate": "2026-12-04",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴",
-        "신입"
-      ],
-      "location": "서울",
-      "reward": "인턴십",
-      "summary": "■ 모집내용 - 부문: 채용연계형 인턴 - 고용형태 : 기간제 근로자(6개월) ※ 인턴 기간 종료 후 평가(업무 적합도·근무태도·성과) 및 면접 등 전환심사를 거쳐 정규직 채용 여부 결정 - 필수요건 : 4년제 대학 졸업자 및 2027년 2월 졸업예정자(2027년 1월부터 근무가 가능한 자) - 우대사항 : 부동산 관련 학과 전공자 ■ 근무장소 : 서울 (서울특별시 강남구 테헤란로 301) ...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43409",
-      "title": "[DS투자증권] 리서치센터 투자전략팀 내부시스템 인프라 개발자 채용( ~12/18)",
-      "organization": "DS투자증권",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43409",
-      "startDate": "2026-12-04",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입 가능",
-        "운용/리서치",
-        "금융IT/보안"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "┃DS투자증권 리서치센터 투자전략팀 내부시스템 인프라 개발자 채용┃ 1. 채용부문 - 리서치센터 투자전략팀 내부시스템 인프라 개발자 0명 2. 담당업무 - 리서치센터 내부 시스템 및 데이터 인프라 설계/개발/운영 - 매크로/퀀트/자산배분 관련 데이터베이스 구축 및 관리 (수집,정제,가공,저장 자동화) - 국내외 경제지표, 금리, 환율, 원자재, 금융시장 데이터 파이프라인 개발 및 운영 - 리...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43407",
-      "title": "[아이엠증권] 각 부문별 신입(계약직) 채용",
-      "organization": "아이엠증권",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43407",
-      "startDate": "2026-12-04",
-      "deadline": "2026-12-13",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "[iM증권 각 부문별 신입(계약직) 채용] ※상세 공고내용은 채용홈페이지(https://imfnsec.recruiter.co.kr/career/jobs/136576) 또는 공고문(첨부파일)을 참조해 주시기 바랍니다.",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43399",
-      "title": "[IBK자산운용(주)] 전주사무소 인턴사원(계약직) 채용공고",
-      "organization": "아이비케이자산운용",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43399",
-      "startDate": "2026-12-01",
-      "deadline": "2026-12-11",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴"
-      ],
-      "location": "서울",
-      "reward": "인턴십",
-      "summary": "1. 채용 분야 및 인원 ㅇ 마케팅본부 전주사무소 인턴사원 계약직 : ○명 - 국민연금 등 기관 마케팅 지원 - 전주사무소 운영 관련 제반 행정 업무 - 본사 및 전주사무소 간 업무 지원 2. 지원 자격 - 국민연금공단 사무소 (전북 전주시 덕진구 만성동) 근무 가능자 - 대학교 재학생 및 졸업자 (Full-Time 근무 가능자) - 엑셀, 파워포인트 활용 우수자 3. 가점 요건 - 취업지원...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43392",
-      "title": "[서스틴베스트] 2027년 정기주주총회 시즌 의안분석 인턴 채용",
-      "organization": "서스틴베스트",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43392",
-      "startDate": "2026-12-07",
-      "deadline": "2026-12-21",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "인턴"
-      ],
-      "location": "서울",
-      "reward": "인턴십",
-      "summary": "2027년 정기주주총회 시즌 의안분석 인턴 채용 서스틴베스트는 2012년 의안분석 서비스를 론칭한 국내 대표 의결권 자문사로, 2026년 정기주주총회 시즌을 함께할 인재를 모집하고 있습니다. 적극적인 주주권 행사를 비롯해 기업 지배구조, 스튜어드십 활동 등에 관심과 열정을 갖고 계신 분들의 많은 지원 부탁드립니다. → 근무기간 · 2027.01.18.(월) ~ 2027.03.31.(수) → ...",
       "isFeatured": true
     }
   ]
