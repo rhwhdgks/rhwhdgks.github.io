@@ -1,7 +1,49 @@
 {
-  "updatedAt": "2026-12-11 08:30 KST",
-  "updatedAtUtc": "2026-12-10T23:32:06+00:00",
+  "updatedAt": "2026-12-11 13:31 KST",
+  "updatedAtUtc": "2026-12-11T04:33:01+00:00",
   "items": [
+    {
+      "id": "kofia-43506",
+      "title": "[한국펀드파트너스(舊 미래에셋펀드서비스)] 인프라 및 정보보호(디지털부문) 신입 또는 경력직원 채용(~12/27)",
+      "organization": "한국펀드파트너스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43506",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-27",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안",
+        "AI/데이터"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "한국펀드파트너스 (舊 미래에셋펀드서비스)는 500조원이 넘는 국내외 투자 운용자산을 관리하고 있는 TOP 3 펀드사무관리 전문회사입니다. 전문 IT 기술을 기반으로 정확한 펀드회계 처리, 편리한 주문관리, 다양한 펀드운용지원, 체계적인 컴플라이언스 점검 및 자동화된 리포트 생성 등 다양한 시스템을 자체 구축해서 운영하고 있습니다. 펀드회계, 금융IT 핵심 전문인력과 다양한 자체개발 시스템을 ...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43505",
+      "title": "[한국펀드파트너스(舊 미래에셋펀드서비스)] SW엔지니어(디지털부문) 신입직원 채용(~12/27)",
+      "organization": "한국펀드파트너스",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43505",
+      "startDate": "2026-12-11",
+      "deadline": "2026-12-27",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안",
+        "AI/데이터"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "한국펀드파트너스 (舊 미래에셋펀드서비스)는 500조원이 넘는 국내외 투자 운용자산을 관리하고 있는 TOP 3 펀드사무관리 전문회사입니다. 전문 IT 기술을 기반으로 정확한 펀드회계 처리, 편리한 주문관리, 다양한 펀드운용지원, 체계적인 컴플라이언스 점검 및 자동화된 리포트 생성 등 다양한 시스템을 자체 구축해서 운영하고 있습니다. 펀드회계, 금융IT 핵심 전문인력과 다양한 자체개발 시스템을 ...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43499",
       "title": "KIDB자금중개㈜ 자금시장본부 Back Office 신입(채용 연계형 인턴) 채용공고",
@@ -89,7 +131,7 @@
       "source": "금융투자협회(KOFIA)",
       "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43470",
       "startDate": "2026-12-09",
-      "deadline": "2026-12-15",
+      "deadline": "2026-12-11",
       "isAlwaysOpen": false,
       "tags": [
         "금융권",
