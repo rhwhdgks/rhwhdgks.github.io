@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-17 08:30 KST",
-  "updatedAtUtc": "2026-12-16T23:31:25+00:00",
+  "updatedAt": "2026-12-17 13:31 KST",
+  "updatedAtUtc": "2026-12-17T04:32:58+00:00",
   "items": [
+    {
+      "id": "kofia-43603",
+      "title": "[부국증권] 금융투자솔루션부 신입직원(인턴) 채용 공고",
+      "organization": "부국증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43603",
+      "startDate": "2026-12-17",
+      "deadline": "2026-12-24",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "■ 지원자격 및 직무내용 1) 지원자격 - 신입/경력채용(1~2년 경력, 사원급) - 학력 무관 / 전공제한 없음 - 금융관련 규정상 채용에 결격 사유가 없는 자 2) 직무내용 - 채권/CP 매매 및 결제 등 Back Office 업무 - 전표처리 및 매매관련 업무 지원 - 기타 문서관리, 비품관리 등 서무업무 전반 3) 모집인원 : 0명 4) 고용형태 : 계약직(3개월 인턴 후 채용 협의)...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43587",
       "title": "[유진투자선물] IT부문 신입/경력 채용",
@@ -358,26 +378,6 @@
       "location": "서울",
       "reward": "인턴십",
       "summary": "KIDB자금중개㈜ 에서 아래와 같이 신입(채용 연계형 인턴) 채용을 진행합니다. (당사 소개는 홈페이지 참조 http://www.kidb.com) - 아 래 - 1. 채용 분야 및 구분 ① 모집부문 : 자금시장본부 Back Office 신입(채용 연계형 인턴) - 금융기관간 자금중개(Call자금/REPO) Back Office 업무 - 영업지원 및 일반행정업무 ② 모집인원 : 신입 (채용 연...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43481",
-      "title": "[에픽투자일임] 운용지원 백오피스 채용 안내",
-      "organization": "에픽투자일임",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43481",
-      "startDate": "2026-12-10",
-      "deadline": "2026-12-31",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입 가능",
-        "운용/리서치"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "에픽투자일임은 정확성과 신뢰를 바탕으로 백오피스 및 운용지원 역량을 강화하고, 회사와 함께 성장할 인재를 모집합니다. 1. 회사 소개 에픽투자일임은 2025년 설립된 신생 투자일임회사로 국내외 주식시장에서 구조적으로 성장하는 혁신기업을 발굴합니다. 글로벌 주식 운용 경험을 바탕으로 산업의 변화와 기업의 실적을 분석하고, AI와 데이터를 활용한 리서치를 통해 고객 자산의 장기적인 성장을 추구합...",
       "isFeatured": true
     }
   ]
