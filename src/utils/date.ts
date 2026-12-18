@@ -1,3 +1,27 @@
+import type { OpportunityItem } from '../types';
+
+export function kstDay(now = Date.now()) {
+  return new Date(now + 9 * 3600_000).toISOString().slice(0, 10);
+}
+
+export function isContest(item: OpportunityItem) {
+  return item.category === 'contest' || item.category === 'hackathon';
+}
+
+export function contestClosed(item: OpportunityItem, now = Date.now()) {
+  if (!isContest(item)) return false;
+  return item.deadlineAt ? Date.parse(item.deadlineAt) <= now : Boolean(item.deadline && item.deadline < kstDay(now));
+}
+
+export function contestUpcoming(item: OpportunityItem) {
+  return item.startAt ? Date.parse(item.startAt) > Date.now() : Boolean(item.startDate && item.startDate > kstDay());
+}
+
+export function registrationDate(date?: string | null, time?: string | null) {
+  if (time) return time.slice(0, time[16] === ':' && time.slice(17, 19) !== '00' ? 19 : 16).replace('T', ' ');
+  return date ? date + ' (시각 미확인)' : '미확인';
+}
+
 export type DdayStatus = 'today' | 'urgent' | 'soon' | 'normal' | 'always' | 'closed';
 
 export interface DdayInfo {
@@ -8,8 +32,7 @@ export interface DdayInfo {
 }
 
 export function getTodayMidnight(): Date {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return parseDateStr(kstDay())!;
 }
 
 export function parseDateStr(dateStr?: string | null): Date | null {

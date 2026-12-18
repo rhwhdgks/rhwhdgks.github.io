@@ -25,3 +25,6 @@ dist-ssr
 __pycache__/
 *.py[cod]
 
+
+# 로컬 공모전 조사 장부 및 상세 보고서
+/state/

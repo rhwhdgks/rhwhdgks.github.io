@@ -19,7 +19,8 @@ import {
   FolderGit2,
 } from 'lucide-react';
 import { CATEGORY_META, OpportunityItem, PROGRESS_STAGE_META, ProgressStage } from '../types';
-import { getDdayInfo } from '../utils/date';
+import { ContestDetails } from './ContestDetails';
+import { getDdayInfo, isContest, contestClosed } from '../utils/date';
 import { analyzeOpportunityFit } from '../utils/fitAnalysis';
 
 interface OpportunityModalProps {
@@ -47,6 +48,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
 
   const meta = CATEGORY_META[item.category] || CATEGORY_META.intern;
   const dday = getDdayInfo(item.deadline, item.isAlwaysOpen);
+  const contest = isContest(item);
   const inProgress = Boolean(progressStage);
   const fit = analyzeOpportunityFit(item);
 
@@ -66,7 +68,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
               {meta.label}
             </span>
             <span className={`px-2.5 py-1 text-xs rounded-lg border ${dday.badgeStyle}`}>
-              {dday.label}
+              {contestClosed(item) ? '마감' : contest && !item.deadline ? '마감 미정' : dday.label}
             </span>
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border ${fit.levelBadgeClass}`}
@@ -108,7 +110,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
         </div>
 
         {/* 탭 네비게이션: 공고 상세 vs 내 스택 맞춤 분석 */}
-        <div className="flex items-center px-6 border-b border-slate-200 bg-white shrink-0">
+        <div className="flex items-center px-2 sm:px-6 border-b border-slate-200 bg-white shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('details')}
@@ -138,7 +140,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
         </div>
 
         {/* 본문 스크롤 영역 */}
-        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
           {activeTab === 'details' ? (
             /* [탭 1] 공고 상세 정보 */
             <>
@@ -152,6 +154,8 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
                 <h2 className="text-xl font-bold text-slate-900 leading-snug">{item.title}</h2>
               </div>
 
+              {contest ? <ContestDetails item={item} /> : (
+              <>
               {/* 핵심 메타 정보 그리드 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 text-sm">
                 <div className="flex items-center gap-2.5 text-slate-700">
@@ -195,6 +199,9 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
                 * 표시된 기한은 대회/행사 최종 종료일이 아닌 <strong>참가 신청 및 지원서 접수 마감일</strong> 기준입니다.
               </div>
 
+              </>
+              )}
+
               {/* 요약 설명 */}
               {item.summary && (
                 <div>
@@ -211,7 +218,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
               {item.tags && item.tags.length > 0 && (
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1">
-                    <Tag className="w-3.5 h-3.5" /> 관련 키워드 · 기술스택
+                    <Tag className="w-3.5 h-3.5" /> {contest ? '분야' : '관련 키워드 · 기술스택'}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
@@ -327,7 +334,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
         </div>
 
         {/* 하단 액션 버튼 */}
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="px-3 sm:px-6 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -341,7 +348,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
             <span>안 볼래요 (지우기)</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onToggleProgress(item)}
@@ -365,12 +372,12 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
             </button>
 
             <a
-              href={item.sourceUrl}
+              href={item.officialUrl || (!item.applicationPending && item.applicationUrl) || item.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
             >
-              <span>원문 이동</span>
+              <span>{contest && item.verification !== '원문 확인' ? '공고 보기' : '원문 이동'}</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>

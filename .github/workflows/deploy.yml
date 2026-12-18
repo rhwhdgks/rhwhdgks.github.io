@@ -6,6 +6,8 @@ on:
   schedule:
     # 매일 한국 시간(KST) 오전 9시(UTC 00:00), 오후 2시(UTC 05:00), 저녁 8시(UTC 11:00) 하루 3번 자동 수집 및 배포
     - cron: "0 0,5,11 * * *"
+    # 12:00 KST 공모전·해커톤 전용 갱신
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,13 +36,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test contest filters and schedules
+        run: python3 -m unittest discover -s tests
+
+      - name: Restore contest history
+        uses: actions/cache@v4
+        with:
+          path: state/seen_contests.json
+          key: contest-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: contest-history-v1-
+
       - name: Run Opportunity Crawler
         env:
           # 사람인 Open API 키 (없으면 사람인 수집만 건너뜀)
           SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
           # KOFIA는 이 서버에서 접속이 막혀 로컬 PC가 수집해 올린 public/data/kofia.json을 사용
           KOFIA_FROM_FILE: "1"
-        run: python3 scripts/crawler.py
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 3 * * *" ]; then
+            python3 scripts/crawler.py --contests-only
+          else
+            python3 scripts/crawler.py
+          fi
 
       - name: Commit updated opportunities.json (if changed)
         run: |

@@ -50,7 +50,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       }
     }
     for (const entry of progressEntries) {
-      mergedMap.set(entry.id, entry.snapshot);
+      if (!mergedMap.has(entry.id)) mergedMap.set(entry.id, entry.snapshot);
     }
     return Array.from(mergedMap.values());
   }, [items, progressEntries, onlyMyProgress]);
@@ -373,7 +373,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       ))}
                     </div>
                     <a
-                      href={item.sourceUrl}
+                      href={item.officialUrl || item.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}

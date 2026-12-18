@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   CATEGORY_META,
+  CONTEST_PORTALS,
   CategoryType,
   DismissedEntry,
   OpportunitiesPayload,
@@ -23,7 +24,7 @@ import {
   UserProgressEntry,
   ViewMode,
 } from './types';
-import { getDdayInfo } from './utils/date';
+import { getDdayInfo, contestClosed, contestUpcoming, isContest, kstDay } from './utils/date';
 import { analyzeOpportunityFit } from './utils/fitAnalysis';
 import { CalendarView } from './components/CalendarView';
 import { OpportunityModal } from './components/OpportunityModal';
@@ -42,6 +43,7 @@ const STUDENT_ONLY_STORAGE_KEY = 'career_radar_student_only_v1';
 
 type TrackFilter = 'all' | JobTrack;
 const TRACK_FILTER_CATEGORIES: CategoryType[] = ['all', 'intern', 'kofia'];
+const CONTEST_FIELDS = ['AI', '창업', '기획', '금융', '투자대회', '해커톤·SW 개발'];
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 목록용 짧은 마감 표기 */
@@ -94,11 +96,15 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
 
   // 필터 및 뷰 상태
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType>('all');
+  const [selectedCategory, setSelectedCategory] = useState<CategoryType>(() => window.location.hash === '#contests' ? 'contest' : 'all');
   const [selectedSource, setSelectedSource] = useState<string>('all');
   const [financeGroup, setFinanceGroup] = useState<FinanceGroup>('all');
+  const [contestField, setContestField] = useState('전체');
+  const [contestStatus, setContestStatus] = useState('전체');
+  const [now, setNow] = useState(Date.now);
+  const contestsTab = selectedCategory === 'contest';
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<SortOption>('fit-desc');
+  const [sortBy, setSortBy] = useState<SortOption>(contestsTab ? 'deadline-asc' : 'fit-desc');
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [hideClosed, setHideClosed] = useState<boolean>(true);
   const [onlyUrgent, setOnlyUrgent] = useState<boolean>(false);
@@ -189,6 +195,11 @@ export function App() {
         }
         const json: OpportunitiesPayload = await res.json();
         setData(json);
+        const aliases = new Map<string, string>();
+        for (const item of json.items.filter(isContest)) {
+          for (const alias of item.aliases || []) aliases.set(alias, item.id);
+        }
+        setBookmarkedIds(ids => [...new Set(ids.map(id => aliases.get(id) || id))]);
         setError(null);
       } catch (err: any) {
         setError(err?.message || '데이터 로드 중 오류가 발생했습니다.');
@@ -198,6 +209,23 @@ export function App() {
     };
     loadOpportunities();
   }, []);
+
+  // 켜 둔 목록에서도 한국 시간 자정 또는 다음 접수 마감 즉시 갱신한다.
+  useEffect(() => {
+    const refresh = () => setNow(Date.now());
+    const boundaries = [Date.parse(kstDay(now) + 'T00:00:00+09:00') + 86400_000];
+    for (const item of data?.items || []) {
+      for (const value of [item.startAt, item.deadlineAt]) {
+        if (value && Date.parse(value) > now) boundaries.push(Date.parse(value));
+      }
+    }
+    const timer = window.setTimeout(refresh, Math.max(0, Math.min(...boundaries) - Date.now() + 20));
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [data, now]);
 
   // 빠른 조회용 Set/Map & 숨김 매처 (id · aliases · 정확한 key · 정규화된 기관/제목 매칭)
   const isDismissed = useMemo(
@@ -215,8 +243,8 @@ export function App() {
   // 지운 공고를 제외한 전체 활성 목록
   const visibleAllItems = useMemo(() => {
     const raw = data?.items || [];
-    return raw.filter((item) => !isDismissed(item));
-  }, [data, isDismissed]);
+    return raw.filter((item) => !isDismissed(item) && !contestClosed(item, now));
+  }, [data, isDismissed, now]);
 
   // 재학 중 지원 가능한 비연계 인턴 · 해커톤/공모전만 보기 필터
   // 채용연계형만 볼 때는 재학 필터를 적용하지 않음 (재학 필터가 채용연계형을 제외하기 때문)
@@ -356,19 +384,23 @@ export function App() {
     for (const it of scopedAllItems) {
       if (counts[it.category] !== undefined) {
         counts[it.category]++;
+        if (it.category === 'hackathon') counts.contest++;
       }
     }
     return counts;
   }, [scopedAllItems]);
 
+  const contestItems = useMemo(() => scopedAllItems.filter(isContest), [scopedAllItems]);
+  const sourceItems = contestsTab ? contestItems : scopedAllItems;
+
   // 출처 목록
   const availableSources = useMemo(() => {
     const map: Record<string, number> = {};
-    for (const it of scopedAllItems) {
+    for (const it of sourceItems) {
       map[it.source] = (map[it.source] || 0) + 1;
     }
     return Object.entries(map).sort((a, b) => b[1] - a[1]);
-  }, [scopedAllItems]);
+  }, [sourceItems]);
 
   // 필터링 및 정렬된 아이템
   const filteredItems = useMemo(() => {
@@ -388,7 +420,13 @@ export function App() {
       if (onlyBookmarked && !bookmarkedIds.includes(item.id)) {
         return false;
       }
-      if (selectedCategory !== 'all' && item.category !== selectedCategory) {
+      if (contestsTab) {
+        if (!isContest(item) || (contestField !== '전체' && !item.tags.includes(contestField))) return false;
+        if (contestStatus === '오늘 신규' && item.firstSeen !== kstDay(now)) return false;
+        if (contestStatus === '접수 예정' && !contestUpcoming(item) && !item.applicationPending) return false;
+        if (contestStatus === '원문 확인' && item.verification !== '원문 확인') return false;
+        if (contestStatus === '확인 필요' && item.verification === '원문 확인') return false;
+      } else if (selectedCategory !== 'all' && item.category !== selectedCategory) {
         return false;
       }
       if (selectedSource !== 'all' && item.source !== selectedSource) {
@@ -407,6 +445,8 @@ export function App() {
           item.source,
           item.summary || '',
           item.location || '',
+          item.eligibility || '',
+          item.reward || '',
           ...(item.tags || []),
         ]
           .join(' ')
@@ -443,7 +483,7 @@ export function App() {
           if (d.daysLeft === null) return 99999;
           return d.daysLeft;
         };
-        return rank(ddayA) - rank(ddayB);
+        return rank(ddayA) - rank(ddayB) || (a.deadlineAt || 'Z').localeCompare(b.deadlineAt || 'Z');
       }
 
       if (sortBy === 'deadline-desc') {
@@ -455,12 +495,13 @@ export function App() {
         return rank(ddayB) - rank(ddayA);
       }
 
-      const startA = a.startDate || '0000-00-00';
-      const startB = b.startDate || '0000-00-00';
+      const startA = a.firstSeen || a.startDate || '0000-00-00';
+      const startB = b.firstSeen || b.startDate || '0000-00-00';
       return startB.localeCompare(startA);
     });
   }, [
     scopedAllItems,
+    contestsTab, contestField, contestStatus, now,
     searchQuery,
     hideClosed,
     onlyUrgent,
@@ -484,7 +525,11 @@ export function App() {
   }, [scopedAllItems]);
 
   const resetFilters = () => {
+    if (location.hash === '#contests') history.replaceState(null, '', location.pathname + location.search);
     setSelectedCategory('all');
+    setContestField('전체');
+    setContestStatus('전체');
+    setSortBy('fit-desc');
     setSelectedSource('all');
     setFinanceGroup('all');
     setTrackFilter('all');
@@ -568,13 +613,13 @@ export function App() {
           <>
             <div className="board-heading">
               <h1>{viewMode === 'calendar' ? '채용·공모전 캘린더' : '채용·공모전'}</h1>
-              {data?.updatedAt && <p>최근 수집 {data.updatedAt}</p>}
+              {data?.updatedAt && <p>최근 수집 {contestsTab ? data.contestUpdatedAt || data.updatedAt : data.updatedAt}</p>}
             </div>
             <section aria-label="공고 필터" className="space-y-4">
               {/* 분야별 카테고리 탭 */}
               <div className="category-nav">
                 {(
-                  ['all', 'intern', 'hackathon', 'contest', 'kofia', 'activity'] as CategoryType[]
+                  ['all', 'intern', 'contest', 'kofia', 'activity'] as CategoryType[]
                 ).map((catId) => {
                   const meta = CATEGORY_META[catId];
                   const isSelected = selectedCategory === catId;
@@ -582,7 +627,16 @@ export function App() {
                     <button
                       key={catId}
                       type="button"
-                      onClick={() => setSelectedCategory(catId)}
+                      onClick={() => {
+                        if (catId === 'contest' || contestsTab) {
+                          setSortBy(catId === 'contest' ? 'deadline-asc' : 'fit-desc');
+                          setSelectedSource('all');
+                          setContestField('전체');
+                          setContestStatus('전체');
+                        }
+                        history.replaceState(null, '', location.pathname + location.search + (catId === 'contest' ? '#contests' : ''));
+                        setSelectedCategory(catId);
+                      }}
                       aria-pressed={isSelected}
                     >
                       <span>{meta.label}</span>
@@ -593,6 +647,30 @@ export function App() {
                   );
                 })}
               </div>
+
+              {contestsTab && (
+                <>
+                  <div className="segmented" role="group" aria-label="공모전 분야">
+                    <span className="seg-label">분야</span>
+                    {['전체', ...CONTEST_FIELDS].map(field => (
+                      <button key={field} type="button" aria-pressed={contestField === field} onClick={() => setContestField(field)}>
+                        {field}<span className="count">{contestItems.filter(x => field === '전체' || x.tags.includes(field)).length}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="segmented" role="group" aria-label="공모전 상태">
+                    <span className="seg-label">상태</span>
+                    {['전체', '오늘 신규', '접수 예정', '원문 확인', '확인 필요'].map(status => (
+                      <button key={status} type="button" aria-pressed={contestStatus === status} onClick={() => setContestStatus(status)}>
+                        {status}
+                      </button>
+                    ))}
+                  </div>
+                  {!!data?.contestSourcesToReview?.length && (
+                    <p className="text-xs text-amber-800">{data.contestSourcesToReview.join(', ')} 수집 지연 · 이전 공고가 포함될 수 있습니다.</p>
+                  )}
+                </>
+              )}
 
               {/* 금융권 탭 세부 필터 */}
               {selectedCategory === 'kofia' && (
@@ -681,7 +759,7 @@ export function App() {
                     onChange={(e) => setSelectedSource(e.target.value)}
                     className="w-full px-3 py-2.5 rounded-md border border-slate-200 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   >
-                    <option value="all">전체 수집 출처 ({scopedAllItems.length})</option>
+                    <option value="all">전체 수집 출처 ({sourceItems.length})</option>
                     {availableSources.map(([src, cnt]) => (
                       <option key={src} value={src}>
                         {src} ({cnt})
@@ -748,7 +826,7 @@ export function App() {
                     />
                     <span>재학 중 지원 가능</span>
                   </button>
-                  <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  {!contestsTab && <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={hideClosed}
@@ -756,7 +834,7 @@ export function App() {
                       className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                     />
                     <span>마감 공고 숨기기</span>
-                  </label>
+                  </label>}
                   <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
@@ -783,7 +861,7 @@ export function App() {
                 {studentOnly && showTrackFilter && trackFilter === 'entry' && (
                   <span className="text-xs text-slate-600">졸업(예정)자 대상이 많아 재학 필터와 관계없이 표시</span>
                 )}
-                {studentFilterActive && hiddenByStudentFilterCount > 0 && (
+                {!contestsTab && studentFilterActive && hiddenByStudentFilterCount > 0 && (
                   <button
                     type="button"
                     onClick={() => setStudentOnly(false)}
@@ -792,6 +870,14 @@ export function App() {
                   >
                     <span>재학 필터로 {hiddenByStudentFilterCount}건 제외</span>
                     <span className="underline font-bold">전체 보기</span>
+                  </button>
+                )}
+                {contestsTab && (
+                  <span className="text-xs text-slate-500">접수 마감 기준 · 한국 시간(KST)</span>
+                )}
+                {contestsTab && studentOnly && visibleAllItems.filter(isContest).length > contestItems.length && (
+                  <button className="text-xs underline text-indigo-700" onClick={() => setStudentOnly(false)}>
+                    재학 필터로 제외된 {visibleAllItems.filter(isContest).length - contestItems.length}건도 보기
                   </button>
                 )}
                 {(selectedCategory !== 'all' ||
@@ -873,15 +959,27 @@ export function App() {
                   return (
                     <article key={item.id} className="opportunity-row">
                       <div className={`deadline-cell is-${dday.status}`}>
-                        <strong>{shortDdayLabel(dday.status, dday.label)}</strong>
+                        <strong>{isContest(item) && !item.deadline ? '마감 미정' : shortDdayLabel(dday.status, dday.label)}</strong>
                         {!item.isAlwaysOpen && item.deadline && (
                           <time dateTime={item.deadline}>{formatDeadline(item.deadline)}</time>
                         )}
+                        {item.deadlineAt && <time dateTime={item.deadlineAt}>{item.deadlineAt.slice(11, 16)} KST</time>}
                       </div>
                       <div className="opportunity-main">
                         <p className="opportunity-company">
                           <span>{displayOrg(item.organization)}</span>
-                          {badge && (
+                          {isContest(item) && (
+                            <>
+                              {item.firstSeen === kstDay(now) && <span className="intern-badge is-entry">오늘 신규</span>}
+                              {(item.applicationPending || contestUpcoming(item)) && (
+                                <span className="intern-badge is-conversion">{item.applicationPending ? '신청 링크 대기' : '접수 예정'}</span>
+                              )}
+                              <span className={item.verification === '원문 확인' ? 'intern-badge is-experience' : 'intern-badge is-unspecified'}>
+                                {item.verification || '확인 필요'}
+                              </span>
+                            </>
+                          )}
+                          {!isContest(item) && badge && (
                             <span className={`intern-badge is-${badge.kind}`} title={badge.hint}>
                               {badge.label}
                             </span>
@@ -892,7 +990,8 @@ export function App() {
                         </h3>
                         <p className="opportunity-meta">
                           {selectedCategory === 'all' && <span>{meta.shortLabel}</span>}
-                          <span>{item.source}</span>
+                          {isContest(item) && <span>{item.tags.join(' · ')}</span>}
+                          <span>{item.source}{item.stale && ' (이전 수집)'}</span>
                           {item.location && <span>{item.location}</span>}
                           <span title={`직무 적합도 · ${fit.targetRole}`}>적합도 {fit.matchScore}%</span>
                         </p>
@@ -910,7 +1009,7 @@ export function App() {
                         </button>
                         <button type="button" aria-label="공고 숨기기" title="공고 숨기기"
                           onClick={() => handleDismissItem(item)}><EyeOff /></button>
-                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"
+                        <a href={item.officialUrl || (!item.applicationPending && item.applicationUrl) || item.sourceUrl} target="_blank" rel="noopener noreferrer"
                           aria-label="공고 원문 (새 탭)" title="공고 원문"><ExternalLink /></a>
                       </div>
                     </article>
@@ -949,6 +1048,14 @@ export function App() {
             <div className="portal-links">
               {QUICK_PORTALS.map((portal) => (
                 <a key={portal.name} href={portal.url} target="_blank" rel="noopener noreferrer">{portal.name}</a>
+              ))}
+            </div>
+          </details>
+          <details>
+            <summary>공모전 사이트 바로가기</summary>
+            <div className="portal-links">
+              {CONTEST_PORTALS.map(([name, url]) => (
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>
               ))}
             </div>
           </details>

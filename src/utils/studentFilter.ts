@@ -8,13 +8,13 @@ const NON_INTERN_TITLE_RE =
 
 /**
  * 재학 중 지원 가능한 공고 판별:
- * - 해커톤 / 공모전: 포함
+ * - 해커톤 / 공모전: 기업 등 별도 자격이 필요한 경우 제외
  * - 대외활동(강연/교육 등): 제외
  * - 인턴 / 금융권: 채용연계·전환형, 신입 정규직/계약직/전문연/아카데미 제외 → 순수/체험형/RA/일반 인턴만 포함
  */
 export function isStudentEligible(item: OpportunityItem): boolean {
   if (item.category === 'hackathon' || item.category === 'contest') {
-    return true;
+    return item.studentEligible !== false;
   }
   if (item.category === 'activity') {
     return false;

@@ -16,6 +16,19 @@ export interface OpportunityItem {
   sourceUrl: string;
   startDate?: string | null;
   deadline?: string | null;
+  startAt?: string | null;
+  deadlineAt?: string | null;
+  officialUrl?: string | null;
+  applicationUrl?: string | null;
+  applicationPending?: boolean;
+  verification?: '원문 확인' | '확인 필요';
+  firstSeen?: string | null;
+  checkedAt?: string;
+  eligibility?: string;
+  studentEligible?: boolean;
+  evidence?: string[];
+  timeline?: string[];
+  stale?: boolean;
   isAlwaysOpen?: boolean;
   tags: string[];
   location?: string;
@@ -27,6 +40,8 @@ export interface OpportunityItem {
 export interface OpportunitiesPayload {
   updatedAt: string;
   totalCount: number;
+  contestUpdatedAt?: string;
+  contestSourcesToReview?: string[];
   sourceCounts: Record<string, number>;
   items: OpportunityItem[];
 }
@@ -118,9 +133,9 @@ export const CATEGORY_META: Record<CategoryType, CategoryMeta> = {
   },
   contest: {
     id: 'contest',
-    label: 'IT · 기획 공모전',
+    label: '공모전 · 해커톤',
     shortLabel: '공모전',
-    description: '웹/모바일/IT, 창업, 아이디어 및 서비스 기획 공모전',
+    description: 'AI, 창업, 기획, 금융, 투자대회, 해커톤·SW 개발',
     badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     dotClass: 'bg-emerald-600',
   },
@@ -216,4 +231,28 @@ export const QUICK_PORTALS: QuickPortal[] = [
     url: 'https://www.campuspick.com/',
     color: 'hover:border-rose-400 hover:bg-rose-50/60 text-rose-900',
   },
+];
+
+export const CONTEST_PORTALS = [
+  ['DAKER', 'https://daker.ai/public/hackathons'],
+  ['DACON', 'https://dacon.io/competitions'],
+  ['위비티', 'https://www.wevity.com/'],
+  ['씽굿', 'https://www.thinkcontest.com/thinkgood/user/contest/index.do'],
+  ['링커리어', 'https://linkareer.com/list/contest'],
+  ['콘테스트코리아', 'https://www.contestkorea.com/sub/list.php?int_gbn=1&Txt_bcode=030310001'],
+  ['해커블', 'https://hackable.co.kr/project'],
+  ['Luma 서울', 'https://luma.com/seoul'],
+  ['더팀스', 'https://www.theteams.kr/activities/contest'],
+  ['이벤터스', 'https://event-us.kr/'],
+  ['Dev Event', 'https://devevent.app/events'],
+  ['KoreaHackathons', 'https://koreahackathons.com/'],
+  ['Kaggle', 'https://www.kaggle.com/competitions?listOption=active'],
+  ['K-Startup', 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do'],
+  ['기업마당', 'https://www.bizinfo.go.kr/'],
+  ['벤처스퀘어', 'https://www.venturesquare.net/'],
+  ['D.CAMP', 'https://dcamp.kr/'],
+  ['고려대 정보대학', 'https://info.korea.ac.kr/info/board/news.do'],
+  ['고려대 기술사업화', 'https://tlo.korea.ac.kr/'],
+  ['고려대 연구포탈', 'https://rms.korea.ac.kr/'],
+  ['크림슨창업지원단', 'https://kustartup.korea.ac.kr/program/program.do'],
 ];

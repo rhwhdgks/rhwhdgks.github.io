@@ -17,6 +17,12 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
+if __package__:
+    from . import contests, contest_sources
+else:
+    import contests, contest_sources
 from typing import Any, Dict, List, Optional, Tuple
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -36,8 +42,8 @@ USER_AGENT = (
 # 도메인 필터링 규칙 (컴퓨터공학 · 퀀트 · 금융데이터 · AI/데이터 · 백엔드 SW 신입/인턴 특화)
 # ==============================================================================
 
-# 1. 공모전/해커톤/대외활동에서 즉시 제외할 비개발·비데이터·마케팅 키워드
-CONTEST_BLACKLIST = [
+# 일반 대외활동 필터. 공모전/해커톤은 contests.py에서 별도로 처리한다.
+ACTIVITY_BLACKLIST = [
     "광고", "숏폼", "영상", "사진", "웹툰", "웹소설", "영화", "단편영화",
     "캐릭터", "동화", "설화", "일러스트", "디자인", "미술", "창조공모",
     "그래픽", "시나리오", "수기", "에세이", "독후감", "슬로건", "네이밍",
@@ -50,8 +56,8 @@ CONTEST_BLACKLIST = [
     "기획 공모전", "PM/PO", "활용사례", "드래프톤", "우수사례"
 ]
 
-# 2. 공모전/해커톤 제목에 반드시 포함되어야 하는 기술·데이터·금융 키워드
-CONTEST_REQUIRED_TITLE_KEYWORDS = [
+# 대외활동 제목 키워드
+ACTIVITY_REQUIRED_TITLE_KEYWORDS = [
     "해커톤", "HACKATHON", "경진대회", "데이터", "DATA", "AI", "인공지능",
     "머신러닝", "딥러닝", "LLM", "RAG", "알고리즘", "퀀트", "QUANT",
     "금융", "핀테크", "트레이딩", "파생", "벤치마크", "AX CHALLENGE"
@@ -131,12 +137,12 @@ def clean_html_text(raw_html: str) -> str:
     return re.sub(r"\s+", " ", no_tags).strip()
 
 
-def is_valid_contest_or_hackathon(title: str, summary: str = "") -> bool:
+def is_valid_activity(title: str, summary: str = "") -> bool:
     t_upper = title.upper()
     combined = f"{title} {summary}".upper()
-    if has_any_kw(combined, CONTEST_BLACKLIST):
+    if has_any_kw(combined, ACTIVITY_BLACKLIST):
         return False
-    if not has_any_kw(t_upper, CONTEST_REQUIRED_TITLE_KEYWORDS):
+    if not has_any_kw(t_upper, ACTIVITY_REQUIRED_TITLE_KEYWORDS):
         return False
     return True
 
@@ -1485,83 +1491,6 @@ def crawl_jumpit() -> List[Dict[str, Any]]:
     return results[:15]
 
 
-def crawl_wevity() -> List[Dict[str, Any]]:
-    """위비티 (Wevity) 실제 AI · 데이터 분석 · SW 개발 해커톤/경진대회만 선별 수집"""
-    print("[7/7] 위비티(Wevity) AI·데이터·SW 개발 해커톤/공모전 수집 중...")
-    results: List[Dict[str, Any]] = []
-    seen_ix = set()
-
-    for cidx in [20, 21]:
-        url = f"https://www.wevity.com/?c=find&s=1&gub=1&cidx={cidx}"
-        try:
-            page_html = fetch_text(url, timeout=10)
-            ul_match = re.search(r"<ul class=\"list\"[^>]*>(.*?)</ul>", page_html, re.S)
-            if not ul_match:
-                continue
-            items = re.findall(r"<li[^>]*>(.*?)</li>", ul_match.group(1), re.S)
-            for item in items:
-                if "class=\"top\"" in item:
-                    continue
-                link_match = re.search(r"<a href=\"(\?c=find[^\"]*ix=(\d+)[^\"]*)\"[^>]*>(.*?)</a>", item, re.S)
-                if not link_match:
-                    continue
-                rel_href, ix, raw_title = link_match.group(1), link_match.group(2), link_match.group(3)
-                if ix in seen_ix:
-                    continue
-                seen_ix.add(ix)
-
-                raw_title = re.sub(r"<span[^>]*>.*?</span>", "", raw_title, flags=re.S)
-                title = clean_html_text(raw_title)
-
-                organ_match = re.search(r"<div class=\"organ\"[^>]*>(.*?)</div>", item, re.S)
-                organ = clean_html_text(organ_match.group(1)) if organ_match else "주최사"
-
-                sub_match = re.search(r"<div class=\"sub-tit\"[^>]*>(.*?)</div>", item, re.S)
-                sub_tit = clean_html_text(sub_match.group(1)).replace("분야 :", "").strip() if sub_match else "웹/모바일/IT"
-
-                if not is_valid_contest_or_hackathon(title, f"{organ} {sub_tit}"):
-                    continue
-
-                day_match = re.search(r"<div class=\"day\"[^>]*>(.*?)</div>", item, re.S)
-                day_text = clean_html_text(day_match.group(1)) if day_match else ""
-
-                # 이미 접수마감/종료된 대회는 제외 (대회 본선 기간이 남아있어도 신청 기한 지난 것 방지)
-                if any(k in day_text for k in ["마감", "종료", "발표", "종결"]):
-                    continue
-
-                dday_num_match = re.search(r"D-(\d+)", day_text)
-                if dday_num_match:
-                    days_left = int(dday_num_match.group(1))
-                    deadline = (NOW.date() + datetime.timedelta(days=days_left)).isoformat()
-                elif "D-Day" in day_text or "오늘마감" in day_text:
-                    deadline = TODAY_STR
-                else:
-                    continue
-
-                tags = ["해커톤/경진대회", "AI/데이터", "SW개발"]
-                results.append({
-                    "id": f"wevity-{ix}",
-                    "title": title,
-                    "organization": organ,
-                    "category": "hackathon",
-                    "source": "위비티(Wevity)",
-                    "sourceUrl": f"https://www.wevity.com/{html.unescape(rel_href)}",
-                    "startDate": TODAY_STR,
-                    "deadline": deadline,
-                    "isAlwaysOpen": False,
-                    "tags": tags,
-                    "location": "온/오프라인",
-                    "reward": "시상금 및 상장",
-                    "summary": f"{organ} 주최 | {title}",
-                    "isFeatured": True,
-                })
-        except Exception as e:
-            print(f"  - Wevity 수집 오류 (cidx={cidx}): {e}")
-
-    print(f"  -> Wevity 맞춤형 해커톤/공모전 {len(results)}건 선별 완료")
-    return results
-
-
 # 링커리어 직무 카테고리 ID (list/recruit 페이지 Apollo State에서 확인)
 LINKAREER_CAT_IT = "100003"       # IT/개발
 LINKAREER_CAT_FINANCE = "100008"  # 금융 (자산운용/펀드, 재무 등)
@@ -1630,10 +1559,12 @@ def _linkareer_query(filter_by: str, page: int, page_size: int) -> List[Dict[str
           categories { name }
           jobTypes
           recruitCloseAt
+          %s
         }
       }
     }
-    """ % (filter_by, page_size, page)
+    """ % (filter_by, page_size, page,
+           'recruitStartAt homepageURL applyDetail targets { name } detailText { text }' if 'activityTypeID: "5"' not in filter_by else '')
     req = urllib.request.Request(
         "https://api.linkareer.com/graphql",
         data=json.dumps({"query": query}).encode("utf-8"),
@@ -1641,7 +1572,9 @@ def _linkareer_query(filter_by: str, page: int, page_size: int) -> List[Dict[str
     )
     with urllib.request.urlopen(req, context=SSL_CTX, timeout=15) as resp:
         payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    return payload.get("data", {}).get("activities", {}).get("nodes", []) or []
+    if payload.get("errors"):
+        raise RuntimeError("링커리어 응답 형식 확인 필요")
+    return payload["data"]["activities"]["nodes"] or []
 
 
 def _linkareer_deadline(close_ts: Any) -> Optional[str]:
@@ -1658,7 +1591,7 @@ def _linkareer_deadline(close_ts: Any) -> Optional[str]:
         return None
 
 
-def crawl_linkareer() -> List[Dict[str, Any]]:
+def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
     """
     링커리어 (Linkareer) GraphQL API 수집 (메인 수집원)
     - 채용: (1) 인턴 전체 최신순 스캔(카테고리 오분류 알짜 공고 포착) + (2) IT/개발·금융 인턴/신입 스캔
@@ -1682,10 +1615,6 @@ def crawl_linkareer() -> List[Dict[str, Any]]:
         # 마감 타임스탬프가 명시되어 있는데 이미 지난 날짜인 경우 제외
         if close_ts and not deadline:
             return
-        # 공모전/해커톤의 경우 대회 종료일이 아닌 '신청/접수 기한'이 살아있는 공고만 수집
-        if category in ["contest", "hackathon"] and not deadline:
-            return
-
         tags: List[str] = []
         if "INTERN" in job_types or "인턴" in title:
             tags.append("인턴")
@@ -1731,7 +1660,7 @@ def crawl_linkareer() -> List[Dict[str, Any]]:
     recruit_count = 0
     finance_count = 0
     finance_recruit_bl = [k for k in LINKAREER_RECRUIT_BLACKLIST if k not in PUBLIC_RECRUIT_TERMS]
-    for recruit_filter, pages in recruit_queries:
+    for recruit_filter, pages in ([] if contests_only else recruit_queries):
         for page in pages:
             try:
                 nodes = _linkareer_query(recruit_filter, page, 50)
@@ -1798,30 +1727,32 @@ def crawl_linkareer() -> List[Dict[str, Any]]:
                     add_item(node, "intern", "인턴/신입")
                 recruit_count += len(results) - before
 
-    # 2) 공모전 (activityTypeID 3) + 대외활동/교육 (activityTypeID 1): 키워드 필터
+    # 공모전은 마지막 페이지까지, 일반 대외활동은 기존 범위를 유지한다.
     contest_count = 0
-    for act_type_id, default_cat, badge in [("3", "contest", "공모전"), ("1", "activity", "대외활동/교육")]:
+    for act_type_id in ("3", "1"):
         type_filter = f'{{ status: OPEN, activityTypeID: "{act_type_id}" }}'
-        for page in [1, 2, 3]:
+        for page in range(1, 51 if act_type_id == "3" else 4):
             try:
                 nodes = _linkareer_query(type_filter, page, 100)
             except Exception as e:
                 print(f"  - Linkareer 수집 오류 (type={act_type_id}, page={page}): {e}")
-                break
-            if not nodes:
+                if failed is not None:
+                    failed.add("링커리어")
                 break
             for node in nodes:
                 title = (node.get("title") or "").strip()
-                org = (node.get("organizationName") or "").strip()
-                cats = " ".join(c.get("name", "") for c in (node.get("categories") or []))
-                if not is_valid_contest_or_hackathon(title, f"{org} {cats}"):
+                if not title or not node.get("id") or node["id"] in seen_ids:
                     continue
-                category = default_cat
-                if any(k in title.upper() for k in ["해커톤", "HACKATHON", "경진대회", "챌린지", "CHALLENGE"]):
-                    category = "hackathon"
-                before = len(results)
-                add_item(node, category, "해커톤/경진대회" if category == "hackathon" else badge)
-                contest_count += len(results) - before
+                if act_type_id == "3" or contests.COMPETITION.search(title):
+                    seen_ids.add(node["id"])
+                    results.append(contest_sources.linkareer(node))
+                    contest_count += 1
+                elif not contests_only:
+                    cats = " ".join(c.get("name", "") for c in (node.get("categories") or []))
+                    if is_valid_activity(title, f"{node.get('organizationName') or ''} {cats}"):
+                        add_item(node, "activity", "대외활동/교육")
+            if len(nodes) < 100:
+                break
 
     print(f"  -> Linkareer 채용 {recruit_count}건(금융권 {finance_count}건) · 공모전/대외활동 {contest_count}건 선별 완료")
     return results
@@ -2169,7 +2100,7 @@ def run_kofia_only() -> None:
     print(f"✅ KOFIA 공고 {len(items)}건을 {KOFIA_FILE_NAME}에 저장했습니다.")
 
 
-def main() -> None:
+def main(contests_only=False) -> None:
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_dir = os.path.join(base_dir, "public", "data")
     os.makedirs(data_dir, exist_ok=True)
@@ -2181,10 +2112,12 @@ def main() -> None:
 
     # 이전 수집 결과: KOFIA 최신 글 번호 시드 및 조회 실패 시 마감 전 공고 유지용
     prev_items: List[Dict[str, Any]] = []
+    previous = {}
     if os.path.exists(output_path):
         try:
             with open(output_path, "r", encoding="utf-8") as f:
-                prev_items = json.load(f).get("items", []) or []
+                previous = json.load(f)
+                prev_items = previous.get("items", []) or []
         except Exception as e:
             print(f"이전 opportunities.json 로드 오류: {e}")
 
@@ -2198,23 +2131,38 @@ def main() -> None:
         except Exception as e:
             print(f"manual.json 로드 오류: {e}")
 
-    if os.getenv("KOFIA_FROM_FILE") == "1":
-        # GitHub Actions 서버에서는 KOFIA 접속이 막혀(2026-11-27~) 로컬 PC가 수집해 올린 파일을 사용
-        print("[1/7] 금융투자협회(KOFIA) 공고: 로컬 PC 수집 파일 사용")
-        file_items = load_kofia_file(data_dir)
-        if file_items is None:
-            print("  - kofia.json이 없어 이전 수집 결과 중 마감 전 공고를 유지합니다.")
-            file_items = _kofia_carry_over([i for i in prev_items if i.get("source") == "금융투자협회(KOFIA)"])
-        all_items.extend(file_items)
+    if contests_only:
+        if not prev_items:
+            raise RuntimeError("기존 채용 데이터가 없어 공모전 단독 갱신을 중단합니다.")
+        all_items = [x for x in all_items if x["category"] in contests.CATEGORIES]
     else:
-        all_items.extend(crawl_kofia(prev_items))
-    all_items.extend(crawl_banks())
-    all_items.extend(crawl_bigtech())
-    all_items.extend(crawl_jumpit())
-    all_items.extend(crawl_saramin())
-    all_items.extend(crawl_linkareer())
-    all_items.extend(crawl_wevity())
+        if os.getenv("KOFIA_FROM_FILE") == "1":
+            # GitHub Actions 서버에서는 KOFIA 접속이 막혀(2026-11-27~) 로컬 PC가 수집해 올린 파일을 사용
+            print("[1/7] 금융투자협회(KOFIA) 공고: 로컬 PC 수집 파일 사용")
+            file_items = load_kofia_file(data_dir)
+            if file_items is None:
+                print("  - kofia.json이 없어 이전 수집 결과 중 마감 전 공고를 유지합니다.")
+                file_items = _kofia_carry_over([i for i in prev_items if i.get("source") == "금융투자협회(KOFIA)"])
+            all_items.extend(file_items)
+        else:
+            all_items.extend(crawl_kofia(prev_items))
+        all_items.extend(crawl_banks())
+        all_items.extend(crawl_bigtech())
+        all_items.extend(crawl_jumpit())
+        all_items.extend(crawl_saramin())
 
+    extra, failed = contest_sources.collect(NOW)
+    all_items.extend(crawl_linkareer(contests_only, failed))
+    candidates = [x for x in all_items if x["category"] in contests.CATEGORIES] + extra
+    all_items = [x for x in all_items if x["category"] not in contests.CATEGORIES]
+    current_ids = {x["id"] for x in candidates}
+    for old in prev_items:
+        if (old["category"] in contests.CATEGORIES and old["source"] in failed
+                and not current_ids.intersection(contests.identities(old)) and not contests.closed(old, NOW)):
+            candidates.append({**old, "stale": True})
+    current, rejected = contests.prepare(candidates, prev_items, NOW, contest_sources.fetch)
+    contests.save_report(Path(base_dir) / "state", current, rejected, NOW)
+    print(f"  -> 공모전·해커톤 {len(current)}건, 장부에만 기록 {len(rejected)}건")
     # 1단계: 유효기간 및 마감 텍스트 필터링
     valid_items: List[Dict[str, Any]] = []
     for item in all_items:
@@ -2288,6 +2236,12 @@ def main() -> None:
 
         deduped.append(merged_item)
 
+    if contests_only:
+        deduped = [x for x in prev_items if x["category"] not in contests.CATEGORIES]
+    deduped.extend(current)
+    if len({x["id"] for x in current}) != len(current):
+        raise RuntimeError("공모전 ID 중복으로 저장을 중단합니다.")
+
     def sort_key(x: Dict[str, Any]):
         dl = x.get("deadline")
         if not dl or x.get("isAlwaysOpen"):
@@ -2308,8 +2262,10 @@ def main() -> None:
         source_counts[src] = source_counts.get(src, 0) + 1
 
     output_payload = {
-        "updatedAt": NOW.strftime("%Y-%m-%d %H:%M KST"),
+        "updatedAt": previous["updatedAt"] if contests_only else NOW.strftime("%Y-%m-%d %H:%M KST"),
+        "contestUpdatedAt": NOW.strftime("%Y-%m-%d %H:%M KST"),
         "totalCount": len(deduped),
+        "contestSourcesToReview": sorted(failed),
         "sourceCounts": source_counts,
         "items": deduped,
     }
@@ -2324,4 +2280,4 @@ if __name__ == "__main__":
     if "--kofia-only" in sys.argv:
         run_kofia_only()
     else:
-        main()
+        main(contests_only="--contests-only" in sys.argv)
