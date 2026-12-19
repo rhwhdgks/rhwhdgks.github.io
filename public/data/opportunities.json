@@ -1,8 +1,9 @@
 {
   "updatedAt": "2026-12-19 13:28 KST",
-  "contestUpdatedAt": "2026-12-19 13:28 KST",
+  "contestUpdatedAt": "2026-12-19 17:59 KST",
   "totalCount": 186,
   "contestSourcesToReview": [
+    "기업마당",
     "더팀스"
   ],
   "sourceCounts": {
@@ -155,7 +156,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": [
@@ -180,7 +181,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "aliases": [
         "linkareer-370280",
@@ -206,7 +207,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -230,7 +231,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "location": "온라인",
       "aliases": [
@@ -275,7 +276,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
@@ -297,7 +298,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1376",
@@ -542,7 +543,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -566,7 +567,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -590,7 +591,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "eligibility": "대상 제한 없음",
       "aliases": [
@@ -778,7 +779,7 @@
         "투자대회"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -986,7 +987,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1183,7 +1184,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1383,7 +1384,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
@@ -1548,7 +1549,7 @@
         "투자대회"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1577,7 +1578,7 @@
         "투자대회"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1599,7 +1600,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1632,7 +1633,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18"
@@ -1672,7 +1673,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
@@ -1694,7 +1695,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1719,7 +1720,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "eligibility": "대학생",
       "aliases": [
@@ -1812,7 +1813,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": null
     },
@@ -1836,7 +1837,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -1875,7 +1876,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18"
@@ -1899,7 +1900,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1854"
@@ -1938,7 +1939,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18"
@@ -1975,7 +1976,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18"
@@ -2018,7 +2019,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": null
     },
@@ -2083,7 +2084,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "location": "온라인 · 오프라인",
       "aliases": [
@@ -2111,7 +2112,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1774",
@@ -2299,7 +2300,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
@@ -2321,7 +2322,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "aliases": [
         "linkareer-364773"
@@ -2365,7 +2366,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -2404,7 +2405,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
@@ -2458,7 +2459,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
@@ -2481,7 +2482,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1780",
@@ -2550,7 +2551,7 @@
         "투자대회"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "aliases": []
@@ -2574,7 +2575,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "확인 필요",
       "eligibility": "대학생, 직장인/일반인",
       "aliases": [
@@ -3035,7 +3036,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-19T13:28+09:00",
+      "checkedAt": "2026-12-19T17:59+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18"
     },
