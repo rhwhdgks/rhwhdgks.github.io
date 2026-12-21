@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-21 08:30 KST",
-  "updatedAtUtc": "2026-12-20T23:31:24+00:00",
+  "updatedAt": "2026-12-21 13:31 KST",
+  "updatedAtUtc": "2026-12-21T04:32:51+00:00",
   "items": [
+    {
+      "id": "kofia-43631",
+      "title": "[가디언자산운용] 운용지원직무 신입 및 경력직 채용",
+      "organization": "가디언자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43631",
+      "startDate": "2026-12-21",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "가디언자산운용㈜에서 함께 일할 의욕적인 직원을 아래와 같이 채용합니다. 1. 채용분야: 운용지원 직무 신입 또는 경력직 2. 담당업무 1) 펀드회계 및 운용지시 업무 2) 청약 및 권리행사 업무 3) 신탁재산관련 보고서 작성 및 대외 공시 4) 기준가 검증업무 5) 주식 트레이딩 및 매매관련 제반 업무 3. 지원 자격 및 우대사항 1) 고등학교 졸업 이상 학력으로 금융회사 근무에 결격사유가 ...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43622",
       "title": "[브이아이자산운용] Quant운용팀 채용 공고",
@@ -297,25 +317,6 @@
       "location": "서울",
       "reward": "인턴십",
       "summary": "철저한 기업분석을 기반으로 고객의 자산을 운용하는 토브자산운용에서 주식운용 인턴을 모집합니다. 주식 운용역으로 성장을 희망하는 역량있는 인재들의 지원을 기대합니다. 1. 모집부문 : 주식운용본부 인턴 2. 주요 업무 - 국내외 산업 및 기업 조사 분석 및 Raw data 관리 - 운용 관련 제반업무 지원 3. 채용조건 - 고용형태 : 인턴(정규직 전환 가능) - 계약기간 : 채용일로부터 3개...",
-      "isFeatured": true
-    },
-    {
-      "id": "kofia-43515",
-      "title": "[유안타증권] Equity솔루션팀 신입/경력직원 채용(~12/23)",
-      "organization": "유안타증권",
-      "category": "kofia",
-      "source": "금융투자협회(KOFIA)",
-      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43515",
-      "startDate": "2026-12-11",
-      "deadline": "2026-12-23",
-      "isAlwaysOpen": false,
-      "tags": [
-        "금융권",
-        "신입"
-      ],
-      "location": "서울",
-      "reward": "신입/인턴 채용",
-      "summary": "[유안타증권] Equity솔루션팀 신입/경력직원 채용(~12/23) [모집분야] · 신입(종합직) · 경력(종합직) [주요업무] · 장외파생상품 영업(홀세일/리테일) 및 Sourcing Line 관리 · 팀내 Middle/Back 업무 지원 [자격요건] · 국내외 4년제 대학교 이상 학위 취득자(2027년 2월 졸업예정자 가능) [우대사항] · MS Office 활용능력 우수자 · 영어 능통...",
       "isFeatured": true
     }
   ]
