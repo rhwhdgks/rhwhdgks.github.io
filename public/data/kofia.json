@@ -1,7 +1,48 @@
 {
-  "updatedAt": "2026-12-23 08:30 KST",
-  "updatedAtUtc": "2026-12-22T23:31:40+00:00",
+  "updatedAt": "2026-12-23 13:31 KST",
+  "updatedAtUtc": "2026-12-23T04:32:34+00:00",
   "items": [
+    {
+      "id": "kofia-43665",
+      "title": "[리판자산운용] 투자운용본부 신입/경력 직원 채용 (~2027.01.20)",
+      "organization": "리판자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43665",
+      "startDate": "2026-12-23",
+      "deadline": "2027-12-20",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "1. 모집 부문 모집 부서: 투자운용본부 채용 구분: 신입 및 경력 (3~5년) 2. 주요 업무 부동산 펀드 투자운용 및 자산운용(AM) 업무 수행/지원 투자 타당성 검토, Cashflow모델링 작성 지원 IM(Investment Memorandum) 및 운용 관련 보고서 작성 기타 펀드 운용 및 부서 관련 제반 업무 3. 자격요건 및 우대사항 [자격요건] 학사 이상 학위 소지자 경력자의 경...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43664",
+      "title": "[와이드크릭자산운용] 투자운용부문 PM&IR팀 전환형인턴 채용공고 (~12/31)",
+      "organization": "와이드크릭자산운용",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43664",
+      "startDate": "2026-12-23",
+      "deadline": "2026-12-31",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "신입",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "부동산 전문 대체투자 자산운용사 와이드크릭자산운용에서 함께 일할 인턴을 채용합니다. 1. 모집상세 - 투자운용부문 Portfolio Management & Investor Relations팀 인턴(0명) 2. 담당업무 - 투자 전 시장 분석 및 실사 지원 (재무, 운영 전략, 산업 경쟁력 평가) - 투자검토 보고서, 영문 IM 작성 등 각종 투자업무 및 포트폴리오 관리 관련 서류 작성 및 검...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43658",
       "title": "[부국증권] 금융솔루션부문 신입직원 채용 공고",
