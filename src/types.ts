@@ -111,15 +111,15 @@ export const CATEGORY_META: Record<CategoryType, CategoryMeta> = {
     id: 'all',
     label: '전체 공고',
     shortLabel: '전체',
-    description: '인턴, 신입 채용, 해커톤, 공모전, 금융권 채용 전체',
+    description: '주요 기업과 증권사 인턴·신입 채용, 공모전·해커톤',
     badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
     dotClass: 'bg-slate-500',
   },
   intern: {
     id: 'intern',
-    label: '인턴 · 신입 채용',
-    shortLabel: '인턴/채용',
-    description: 'IT·SW 개발자 인턴십 및 신입 채용 공고 (네이버·카카오·삼성·LG·KT·CJ·HD현대·GS·LS·LX·두산·현대모비스·현대오토에버 등 자체 채용사이트 포함)',
+    label: '대기업 · IT',
+    shortLabel: '대기업·IT',
+    description: '주요 그룹 및 IT 기업의 IT·데이터·금융 직무와 직무 통합 공채',
     badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
     dotClass: 'bg-blue-600',
   },
@@ -141,9 +141,9 @@ export const CATEGORY_META: Record<CategoryType, CategoryMeta> = {
   },
   kofia: {
     id: 'kofia',
-    label: '금융권 채용',
-    shortLabel: '금융권',
-    description: '증권·자산운용·은행·외국환중개 등 금융권 인턴/신입 공고 (금융투자협회 회원사·은행 채용사이트·ALIO·링커리어)',
+    label: '증권사',
+    shortLabel: '증권사',
+    description: '증권사 본사 인턴·신입 채용',
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     dotClass: 'bg-amber-500',
   },
@@ -157,80 +157,15 @@ export const CATEGORY_META: Record<CategoryType, CategoryMeta> = {
   },
 };
 
-export interface QuickPortal {
-  name: string;
-  category: string;
-  url: string;
-  color: string;
-}
-
-export const QUICK_PORTALS: QuickPortal[] = [
-  {
-    name: '금융투자협회 채용',
-    category: '금융권(KOFIA)',
-    url: 'https://www.kofia.or.kr/brd/m_96/list.do',
-    color: 'hover:border-amber-400 hover:bg-amber-50/60 text-amber-900',
-  },
-  {
-    name: '네이버 채용',
-    category: '대기업 IT',
-    url: 'https://recruit.navercorp.com/rcrt/list.do',
-    color: 'hover:border-green-400 hover:bg-green-50/60 text-green-900',
-  },
-  {
-    name: '카카오 채용',
-    category: '대기업 IT',
-    url: 'https://careers.kakao.com/jobs',
-    color: 'hover:border-yellow-400 hover:bg-yellow-50/60 text-yellow-900',
-  },
-  {
-    name: '자소설닷컴 채용달력',
-    category: '대기업 공채',
-    url: 'https://jasoseol.com/recruit',
-    color: 'hover:border-cyan-400 hover:bg-cyan-50/60 text-cyan-900',
-  },
-  {
-    name: '점핏 (Jumpit)',
-    category: 'IT 신입/인턴',
-    url: 'https://www.jumpit.co.kr/',
-    color: 'hover:border-blue-400 hover:bg-blue-50/60 text-blue-900',
-  },
-  {
-    name: '링커리어',
-    category: '인턴/공모전',
-    url: 'https://linkareer.com/',
-    color: 'hover:border-indigo-400 hover:bg-indigo-50/60 text-indigo-900',
-  },
-  {
-    name: '데이콘 (DACON)',
-    category: 'AI 해커톤',
-    url: 'https://dacon.io/competitions',
-    color: 'hover:border-violet-400 hover:bg-violet-50/60 text-violet-900',
-  },
-  {
-    name: '위비티 (Wevity)',
-    category: 'IT 공모전',
-    url: 'https://www.wevity.com/?c=find&s=1&gub=1&cidx=20',
-    color: 'hover:border-emerald-400 hover:bg-emerald-50/60 text-emerald-900',
-  },
-  {
-    name: '원티드 (Wanted)',
-    category: 'IT 채용',
-    url: 'https://www.wanted.co.kr/wdlist/518?country=kr&job_sort=job.latest_order&years=0',
-    color: 'hover:border-sky-400 hover:bg-sky-50/60 text-sky-900',
-  },
-  {
-    name: '프로그래머스',
-    category: 'SW 채용',
-    url: 'https://career.programmers.co.kr/job_positions?min_career=0&order=recent',
-    color: 'hover:border-slate-400 hover:bg-slate-100 text-slate-900',
-  },
-  {
-    name: '캠퍼스픽',
-    category: '대외활동/공모전',
-    url: 'https://www.campuspick.com/',
-    color: 'hover:border-rose-400 hover:bg-rose-50/60 text-rose-900',
-  },
+export const QUICK_PORTALS = [
+  ['금융투자협회 채용', 'https://www.kofia.or.kr/brd/m_96/list.do'],
+  ['삼성', 'https://www.samsungcareers.com/'],
+  ['LG', 'https://careers.lg.com/'],
+  ['네이버', 'https://recruit.navercorp.com/rcrt/list.do'],
+  ['카카오', 'https://careers.kakao.com/jobs'],
+  ['라인', 'https://careers.linecorp.com/ko/jobs/'],
+  ['토스', 'https://toss.im/career'],
+  ['자소설닷컴 채용달력', 'https://jasoseol.com/recruit'],
 ];
 
 export const CONTEST_PORTALS = [

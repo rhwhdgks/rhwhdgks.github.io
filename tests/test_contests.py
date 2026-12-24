@@ -166,10 +166,11 @@ class ContestRules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             data = Path(root) / "public/data"
             data.mkdir(parents=True)
-            job = dict(id="job", title="인턴", category="intern", source="채용")
+            job = dict(id="job", organization="삼성전자", title="IT 인턴", category="intern", source="채용")
+            old_job = dict(job, id="bank", organization="일반은행", category="kofia")
             old = listing(deadline="2099-01-01", checkedAt="2026-12-15T10:00:00+09:00")
             path = data / "opportunities.json"
-            path.write_text(json.dumps(dict(items=[job, old], updatedAt="09:00")))
+            path.write_text(json.dumps(dict(items=[job, old_job, old], updatedAt="09:00")))
             with patch.object(crawler, "__file__", str(Path(root) / "scripts/crawler.py")), \
                     patch.object(sources, "collect", return_value=([], {"목록"})), \
                     patch.object(crawler, "crawl_linkareer", return_value=[]):
@@ -177,6 +178,7 @@ class ContestRules(unittest.TestCase):
             result = json.loads(path.read_text())
             self.assertEqual(result["updatedAt"], "09:00")
             self.assertIn(job, result["items"])
+            self.assertNotIn(old_job, result["items"])
             carry = next(x for x in result["items"] if x["id"] == "a")
             self.assertTrue(carry["stale"])
             self.assertEqual(carry["checkedAt"], old["checkedAt"])

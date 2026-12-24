@@ -1,5 +1,7 @@
 import { OpportunityItem } from '../types';
-import { CONVERSION_RE, INTERN_TITLE_RE } from './studentFilter';
+
+const INTERN_TITLE_RE = /인턴|\bintern(?:ship)?\b/i;
+const CONVERSION_RE = /채용\s*연계|채용\s*전환|전환형|채용형\s*인턴|정규직\s*전환|전환\s*인턴/;
 
 export type InternType = 'experience' | 'conversion' | 'unspecified';
 
@@ -27,7 +29,7 @@ export const INTERN_TYPE_META: Record<InternType, { label: string; hint: string 
 export function getInternType(item: OpportunityItem): InternType | null {
   const title = item.title || '';
   const text = `${title} ${(item.tags || []).join(' ')} ${item.summary || ''}`;
-  if (!INTERN_TITLE_RE.test(title) && !TYPED_INTERN_RE.test(text)) {
+  if (!INTERN_TITLE_RE.test(title) && !item.tags?.includes('인턴') && !TYPED_INTERN_RE.test(text)) {
     return null;
   }
   if (CONVERSION_RE.test(title)) return 'conversion';
@@ -48,16 +50,16 @@ export const JOB_TRACK_META: Record<JobTrack, { label: string; hint: string }> =
     hint: '신입 채용과 채용연계형(정규직 전환) 인턴. 대부분 졸업(예정)자 대상',
   },
   trial: {
-    label: '체험형 인턴',
+    label: '체험형·일반 인턴',
     hint: '체험형 인턴과 유형 표기가 없는 인턴',
   },
 };
 
 const JOB_CATEGORIES = new Set(['intern', 'kofia']);
-const ENTRY_RE = /신입|경력\s*무관|new\s*grad|entry|주니어|junior/i;
+const ENTRY_RE = /신입|new\s*grad|entry/i;
 const TRAINING_RE = /아카데미|부트캠프|캠프|교육생|교육\s*과정|양성\s*과정|academy|bootcamp/i;
 
-/** 채용 공고(인턴·신입, 금융권 탭)만 구분하고, 해커톤·공모전·대외활동과 인턴이 아닌 교육 과정은 null */
+/** 채용 공고만 전형별로 분류한다. */
 export function getJobTrack(item: OpportunityItem, internType: InternType | null): JobTrack | null {
   if (!JOB_CATEGORIES.has(item.category)) return null;
   if (internType === 'experience' || internType === 'unspecified') return 'trial';
@@ -73,8 +75,11 @@ export function getPostingBadge(
   if (internType === 'conversion') return { kind: internType, label: '채용연계형 인턴', hint: INTERN_TYPE_META.conversion.hint };
   if (internType === 'experience') return { kind: internType, label: '체험형 인턴', hint: INTERN_TYPE_META.experience.hint };
   if (internType === 'unspecified') return { kind: internType, label: '인턴', hint: INTERN_TYPE_META.unspecified.hint };
-  if (JOB_CATEGORIES.has(item.category) && ENTRY_RE.test(`${item.title} ${(item.tags || []).join(' ')}`)) {
-    return { kind: 'entry', label: '신입', hint: '신입 채용 공고' };
+  if (JOB_CATEGORIES.has(item.category)) {
+    const text = `${item.title} ${(item.tags || []).join(' ')}`;
+    if (ENTRY_RE.test(text)) return { kind: 'entry', label: '신입', hint: '신입 지원 가능' };
+    if (/경력\s*무관/.test(text)) return { kind: 'entry', label: '경력무관', hint: '경력무관 채용' };
+    if (/주니어|junior/i.test(text)) return { kind: 'entry', label: '주니어', hint: '공고의 요구 경력을 확인하세요.' };
   }
   return null;
 }

@@ -177,11 +177,9 @@ export const MyProgressView: React.FC<MyProgressViewProps> = ({
                 onChange={(e) => setCustomCategory(e.target.value as Exclude<CategoryType, 'all'>)}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm"
               >
-                <option value="intern">인턴 · 신입 채용</option>
-                <option value="hackathon">해커톤 · AI 경진대회</option>
-                <option value="contest">IT · 기획 공모전</option>
-                <option value="kofia">금융권 채용</option>
-                <option value="activity">대외활동 · 부트캠프</option>
+                {(['intern', 'kofia', 'contest', 'hackathon'] as const).map(id => (
+                  <option key={id} value={id}>{CATEGORY_META[id].label}</option>
+                ))}
               </select>
             </div>
 

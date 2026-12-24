@@ -2,8 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 CareerRadar 맞춤형 공고 수집기
-사용자 프로필(고려대 컴퓨터공학 · 금융 데이터 분석 / 퀀트 연구 / 거래 시스템 개발 / Python·FastAPI·PyTorch·SQL)에
-정확히 부합하는 인턴십·신입 채용·해커톤·데이터/금융 경진대회만 엄선하여 수집합니다.
+주요 기업 IT·데이터·금융·통합 공채, 증권사 본사 채용, 공모전·해커톤을 수집합니다.
 """
 
 import datetime
@@ -21,9 +20,9 @@ from collections import Counter
 from pathlib import Path
 
 if __package__:
-    from . import contests, contest_sources
+    from . import contests, contest_sources, job_scope
 else:
-    import contests, contest_sources
+    import contests, contest_sources, job_scope
 from typing import Any, Dict, List, Optional, Tuple
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -42,53 +41,6 @@ USER_AGENT = (
 # ==============================================================================
 # 도메인 필터링 규칙 (컴퓨터공학 · 퀀트 · 금융데이터 · AI/데이터 · 백엔드 SW 신입/인턴 특화)
 # ==============================================================================
-
-# 일반 대외활동 필터. 공모전/해커톤은 contests.py에서 별도로 처리한다.
-ACTIVITY_BLACKLIST = [
-    "광고", "숏폼", "영상", "사진", "웹툰", "웹소설", "영화", "단편영화",
-    "캐릭터", "동화", "설화", "일러스트", "디자인", "미술", "창조공모",
-    "그래픽", "시나리오", "수기", "에세이", "독후감", "슬로건", "네이밍",
-    "굿즈", "태권도", "체육", "관광", "홍보", "이벤트", "서포터즈", "기자단",
-    "봉사", "멘토링", "컨설턴트", "고교생", "청소년", "어린이", "초등", "중학",
-    "게임창작", "인디게임", "꿀팁", "플레이 콘텐츠", "게임·콘텐츠", "창업 공모",
-    "IR 챔피언십", "어워드", "AWARDS", "세미나", "박람회", "EXPO",
-    "햇반", "AI디어", "식품", "차량용 앱", "인포테인먼트",
-    "창업", "아이디어", "평가단", "체험단", "베타 테스터", "사회적기업",
-    "기획 공모전", "PM/PO", "활용사례", "드래프톤", "우수사례"
-]
-
-# 대외활동 제목 키워드
-ACTIVITY_REQUIRED_TITLE_KEYWORDS = [
-    "해커톤", "HACKATHON", "경진대회", "데이터", "DATA", "AI", "인공지능",
-    "머신러닝", "딥러닝", "LLM", "RAG", "알고리즘", "퀀트", "QUANT",
-    "금융", "핀테크", "트레이딩", "파생", "벤치마크", "AX CHALLENGE"
-]
-
-# 3. 채용/인턴에서 즉시 제외할 무관 직무(하드웨어/설비/영업/디자인/순수경력 등) 키워드
-JOB_BLACKLIST = [
-    "디자이너", "이펙트", "원화가", "아트", "물류", "LOGISTICS", "화장품",
-    "스킨케어", "영업", "SALES", "마케팅", "마케터", "고객상담", "CS",
-    "해외 메시지", "파트너사", "기구설계", "회로설계", "펌웨어", "임베디드",
-    "반도체 MES", "헬프데스크", "테크니컬 서포트", "기술지원", "전직자", "보충역",
-    "산업기능요원", "전략기획", "경영관리", "펀드회계", "내부감사", "총무",
-    "사무/문서관리", "비서", "인사", "HR", "홍보", "PR", "PB", "지점", "창구", "연금가입자",
-    "퇴직자", "경력단절", "결제 담당자", "SETTLEMENT", "전산장비", "유지보수",
-    "광통신", "네트워크 엔지니어", "RF", "ANALOG", "MMIC", "LAYOUT",
-    "제어기술", "로보틱스", "로봇", "머신비전", "응용SW", "크로스플랫폼",
-    "모바일 앱", "악성코드", "경력 채용", "경력직", "컴파일러"
-]
-
-# 4. 채용/인턴에서 허용할 핵심 직무(Python·백엔드·데이터·AI·금융·퀀트) 키워드
-JOB_REQUIRED_KEYWORDS = [
-    "PYTHON", "백엔드", "BACKEND", "BACK-END", "서버", "FASTAPI", "DJANGO", "SPRING",
-    "데이터", "DATA", "AI", "GENAI", "OPENAI", "인공지능", "머신러닝", "딥러닝",
-    "멀티모달", "MULTIMODAL", "ML", "MLOPS", "LLM", "NLP", "PYTORCH", "TENSORFLOW",
-    "퀀트", "QUANT", "트레이딩", "알고리즘", "금융", "핀테크", "블록체인", "SQL",
-    "풀스택", "풀스텍", "FULLSTACK", "FULL-STACK", "SW", "소프트웨어",
-    "ENGINEERING FOCUSED", "SOFTWARE ENGINEER", "DATABASE", "클라우드", "CLOUD",
-    "보안", "SECURITY"
-]
-
 
 def _match_kw(text_upper: str, kw: str) -> bool:
     """짧은 영문 약어(AI, ML, SW, CS, PR, PE, IB 등)가 다른 영단어 내부에 부분 매칭되는 오탐 방지"""
@@ -138,38 +90,12 @@ def clean_html_text(raw_html: str) -> str:
     return re.sub(r"\s+", " ", no_tags).strip()
 
 
-def is_valid_activity(title: str, summary: str = "") -> bool:
-    t_upper = title.upper()
-    combined = f"{title} {summary}".upper()
-    if has_any_kw(combined, ACTIVITY_BLACKLIST):
-        return False
-    if not has_any_kw(t_upper, ACTIVITY_REQUIRED_TITLE_KEYWORDS):
-        return False
-    return True
-
-
-def is_valid_tech_job(title: str, tags_and_cat: str = "") -> bool:
-    combined = f"{title} {tags_and_cat}".upper()
-    if has_any_kw(combined, JOB_BLACKLIST):
-        return False
-    if not has_any_kw(combined, JOB_REQUIRED_KEYWORDS):
-        return False
-    return True
-
-
 KOFIA_LIST_URL = "https://www.kofia.or.kr/brd/m_96/list.do"
 KOFIA_VIEW_URL = "https://www.kofia.or.kr/brd/m_96/view.do?seq={seq}"
 KOFIA_SCAN_WINDOW = 120    # 최신 글 번호부터 거꾸로 확인할 최대 개수 (하루 3~5건 기준 약 4주)
 KOFIA_MAX_AGE_DAYS = 30    # 등록일이 이보다 오래된 공고가 연속으로 나오면 스캔 종료
 KOFIA_FAIL_STREAK_LIMIT = 6  # 상세 조회가 연속으로 이만큼 실패하면 접속이 막힌 것으로 보고 중단 (건당 최대 30초 대기 방지)
 
-# 제목(회사명 괄호 제외)에 있으면 제외할 무관 직무
-KOFIA_TITLE_BLACKLIST = [
-    "PB", "지점", "영업", "SALES", "연금가입자", "퇴직자", "감사", "준법감시", "컴플라이언스",
-    "법무", "변호사", "회계", "세무", "경영관리", "경영지원", "총무", "비서", "인사", "HR",
-    "홍보", "마케팅", "결제", "SETTLEMENT", "부동산", "리테일", "콜센터", "고객만족",
-    "소비자보호", "CONSUMER PROTECTION", "대체인력", "육아휴직", "운전", "[마감]", "마감]",
-]
 KOFIA_ENTRY_TITLE_KW = [
     "인턴", "INTERN", "신입", "채용연계", "채용전환", "전환형", "공채", "RA", "주니어", "JUNIOR",
     "졸업예정", "체험형",
@@ -182,12 +108,6 @@ KOFIA_BODY_ENTRY_RE = re.compile(r"신입|인턴(?!\s*(?:경력|경험))|경력\
 KOFIA_BODY_EXP_RE = re.compile(
     r"경력\s*\d+\s*년\s*(?:이상|↑)|\d+\s*년\s*이상\s*(?:의\s*)?(?:관련\s*)?(?:업무\s*)?경력|경력직"
 )
-KOFIA_TARGET_KW = [
-    "퀀트", "QUANT", "운용", "파생", "패시브", "ETF", "채권", "주식", "리서치", "애널리스트", "RA",
-    "리스크", "위험관리", "트레이딩", "딜링", "S&T", "FICC", "자산배분", "멀티에셋", "대체투자",
-    "PE", "IB", "투자", "평가", "상품", "데이터", "AI", "IT", "전산", "디지털", "개발", "시스템",
-    "보안", "정보보호", "알고리즘", "금융공학",
-]
 
 
 def _kofia_title_core(title: str) -> str:
@@ -196,28 +116,20 @@ def _kofia_title_core(title: str) -> str:
 
 
 def is_valid_kofia_posting(title: str, body: str) -> bool:
-    """
-    금융투자협회(KOFIA) 회원사 공고 필터링 (제목 기준, 본문은 연차 판단에만 사용)
-    1) 영업·PB·감사·회계·인사 등 무관 직무, 대체인력, 마감 표기 제외
-    2) 제목에 인턴/신입 신호가 있으면 허용, 경력만 있으면 제외
-    3) 제목에 연차 표기가 없으면 본문에 신입 신호가 있고 경력 요건이 없으며, 직무가 운용·리서치·IT 등일 때만 허용
-    """
-    if "[마감]" in title:
-        return False
+    """증권사 본사 직무 전반. 직무명으로 제한하지 않고 신입 지원 가능 여부를 확인한다."""
     core_upper = _kofia_title_core(title).upper()
-    if has_any_kw(core_upper, KOFIA_TITLE_BLACKLIST):
+    if job_scope.EXCLUDE.search(title) or job_scope.BRANCH.search(core_upper) or job_scope.PART_TIME.search(body[:220]):
         return False
-
     title_entry = has_any_kw(core_upper, KOFIA_ENTRY_TITLE_KW)
     title_exp = has_any_kw(core_upper, KOFIA_EXP_TITLE_KW)
-    if title_entry:
+    if title_entry or job_scope.ENTRY.search(core_upper):
         return True
     if title_exp:
         return False
 
     body_entry = bool(KOFIA_BODY_ENTRY_RE.search(body))
     body_exp = bool(KOFIA_BODY_EXP_RE.search(body))
-    return body_entry and not body_exp and has_any_kw(core_upper, KOFIA_TARGET_KW)
+    return body_entry and not body_exp
 
 
 def infer_kofia_tags(title: str, content: str) -> List[str]:
@@ -275,7 +187,7 @@ def _kofia_seed_seq(prev_items: List[Dict[str, Any]]) -> Optional[int]:
     """목록 페이지(일부가 잘려도 남은 부분)와 이전 수집 결과에서 가장 큰 글 번호를 찾음"""
     seqs: List[int] = []
     urls = [f"{KOFIA_LIST_URL}?page={p}" for p in (1, 2, 3)] + [
-        f"{KOFIA_LIST_URL}?srchTp=0&srchWord={urllib.parse.quote(w)}" for w in ["신입", "인턴", "운용"]
+        f"{KOFIA_LIST_URL}?srchTp=0&srchWord={urllib.parse.quote(w)}" for w in ["신입", "인턴", "증권"]
     ]
     empty = 0
     for url in urls:
@@ -305,7 +217,7 @@ def crawl_kofia(prev_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[
     - 상세 페이지도 가끔 잘려 오므로 완결될 때까지 재시도한다.
     - 수집이 대부분 실패하면 이전 결과 중 마감 전 공고를 유지한다.
     """
-    print("[1/7] 금융투자협회(KOFIA) 회원사 증권·운용·금융IT 신입/인턴 공고 수집 중...")
+    print("[1/7] 금융투자협회(KOFIA) 증권사 본사 신입/인턴 공고 수집 중...")
     KOFIA_STATUS["ok"] = False
     prev_kofia = [i for i in (prev_items or []) if i.get("source") == "금융투자협회(KOFIA)"]
     results: List[Dict[str, Any]] = []
@@ -362,7 +274,7 @@ def crawl_kofia(prev_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[
         old_streak = 0
 
         title, company, body = d["title"], d["company"], d["body"]
-        if not is_valid_kofia_posting(title, body):
+        if not job_scope.is_brokerage(company) or not is_valid_kofia_posting(title, body):
             continue
 
         start_date = reg_date
@@ -428,30 +340,16 @@ def _kofia_carry_over(prev_kofia: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 continue
         except ValueError:
             pass
-        if is_valid_kofia_posting(item.get("title", ""), item.get("summary", "")):
+        if job_scope.in_scope(item) and is_valid_kofia_posting(item.get("title", ""), item.get("summary", "")):
             kept.append(item)
     return kept
 
 
 # ==============================================================================
-# 금융사 채용: 채용 플랫폼(recruiter.co.kr) 사용 은행·증권사 + 공공기관 채용정보(ALIO, 국책은행·금융공기업)
-#              + 토스 채용(토스뱅크·토스증권)
+# 증권사 채용사이트 및 토스 통합 채용
 # ==============================================================================
 
-# recruiter.co.kr 서브도메인 → 회사명 (회사명을 확인한 계정만 등록. 공고가 없으면 0건으로 지나감)
 BANK_RECRUITER_SITES = {
-    "shinhan": "신한은행",
-    "hanabank": "하나은행",
-    "wooribank": "우리은행",
-    "kbstar": "KB국민은행",
-    "nhbank": "NH농협은행",
-    "kakaobank": "카카오뱅크",
-    "kbank": "케이뱅크",
-    "busanbank": "부산은행",
-    "knbank": "경남은행",
-    "jbbank": "전북은행",
-    "jejubank": "제주은행",
-    # 증권사
     "nhqv": "NH투자증권",
     "kbsec": "KB증권",
     "miraeasset": "미래에셋",
@@ -461,42 +359,15 @@ BANK_RECRUITER_SITES = {
     "ls-sec": "LS증권",
     "sks": "SK증권",
 }
-# ALIO 검색어: 국책은행은 '은행'으로, 금융공기업은 기관명으로 검색
-ALIO_FINANCE_KEYWORDS = [
-    "은행", "예금보험공사", "기술보증기금", "신용보증기금", "예탁결제원", "자산관리공사", "주택금융공사",
-    "한국투자공사", "서민금융진흥원", "증권금융", "한국거래소", "코스콤",
-]
-ALIO_FINANCE_ORGS = [k for k in ALIO_FINANCE_KEYWORDS if k != "은행"]
 RECRUITER_JOBFLEX_API = "https://api-recruiter.recruiter.co.kr/position/v1/jobflex"
-ALIO_RECRUIT_URL = "https://job.alio.go.kr/recruit.do"
 TOSS_JOBS_API = "https://api-public.toss.im/api/v3/ipd-eggnog/career/jobs"
-TOSS_FINANCE_SUBSIDIARIES = ["토스뱅크", "토스증권"]
-
 BANK_SOURCE = "금융사 채용사이트"
-ALIO_SOURCE = "공공기관 채용(ALIO)"
-
-# 신입·인턴 신호 (제목 기준)
-ENTRY_SIGNAL_RE = re.compile(
-    r"인턴|신입|체험형|채용연계|채용형|공채|청년|졸업|주니어|\b(?:INTERN|INTERNSHIP|JUNIOR|NEW\s?GRAD|ENTRY[- ]LEVEL)\b",
-    re.I,
-)
 
 
 def has_entry_signal(text: str) -> bool:
-    """신입·인턴 신호. 영문은 단어 경계로만 인식 ('Internal'의 intern 오탐 방지)"""
-    return bool(ENTRY_SIGNAL_RE.search(text))
+    return bool(job_scope.ENTRY.search(text) or re.search("공채|공개채용", text))
 
 
-BANK_ENTRY_TITLE_KW = [
-    "신입", "인턴", "INTERN", "체험형", "채용연계", "채용형", "신입행원", "공채", "청년", "졸업",
-    "주니어", "JUNIOR", "NEW GRAD",
-]
-# 은행 공고 중 제외할 직무 (창구·텔러·콜센터·감사·인사 등)
-BANK_ROLE_BLACKLIST = [
-    "창구", "텔러", "사무행원", "업무지원계약", "인재풀", "콜센터", "고객상담", "CS", "소비자보호", "감사",
-    "인재영입", "HR", "인사", "회계", "세무", "법무", "변호사", "기록연구", "운전", "경비", "청원", "시설",
-    "대체인력", "대체채용", "육아휴직", "사서", "간호", "보훈", "장애인", "상담",
-]
 # recruiter.co.kr 신버전 careerType → 표시용 라벨 (CAREER는 제목에 신입·인턴 표시가 있을 때만 허용)
 RECRUITER_CAREER_LABELS = {
     "NEW": "신입",
@@ -509,29 +380,12 @@ RECRUITER_CAREER_LABELS = {
 }
 
 
-# 제목에 경력직만 명시된 공고 (사이트의 신입/경력 값이 잘못 입력된 경우 대비)
-BANK_EXP_ONLY_TITLE_KW = ["경력직", "경력 채용", "경력채용", "경력사원", "전문경력"]
-
-
-def _bank_role_ok(title: str) -> bool:
-    t_upper = title.upper()
-    if has_any_kw(t_upper, BANK_EXP_ONLY_TITLE_KW) and not has_any_kw(t_upper, ["신입", "인턴", "INTERN"]):
-        return False
-    return not has_any_kw(t_upper, BANK_ROLE_BLACKLIST)
-
-
 def _bank_item(item_id: str, title: str, bank: str, source: str, url: str, start: str,
-               deadline: Optional[str], always_open: bool, career_label: str,
-               org_tag: Optional[str] = None) -> Dict[str, Any]:
-    if org_tag:
-        pass
-    elif any(k in bank for k in ["은행", "뱅크"]):
-        org_tag = "은행"
-    elif source == ALIO_SOURCE:
-        org_tag = "금융공기업"
-    else:
-        org_tag = "증권"
-    tags = ["금융권", org_tag]
+               deadline: Optional[str], always_open: bool, career_label: str) -> Dict[str, Any]:
+    # 그룹 공용 채용 페이지에서는 증권사가 명시된 공고만 인정한다.
+    if bank == "미래에셋" and "미래에셋증권" in title.replace(" ", ""):
+        bank = "미래에셋증권"
+    tags = ["금융권", "증권"]
     if career_label:
         tags.append(career_label)
     for kw, tag in [("인턴", "인턴"), ("체험형", "체험형"), ("채용연계", "채용연계형"), ("IT", "금융IT"), ("디지털", "디지털"),
@@ -550,14 +404,14 @@ def _bank_item(item_id: str, title: str, bank: str, source: str, url: str, start
         "isAlwaysOpen": always_open,
         "tags": tags[:5],
         "location": "국내",
-        "reward": f"{org_tag} 채용",
+        "reward": "증권사 채용",
         "summary": f"{bank} | {title}" + (f" | {career_label}" if career_label else ""),
         "isFeatured": True,
     }
 
 
 def _recruiter_jobflex(sub: str, bank: str) -> Optional[List[Dict[str, Any]]]:
-    """신버전 채용 사이트 API. 해당 은행이 신버전을 쓰지 않으면 None"""
+    """신버전 채용 사이트 API. 해당 증권사가 신버전을 쓰지 않으면 None"""
     body = json.dumps({"pageableRq": {"page": 1, "size": 100}, "filter": {}}).encode("utf-8")
     req = urllib.request.Request(
         RECRUITER_JOBFLEX_API,
@@ -591,8 +445,6 @@ def _recruiter_jobflex(sub: str, bank: str) -> Optional[List[Dict[str, Any]]]:
             continue
         if career == "NONE" and not title_entry:
             continue
-        if not _bank_role_ok(title):
-            continue
         items.append(_bank_item(
             f"recruiter-{sub}-{sn}", title, bank, BANK_SOURCE,
             f"https://{sub}.recruiter.co.kr/career/jobs/{sn}",
@@ -622,7 +474,7 @@ def _recruiter_appsite(sub: str, bank: str) -> List[Dict[str, Any]]:
         sn = notice.get("jobnoticeSn")
         if not title or not sn or notice.get("receiptState") not in ("접수중", "접수예정"):
             continue
-        if not has_entry_signal(title) or not _bank_role_ok(title):
+        if not has_entry_signal(title):
             continue
 
         def ms_to_date(v: Any) -> str:
@@ -641,60 +493,11 @@ def _recruiter_appsite(sub: str, bank: str) -> List[Dict[str, Any]]:
     return items
 
 
-def _alio_finance() -> List[Dict[str, Any]]:
-    """공공기관 채용정보(ALIO)에서 진행 중인 국책은행(IBK기업·KDB산업·한국수출입은행 등)·금융공기업 신입/인턴 공고"""
-    org_alias = {"중소기업은행": "IBK기업은행"}
-    rows: List[str] = []
-    for keyword in ALIO_FINANCE_KEYWORDS:
-        params = urllib.parse.urlencode({"ing": 2, "pageSet": 50, "keyword": keyword})
-        try:
-            rows.extend(re.findall(r"<tr[^>]*>(.*?)</tr>", fetch_text(f"{ALIO_RECRUIT_URL}?{params}", timeout=20), re.S))
-        except Exception as e:
-            print(f"  - ALIO 검색 오류 ({keyword}): {e}")
-        time.sleep(0.2)
-    items: List[Dict[str, Any]] = []
-    seen_idx = set()
-    for row in rows:
-        m = re.search(r"recruitview\.do\?idx=(\d+)", row)
-        if not m or m.group(1) in seen_idx:
-            continue
-        seen_idx.add(m.group(1))
-        raw_tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
-        title_idx = next((k for k, td in enumerate(raw_tds) if "recruitview.do" in td), None)
-        tds = [clean_html_text(td) for td in raw_tds]
-        if title_idx is None or len(tds) < title_idx + 7:
-            continue
-        # 제목 칸 기준: [제목, 기관, 근무지, 고용형태, 등록일, 마감(예: 26.11.23 D-12), 상태]
-        title, org, _loc, emp_type, reg, close, status = tds[title_idx:title_idx + 7]
-        if not ("은행" in org or any(k in org for k in ALIO_FINANCE_ORGS)) or "마감" in status:
-            continue
-        if not has_entry_signal(f"{title} {emp_type}") or not _bank_role_ok(title):
-            continue
-        bank = org_alias.get(org, org)
-        dm = re.search(r"(\d{2})\.(\d{2})\.(\d{2})", close)
-        deadline = f"20{dm.group(1)}-{dm.group(2)}-{dm.group(3)}" if dm else None
-        rm = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", reg)
-        start = f"{rm.group(1)}-{rm.group(2)}-{rm.group(3)}" if rm else TODAY_STR
-        career_label = "인턴" if "인턴" in emp_type else ("신입" if "신입" in title else "")
-        items.append(_bank_item(
-            f"alio-{m.group(1)}", title, bank, ALIO_SOURCE,
-            f"https://job.alio.go.kr/recruitview.do?idx={m.group(1)}",
-            start, deadline, deadline is None, career_label,
-        ))
-    return items
-
-
-# 토스 계열사 중 금융권 탭으로 보낼 비개발 직무 (그 외 비개발·상담 직무는 제외)
-TOSS_FINANCE_ROLE_KW = ["TREASURY", "RISK", "리스크", "트레이딩", "TRADING", "자금", "퀀트", "QUANT", "투자"]
 TOSS_SOURCE = "토스 채용"
 
 
 def _toss_jobs() -> List[Dict[str, Any]]:
-    """
-    토스 통합 채용의 신입·인턴·주니어 공고
-    - 토스뱅크·토스증권: 금융권 탭
-    - 그 외 계열사: 개발 직무는 IT 탭, Treasury·리스크 등 금융 직무는 금융권 탭, 나머지(상담·운영 등)는 제외
-    """
+    """토스와 토스증권의 공개 채용 목록."""
     payload = json.loads(fetch_text(TOSS_JOBS_API, timeout=20))
     sub_key = "포지션의 소속 자회사를 선택해 주세요."
     items = []
@@ -703,7 +506,7 @@ def _toss_jobs() -> List[Dict[str, Any]]:
         company = str(meta.get(sub_key) or "토스")
         title = (job.get("title") or "").strip()
         emp = str(meta.get("Employment_Type") or "")
-        if not has_entry_signal(f"{title} {emp}") or not _bank_role_ok(title):
+        if not job_scope.job_category(company) or not has_entry_signal(f"{title} {emp}"):
             continue
         deadline = (job.get("application_deadline") or "")[:10] or None
         url = job.get("absolute_url") or "https://toss.im/career"
@@ -711,18 +514,15 @@ def _toss_jobs() -> List[Dict[str, Any]]:
         label = "인턴" if "인턴" in emp or re.search(r"인턴|\bINTERN", title, re.I) else (
             "주니어" if has_entry_signal(title) and re.search(r"주니어|JUNIOR", title, re.I) else "신입")
         item_id = f"toss-{job.get('id')}"
-        if company in TOSS_FINANCE_SUBSIDIARIES:
+        if job_scope.is_brokerage(company):
             items.append(_bank_item(item_id, title, company, BANK_SOURCE, url, start, deadline, deadline is None, label))
-        elif is_valid_dev_title(title):
+        else:
             items.append(_dev_item(item_id, title, company, TOSS_SOURCE, url, deadline, label, "판교/서울"))
-        elif has_any_kw(title.upper(), TOSS_FINANCE_ROLE_KW):
-            items.append(_bank_item(item_id, title, company, TOSS_SOURCE, url, start, deadline, deadline is None,
-                                    label, org_tag="핀테크"))
     return items
 
 
 def crawl_banks() -> List[Dict[str, Any]]:
-    print("[2/7] 은행·증권사 채용사이트, ALIO(국책은행·금융공기업), 토스 신입/인턴 공고 수집 중...")
+    print("[2/7] 증권사 및 토스 신입/인턴 공고 수집 중...")
     results: List[Dict[str, Any]] = []
     per_bank: Dict[str, int] = {}
 
@@ -738,42 +538,26 @@ def crawl_banks() -> List[Dict[str, Any]]:
         per_bank[bank] = len(items)
         time.sleep(0.2)
 
-    for label, fn in [("ALIO", _alio_finance), ("토스", _toss_jobs)]:
-        try:
-            items = fn()
-            results.extend(items)
-            per_bank[label] = len(items)
-        except Exception as e:
-            print(f"  - {label} 조회 오류: {e}")
+    try:
+        items = _toss_jobs()
+        results.extend(items)
+        per_bank["토스"] = len(items)
+    except Exception as e:
+        print(f"  - 토스 조회 오류: {e}")
 
     found = ", ".join(f"{k} {v}" for k, v in per_bank.items() if v)
-    print(f"  -> 은행·증권·금융공기업·토스 신입/인턴 공고 {len(results)}건 선별 완료" + (f" ({found})" if found else ""))
+    print(f"  -> 증권사·토스 신입/인턴 공고 {len(results)}건 선별 완료" + (f" ({found})" if found else ""))
     return results
 
 
 # ==============================================================================
-# 개발 직무 공통 헬퍼 (토스·사람인 수집에서 사용)
+# 대기업·IT 기업 공고 형식
 # ==============================================================================
-# 개발 직무 판정: 기존 IT 필수 키워드 + 일반 개발 직무명
-DEV_TITLE_KW = JOB_REQUIRED_KEYWORDS + [
-    "개발자", "개발", "엔지니어", "ENGINEER", "DEVELOPER", "플랫폼", "PLATFORM", "인프라", "INFRA", "DEVOPS",
-    "연구원", "RESEARCH", "SCIENTIST",
-]
-DEV_TITLE_BLACKLIST = JOB_BLACKLIST + ["SEO", "QA", "테스터", "디자인", "기획자", "상담", "CS"]
-FINANCE_TECH_TITLE_KW = ["퀀트", "QUANT", "트레이딩", "TRADING", "증권", "자산운용", "금융공학", "알고리즘 트레이딩"]
-
-
-def is_valid_dev_title(title: str) -> bool:
-    t_upper = title.upper()
-    return has_any_kw(t_upper, DEV_TITLE_KW) and not has_any_kw(t_upper, DEV_TITLE_BLACKLIST)
-
 
 def _dev_item(item_id: str, title: str, company: str, source: str, url: str, deadline: Optional[str],
               entry_label: str, location: str, extra_tags: Optional[List[str]] = None) -> Dict[str, Any]:
-    """개발 직군 공고 공통 형식. 퀀트·트레이딩 직무는 금융권 탭으로 보냄"""
     t_upper = title.upper()
-    is_finance = has_any_kw(t_upper, FINANCE_TECH_TITLE_KW)
-    tags = (["금융권", "퀀트/트레이딩"] if is_finance else []) + ([entry_label] if entry_label else [])
+    tags = [entry_label] if entry_label else []
     for kw_list, tag in [
         (["AI", "ML", "머신러닝", "딥러닝", "LLM", "데이터", "DATA"], "AI/데이터"),
         (["백엔드", "BACKEND", "BACK-END", "서버", "SERVER"], "백엔드"),
@@ -789,7 +573,7 @@ def _dev_item(item_id: str, title: str, company: str, source: str, url: str, dea
         "id": item_id,
         "title": title,
         "organization": company,
-        "category": "kofia" if is_finance else "intern",
+        "category": "intern",
         "source": source,
         "sourceUrl": url,
         "startDate": TODAY_STR,
@@ -797,7 +581,7 @@ def _dev_item(item_id: str, title: str, company: str, source: str, url: str, dea
         "isAlwaysOpen": deadline is None,
         "tags": tags[:5],
         "location": location or "국내",
-        "reward": "금융권 채용" if is_finance else "인턴/신입",
+        "reward": "인턴/신입",
         "summary": f"{company} | {title}" + (f" | {entry_label}" if entry_label else ""),
         "isFeatured": True,
     }
@@ -818,24 +602,10 @@ GREENHOUSE_BOARDS = {"daangn": "당근", "coupang": "쿠팡"}
 KOREA_LOCATION_RE = re.compile(r"korea|seoul|서울|한국|판교|pangyo|bundang|분당|gwacheon|과천|성남", re.I)
 
 
-# 대기업 공고 중 지원 방향(퀀트·금융IT·데이터·AI)과 거리가 먼 직무
-BIGTECH_ROLE_BLACKLIST = [
-    "마케", "MARKETING", "MARKETER", "DESIGN", "디자인", "디자이너", "제작", "콘텐츠", "CONTENT", "MECHANICAL",
-    "기구", "HARDWARE", "하드웨어", "영상", "통번역", "TRANSLATOR", "INTERPRETER", "STAFF", "스태프",
-]
-
-
 def _kr_location(raw: str) -> str:
     low = raw.lower()
     names = [ko for en, ko in [("seoul", "서울"), ("bundang", "분당"), ("pangyo", "판교"), ("gwacheon", "과천")] if en in low]
     return "·".join(names) or raw
-
-
-def _bigtech_ok(title: str, intern: bool) -> bool:
-    """인턴은 직무 무관(디자인·마케팅 등 제외), 그 외는 개발·데이터 직무만 (영업·상담·인사 등 제외)"""
-    if not _bank_role_ok(title) or has_any_kw(title.upper(), BIGTECH_ROLE_BLACKLIST):
-        return False
-    return intern or is_valid_dev_title(title)
 
 
 def _naver_jobs() -> List[Dict[str, Any]]:
@@ -861,8 +631,6 @@ def _naver_jobs() -> List[Dict[str, Any]]:
             if not (intern or ent in ("신입", "무관") or has_entry_signal(title)):
                 continue
             if "계약" in emp and not (intern or "전환" in title):
-                continue
-            if not _bigtech_ok(title, intern):
                 continue
             company = str(row.get("sysCompanyCdNm") or "NAVER")
             label = "인턴" if intern else ("신입" if ent == "신입" else "경력무관")
@@ -894,8 +662,6 @@ def _kakao_jobs() -> List[Dict[str, Any]]:
                 open_recruit = bool(row.get("openRecruiting"))
                 if not (intern or open_recruit or has_entry_signal(title)):
                     continue
-                if not (open_recruit or _bigtech_ok(title, intern)):
-                    continue
                 deadline = (str(row.get("endDate") or "")[:10]) or None
                 if deadline and deadline < TODAY_STR:
                     continue
@@ -925,8 +691,6 @@ def _line_jobs() -> List[Dict[str, Any]]:
         intern = "Intern" in types or "인턴" in title
         if not (intern or "Entry" in types or has_entry_signal(title)):
             continue
-        if not _bigtech_ok(title, intern):
-            continue
         end = str(job.get("end_date") or "")[:10]
         deadline = None if job.get("until_filled") or not end else end
         if deadline and deadline < TODAY_STR:
@@ -949,8 +713,6 @@ def _greenhouse_jobs(board: str, company: str) -> List[Dict[str, Any]]:
         if not title or not KOREA_LOCATION_RE.search(location) or not has_entry_signal(title):
             continue
         intern = bool(re.search(r"인턴|\bINTERN", title, re.I))
-        if not _bigtech_ok(title, False):  # 공개 API 공고는 직무 범위가 넓어 인턴도 개발·데이터 직무만
-            continue
         label = "인턴" if intern else ("주니어" if re.search(r"주니어|JUNIOR", title, re.I) else "신입")
         items.append(_dev_item(
             f"gh-{board}-{job.get('id')}", title, company, BIGTECH_SOURCE,
@@ -961,30 +723,18 @@ def _greenhouse_jobs(board: str, company: str) -> List[Dict[str, Any]]:
 
 
 # ------------------------------------------------------------------------------
-# 그룹사 통합 채용사이트: 삼성·LG·KT·CJ·넷마블 (각 채용 페이지가 쓰는 공개 목록 데이터)
+# 그룹사 통합 채용사이트: 삼성·LG·KT·CJ (각 채용 페이지가 쓰는 공개 목록 데이터)
 # - SK(세션 필요), 현대차(NetFunnel 대기열), 한화(대기열), 롯데(봇 차단), 넥슨·NC·크래프톤(403)은 제외
 # ------------------------------------------------------------------------------
 SAMSUNG_LIST_URL = "https://www.samsungcareers.com/hr/list.data"
 LG_LIST_API = "https://api.careers.lg.com/rmk/job/retrieveJobNoticesList"
 KT_LIST_API = "https://recruit.kt.com/api/recruit"
 CJ_LIST_URL = "https://recruit.cj.net/recruit/ko/recruit/recruit/searchNewGonggoList.fo"
-NETMARBLE_LIST_API = "https://career.netmarble.com/api/v1/apply/announces"
-
-# 신입·인턴이라도 지원 대상이 아니거나 실제 공고가 아닌 것
 GROUP_EXCLUDE_KW = [
     "외국인", "석박사", "석·박사", "박사", "인재등록", "인재 등록", "DB 등록", "인재DB", "인재 DB", "POOL", "인재풀", "장애인", "보훈",
     "생산직", "생산기술직", "기능직", "택배", "장학생", "서비스엔지니어", "서비스 엔지니어", "현장", "HVAC", "설비", "시공", "에어컨",
     "기간제", "생산전문", "조종사",
 ]
-# 직무 필드(사업부·직무명)로 개발·데이터 판정 (제목에 직무가 없는 공채형 공고용)
-FIELD_DEV_KW = JOB_REQUIRED_KEYWORDS + ["개발", "IT", "DX", "AX", "프로그래밍", "PROGRAMMING", "SOFTWARE"]
-FIN_AFFILIATE_RE = re.compile(r"증권|자산운용|생명|화재|해상|카드|캐피탈|은행|투자|보험|금융")
-IT_AFFILIATE_RE = re.compile(r"SDS|CNS|올리브네트웍스|kt ds|kt cloud|AI연구원|오토에버", re.I)
-
-
-def _field_is_dev(field: str) -> bool:
-    f_upper = field.upper()
-    return has_any_kw(f_upper, FIELD_DEV_KW) and not has_any_kw(f_upper, DEV_TITLE_BLACKLIST)
 
 
 def _group_deadline(raw: str) -> Optional[str]:
@@ -1008,14 +758,14 @@ GENERIC_BRACKET_RE = re.compile(
 
 def _bracket_company(title: str, default_company: str) -> str:
     m = re.match(r"^\s*\[([^\]]+)\]", title)
-    if not m or GENERIC_BRACKET_RE.match(m.group(1).strip()):
+    if not m or GENERIC_BRACKET_RE.match(m.group(1).strip()) or m.group(1).strip().upper() in {"IT", "AI", "SW", "데이터", "재무"}:
         return default_company
     return m.group(1).strip()
 
 
 def _group_item(item_id: str, title: str, company: str, url: str, deadline: Optional[str], career: str,
                 fields: List[str], location: str = "") -> Optional[Dict[str, Any]]:
-    """그룹사 공고 공통 판정: 신입·인턴 + (개발·데이터 직무 또는 금융 계열사 또는 IT 계열사 공채)"""
+    """통합 채용사이트에 별도로 제공되는 직무 정보도 선별에 사용한다."""
     title = re.sub(r"\s+", " ", html.unescape(title or "")).strip()
     company = re.sub(r"\(주\)|㈜|주식회사", "", company or "").strip()
     if not title or (deadline and deadline < TODAY_STR):
@@ -1027,8 +777,6 @@ def _group_item(item_id: str, title: str, company: str, url: str, deadline: Opti
         return None
     if has_any_kw(t_upper, GROUP_EXCLUDE_KW) or ("계약" in core + career and "전환" not in title and not intern):
         return None
-    if not _bank_role_ok(core) or has_any_kw(t_upper, BIGTECH_ROLE_BLACKLIST):
-        return None
     if intern:
         label = "인턴"
     elif "신입" in career and "경력" not in career:
@@ -1037,17 +785,12 @@ def _group_item(item_id: str, title: str, company: str, url: str, deadline: Opti
         label = "신입/경력"
     else:
         label = "신입" if has_entry_signal(title) else "경력무관"
-    if FIN_AFFILIATE_RE.search(company):
-        org_tag = "증권" if re.search(r"증권|자산운용|투자", company) else "카드·보험"
-        return _bank_item(item_id, title, company, BIGTECH_SOURCE, url, TODAY_STR, deadline, deadline is None,
-                          label, org_tag=org_tag)
-    core_dev = re.sub(r"연구개발|R&D", "", core, flags=re.I)  # 제조·화학 R&D는 개발 직무로 보지 않음
-    dev = is_valid_dev_title(core_dev) or _field_is_dev(core_dev) or (
-        any(_field_is_dev(f) for f in fields if f) and not has_any_kw(t_upper, DEV_TITLE_BLACKLIST + ["PM"])
-    )
-    if not (dev or (IT_AFFILIATE_RE.search(company) and has_entry_signal(title))):
-        return None
-    return _dev_item(item_id, title, company, BIGTECH_SOURCE, url, deadline, label, location or "국내", ["대기업"])
+    if job_scope.is_brokerage(company):
+        return _bank_item(item_id, title, company, BIGTECH_SOURCE, url, TODAY_STR, deadline, deadline is None, label)
+    item = _dev_item(item_id, title, company, BIGTECH_SOURCE, url, deadline, label, location or "국내", ["대기업"])
+    if any(fields):
+        item["jobFields"] = [f for f in fields if f]
+    return job_scope.in_scope(item)
 
 
 def _samsung_jobs() -> List[Dict[str, Any]]:
@@ -1159,35 +902,11 @@ def _cj_jobs() -> List[Dict[str, Any]]:
     return items
 
 
-def _netmarble_jobs() -> List[Dict[str, Any]]:
-    payload = json.loads(fetch_text(f"{NETMARBLE_LIST_API}?page=1&size=1000", timeout=20, headers={"Accept": "application/json"}))
-    items: List[Dict[str, Any]] = []
-    for row in payload.get("content") or []:
-        career = f"{row.get('reqTypeNm') or ''} {row.get('entTypeNm') or ''}"
-        item = _group_item(
-            f"netmarble-{row.get('carAnnoId')}", str(row.get("annoSubject") or ""), str(row.get("companyNm") or "넷마블"),
-            f"https://career.netmarble.com/announce/view?anno_id={row.get('carAnnoId')}",
-            _group_deadline(str(row.get("endDate") or "")), career,
-            [f"{row.get('carJobGroupNm') or ''} {row.get('carWorkGroupNm') or ''}"], "구로",
-        )
-        if item:
-            items.append(item)
-    return items
-
-
-# recruiter.co.kr 신버전을 쓰는 그룹 계열사 (서브도메인 → 기본 회사명). 제목 앞 [회사명]이 있으면 그 이름 사용
+# 그룹별 채용사이트. 개별 공고에 명시된 계열사명으로 한 번 더 판별한다.
 RECRUITER_GROUP_SITES = {
-    "hd": "HD현대", "gsretail": "GS리테일", "gsenc": "GS건설", "lselectric": "LS ELECTRIC", "lsmtron": "LS엠트론",
-    "lsat": "LS오토모티브", "lsitc": "LS ITC", "koreanair": "대한항공", "shinsegaeinc": "신세계인터내셔날",
-    "lx": "LX", "dlenc": "DL이앤씨", "s-oil": "S-OIL", "hankooktire": "한국타이어", "glovis": "현대글로비스",
-    "ktng": "KT&G", "taekwang": "태광", "seah": "세아", "e1": "E1", "kumhotire": "금호타이어", "nexentire": "넥센타이어",
-    "jejuair": "제주항공", "koreaaero": "KAI", "ligdna": "LIG D&A", "ahnlab": "안랩", "celltrion": "셀트리온",
-    "yuhan": "유한양행", "hanmi": "한미약품", "ckd": "종근당", "daewoong": "대웅", "orion": "오리온", "bgf": "BGF",
-    "maeil": "매일유업", "fnf": "F&F", "webzen": "웹젠",
-    "hi": "현대해상", "kbinsure": "KB손해보험",
+    "hd": "HD현대", "gsretail": "GS리테일", "gsenc": "GS건설", "lselectric": "LS ELECTRIC",
+    "lsitc": "LS ITC", "glovis": "현대글로비스",
 }
-# recruiter.co.kr 구버전(app/jobnotice) 사이트를 쓰는 그룹 계열사
-RECRUITER_GROUP_APPSITES = {"hyosung": "효성", "nexen": "넥센", "gspower": "GS파워", "kmtc": "고려해운"}
 RECRUITER_GROUP_CAREER = {
     "NEW": "신입", "INTERNSHIP": "인턴", "NEW_CAREER": "신입/경력", "ANY": "경력무관", "CAREER": "경력",
     "FIELD_DIFFERENCE": "신입/경력",  # 분야별 상이 (신입 분야가 섞인 수시·상시 채용)
@@ -1227,47 +946,11 @@ def _recruiter_group_jobs(sub: str, default_company: str) -> List[Dict[str, Any]
     return items
 
 
-def _recruiter_group_appsite_jobs(sub: str, default_company: str) -> List[Dict[str, Any]]:
-    """구버전 목록 API (최신순이라 첫 페이지에 접수중 공고가 모두 들어옴)"""
-    req = urllib.request.Request(
-        f"https://{sub}.recruiter.co.kr/app/jobnotice/list.json",
-        data=b"pageSize=100&currentPage=1&jobnoticeStateCode=10",
-        headers={
-            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            "X-Requested-With": "XMLHttpRequest", "User-Agent": USER_AGENT,
-        },
-    )
-    with urllib.request.urlopen(req, context=SSL_CTX, timeout=20) as resp:
-        payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    items: List[Dict[str, Any]] = []
-    for notice in payload.get("list") or []:
-        sn = notice.get("jobnoticeSn")
-        if not sn or notice.get("receiptState") not in ("접수중", "접수예정"):
-            continue
-        title = str(notice.get("jobnoticeName") or "")
-        deadline = None
-        try:
-            deadline = datetime.datetime.fromtimestamp(int(notice["applyEndDate"]["time"]) / 1000.0, tz=KST).strftime("%Y-%m-%d")
-        except Exception:
-            pass
-        item = _group_item(
-            f"recruiter-{sub}-{sn}", title, _bracket_company(title, default_company),
-            f"https://{sub}.recruiter.co.kr/app/jobnotice/view?systemKindCode={notice.get('systemKindCode') or 'MRS2'}&jobnoticeSn={sn}",
-            deadline, str(notice.get("recruitClassName") or ""), [],
-        )
-        if item:
-            items.append(item)
-    return items
-
-
 def _recruiter_groups() -> List[Dict[str, Any]]:
     items: List[Dict[str, Any]] = []
-    sites = [(sub, company, _recruiter_group_jobs) for sub, company in RECRUITER_GROUP_SITES.items()] + [
-        (sub, company, _recruiter_group_appsite_jobs) for sub, company in RECRUITER_GROUP_APPSITES.items()
-    ]
-    for sub, company, fn in sites:
+    for sub, company in RECRUITER_GROUP_SITES.items():
         try:
-            items.extend(fn(sub, company))
+            items.extend(_recruiter_group_jobs(sub, company))
         except Exception as e:
             print(f"  - {company}(recruiter.co.kr) 조회 오류: {e}")
         time.sleep(0.2)
@@ -1342,14 +1025,6 @@ GREETING_SITES = {
     "career.hyundai-autoever.com": "현대오토에버",
     "kakaopay.career.greetinghr.com": "카카오페이",
     "kakaomobility.career.greetinghr.com": "카카오모빌리티",
-    "11st.career.greetinghr.com": "11번가",
-    "ssg.career.greetinghr.com": "SSG.COM",
-    "musinsa.career.greetinghr.com": "무신사",
-    "kurly.career.greetinghr.com": "컬리",
-    "yanolja.career.greetinghr.com": "야놀자",
-    "gccompany.career.greetinghr.com": "여기어때",
-    "hybe.career.greetinghr.com": "하이브",
-    "hancom.career.greetinghr.com": "한글과컴퓨터",
 }
 GREETING_CAREER = {"NEW_COMER": "신입", "NOT_MATTER": "무관", "EXPERIENCED": "경력"}
 
@@ -1406,12 +1081,12 @@ def _greeting_all() -> List[Dict[str, Any]]:
 
 
 def crawl_bigtech() -> List[Dict[str, Any]]:
-    print("[3/7] 대기업·그룹사 자체 채용사이트(네이버·카카오·삼성·LG·KT·CJ·HD현대·GS·LS·LX·두산·현대모비스 등) 신입·인턴 공고 수집 중...")
+    print("[3/7] 대기업·그룹사 자체 채용사이트(네이버·카카오·삼성·LG·KT·CJ·HD현대·GS·LS·두산·현대모비스 등) 신입·인턴 공고 수집 중...")
     results: List[Dict[str, Any]] = []
     counts: Dict[str, int] = {}
     sources = [("네이버", _naver_jobs), ("카카오", _kakao_jobs), ("라인", _line_jobs)] + [
         (name, (lambda b=board, n=name: _greenhouse_jobs(b, n))) for board, name in GREENHOUSE_BOARDS.items()
-    ] + [("삼성", _samsung_jobs), ("LG", _lg_jobs), ("KT", _kt_jobs), ("CJ", _cj_jobs), ("넷마블", _netmarble_jobs),
+    ] + [("삼성", _samsung_jobs), ("LG", _lg_jobs), ("KT", _kt_jobs), ("CJ", _cj_jobs),
          ("recruiter.co.kr 그룹사", _recruiter_groups), ("두산", _doosan_jobs), ("현대모비스", _mobis_jobs),
          ("그리팅(현대오토에버·카카오페이 등)", _greeting_all)]
     for name, fn in sources:
@@ -1445,9 +1120,7 @@ def crawl_jumpit() -> List[Dict[str, Any]]:
 
                 tech_stacks = pos.get("techStacks") or []
                 job_cat = [c.strip() for c in (pos.get("jobCategory") or "").split(",") if c.strip()]
-                combined_meta = f"{company} {' '.join(job_cat)} {' '.join(tech_stacks)}"
-
-                if not is_valid_tech_job(title, combined_meta):
+                if not job_scope.job_category(company):
                     continue
 
                 closed_at = pos.get("closedAt") or ""
@@ -1480,6 +1153,7 @@ def crawl_jumpit() -> List[Dict[str, Any]]:
                     "deadline": deadline,
                     "isAlwaysOpen": always_open,
                     "tags": dedup_tags[:5],
+                    "jobFields": job_cat,
                     "location": ", ".join(locations[:2]),
                     "reward": "IT 신입/인턴",
                     "summary": f"{company} | {title} | 기술스택: {', '.join(tech_stacks) if tech_stacks else 'Python/AI/백엔드'}",
@@ -1488,61 +1162,13 @@ def crawl_jumpit() -> List[Dict[str, Any]]:
     except Exception as e:
         print(f"  - Jumpit 수집 오류: {e}")
 
-    print(f"  -> Jumpit 맞춤형 공고 {len(results[:15])}건 선별 완료")
-    return results[:15]
+    print(f"  -> Jumpit 맞춤형 공고 {len(results)}건 선별 완료")
+    return results
 
 
 # 링커리어 직무 카테고리 ID (list/recruit 페이지 Apollo State에서 확인)
 LINKAREER_CAT_IT = "100003"       # IT/개발
 LINKAREER_CAT_FINANCE = "100008"  # 금융 (자산운용/펀드, 재무 등)
-
-# 링커리어 금융 카테고리 중 사용자와 무관한 세부 직무 제외용 (조직명 제외 제목 기준 검사하여 회계법인의 AI연구소 오탐 방지)
-LINKAREER_FINANCE_BLACKLIST = [
-    "회계감사", "감사지원", "회계업무", "재무회계", "세무회계", "회계아웃소싱", "펀드회계",
-    "사업비정산", "세무", "결산", "재무제표", "매입", "GA채널", "보험영업", "영업지원",
-    "대출", "여신", "수납", "텔러", "창구", "콜센터", "채권추심", "PAYROLL",
-]
-
-# 링커리어 채용 공고 중 일반 공채/행정직·비개발 직무 제외
-LINKAREER_RECRUIT_BLACKLIST = [
-    "직원 채용", "정기 채용", "정기채용", "공개채용", "신규직원", "정규직 직원", "임용", "정직원(",
-    "경영행정", "일반행정", "사무", "애니메이션", "콘텐츠 AI 제작", "AI콘텐츠", "콘텐츠 제작",
-    "캐릭터", "일러스트", "크리에이터", "박사", "AML", "PM/PO", "기획자", "기획 담당",
-    "보육", "계리", "사업 담당", "커뮤니케이션", "COMMUNICATION", "유료화 기획",
-    "UX 리서치", "UX RESEARCH", "프로덕트 디자인", "PRODUCT DESIGN", "기업지배구조",
-    "SUSTAINABILITY", "HEALTHCARE PRACTICE", "PROJECT ASSISTANT", "현장 엔지니어",
-]
-
-# 제목에 하나라도 있어야 하는 링커리어 채용 키워드 (카테고리 태그만으로는 통과 불가)
-LINKAREER_TITLE_REQUIRED = [
-    "개발", "엔지니어", "ENGINEER", "ENGINEERING", "데이터", "DATA", "AI", "GENAI", "ML", "머신러닝",
-    "멀티모달", "MULTIMODAL", "백엔드", "BACK-END", "BACKEND", "서버", "프론트엔드", "웹", "SW", "소프트웨어",
-    "퀀트", "QUANT", "운용", "애널리스트", "ANALYST", "리서치", "RESEARCH", "연구",
-    "투자", "트레이딩", "TRADING", "PRIVATE EQUITY", "PE", "IB", "FINANCIAL MARKETS",
-    "DATABASE", "인프라", "클라우드", "보안", "SECURITY",
-]
-
-# 금융기관 판별(기관명 기준). 금융기관의 신입 공채·체험형 인턴은 행정직 공채 블랙리스트에서 예외로 두고 '금융권' 탭으로 분류
-FINANCE_ORG_KEYWORDS = [
-    "증권", "자산운용", "투자자문", "운용사", "은행", "카카오뱅크", "케이뱅크", "토스뱅크", "캐피탈", "금융",
-    "거래소", "예탁결제원", "신용평가", "자산평가", "채권평가", "선물", "외국환중개", "인베스트먼트",
-    "SECURITIES", "ASSET MANAGEMENT", "CAPITAL MARKETS", "INVESTMENT",
-]
-FINANCE_ROLE_BLACKLIST = [
-    "영업", "SALES", "마케터", "마케팅", "MARKETER", "고객상담", "CS", "콜센터", "인재영입", "HR", "인사",
-    "계리", "회계", "세무", "총무", "디자인", "디자이너", "사업개발", "BUSINESS DEVELOPMENT",
-]
-FINANCE_ENTRY_TITLE_KW = [
-    "공개채용", "공채", "신입", "인턴", "INTERN", "채용형", "체험형", "채용연계", "브로커", "BROKER", "DESK",
-    "애널리스트", "ANALYST",
-]
-FINANCE_NONTARGET_CATS = ["고객상담/CS", "영업", "SNS/콘텐츠마케팅", "인사/채용/노무", "마케팅", "광고"]
-FINANCE_TARGET_CATS = [
-    "시장조사/리서치", "자산운용/펀드", "증권/투자/애널리스트", "IB/M&A", "데이터분석", "AI/ML엔지니어",
-    "시스템/ERP개발", "DevOps/클라우드/보안", "리스크/컴플라이언스", "경영기획/전략",
-]
-# 행정직 공채 블랙리스트 중 금융기관 공고에는 적용하지 않을 공채 표현
-PUBLIC_RECRUIT_TERMS = ["직원 채용", "정기 채용", "정기채용", "공개채용", "신규직원", "정규직 직원", "정직원("]
 
 
 def _linkareer_query(filter_by: str, page: int, page_size: int) -> List[Dict[str, Any]]:
@@ -1595,10 +1221,10 @@ def _linkareer_deadline(close_ts: Any) -> Optional[str]:
 def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
     """
     링커리어 (Linkareer) GraphQL API 수집 (메인 수집원)
-    - 채용: (1) 인턴 전체 최신순 스캔(카테고리 오분류 알짜 공고 포착) + (2) IT/개발·금융 인턴/신입 스캔
-    - 공모전/대외활동: 최신 공고 다수 조회 → AI/데이터/금융/해커톤 키워드 필터
+    - 채용: 전체 직군 인턴과 신입을 각각 조회하고 IT·금융 분류에서 보완
+    - 공모전과 대외활동 목록에서 대회 공고만 선별
     """
-    print("[6/7] 링커리어(Linkareer) 인턴·신입·공모전·대외활동 수집 중...")
+    print("[6/7] 링커리어(Linkareer) 인턴·신입·공모전·해커톤 수집 중...")
     results: List[Dict[str, Any]] = []
     seen_ids = set()
 
@@ -1621,8 +1247,8 @@ def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
             tags.append("인턴")
         if "NEW" in job_types or "신입" in title:
             tags.append("신입")
-        if not tags:
-            tags.append(badge)
+        if not tags and not has_entry_signal(title):
+            return
         if lead_tag:
             tags.insert(0, lead_tag)
         for c in cats:
@@ -1635,6 +1261,7 @@ def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
             "organization": org,
             "category": category,
             "source": "링커리어",
+            "jobFields": cats,
             "sourceUrl": f"https://linkareer.com/activity/{node_id}",
             "startDate": TODAY_STR,
             "deadline": deadline,
@@ -1647,10 +1274,12 @@ def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
         })
 
     # 1) 채용 (activityTypeID 5):
-    #    - list/intern 전체 최신순(1~6페이지): 인사담당자가 컨설팅/리서치 등으로 분류해 둔 AI·데이터·금융시장 인턴까지 포착
+    #    - 전체 직군 인턴과 신입 각 1~6페이지
     #    - IT/개발 + 금융 카테고리 [INTERN, NEW](1~4페이지): 신입 및 핵심 직군 포착
     recruit_queries = [
         ('{ status: OPEN, activityTypeID: "5", jobTypes: [INTERN] }', [1, 2, 3, 4, 5, 6]),
+        # 본사 지원 직군과 직무 통합 신입 공채는 IT·금융 카테고리 밖에도 게재된다.
+        ('{ status: OPEN, activityTypeID: "5", jobTypes: [NEW] }', [1, 2, 3, 4, 5, 6]),
         (
             '{ status: OPEN, activityTypeID: "5", '
             f'categoryIDs: ["{LINKAREER_CAT_IT}", "{LINKAREER_CAT_FINANCE}"], '
@@ -1660,7 +1289,6 @@ def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
     ]
     recruit_count = 0
     finance_count = 0
-    finance_recruit_bl = [k for k in LINKAREER_RECRUIT_BLACKLIST if k not in PUBLIC_RECRUIT_TERMS]
     for recruit_filter, pages in ([] if contests_only else recruit_queries):
         for page in pages:
             try:
@@ -1671,64 +1299,18 @@ def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
             if not nodes:
                 break
             for node in nodes:
-                title = (node.get("title") or "").strip()
-                org = (node.get("organizationName") or "").strip()
-                cats = " ".join(c.get("name", "") for c in (node.get("categories") or []))
-                t_upper = title.upper()
-                title_no_org_upper = title.replace(org, "").upper()
-
-                cat_list = [c.get("name", "") for c in (node.get("categories") or []) if c.get("name") and c.get("name") != "전체"]
-                is_fin_markets = "FINANCIAL MARKETS" in t_upper or "S&T" in t_upper
-
-                if has_any_kw(title_no_org_upper, LINKAREER_FINANCE_BLACKLIST):
+                category = job_scope.job_category(node.get("organizationName"))
+                if not category:
                     continue
-
-                # 금융기관(증권·운용·은행·거래소 등): 신입 공채·체험형 인턴까지 허용하고 무관 직무·비대상 카테고리만 제외
-                if has_any_kw(org.upper(), FINANCE_ORG_KEYWORDS):
-                    if has_any_kw(t_upper, finance_recruit_bl):
-                        continue
-                    role_bl = [k for k in FINANCE_ROLE_BLACKLIST if not (is_fin_markets and k in ("영업", "SALES"))]
-                    if has_any_kw(title_no_org_upper, role_bl):
-                        continue
-                    if any(c in FINANCE_NONTARGET_CATS for c in cat_list) and not any(c in FINANCE_TARGET_CATS for c in cat_list):
-                        continue
-                    if not (has_any_kw(title_no_org_upper, LINKAREER_TITLE_REQUIRED) or has_any_kw(title_no_org_upper, FINANCE_ENTRY_TITLE_KW)):
-                        continue
-                    before = len(results)
-                    add_item(node, "kofia", "금융권 채용", lead_tag="금융권")
-                    recruit_count += len(results) - before
-                    finance_count += len(results) - before
-                    continue
-
-                if has_any_kw(t_upper, LINKAREER_RECRUIT_BLACKLIST):
-                    continue
-                if not has_any_kw(title_no_org_upper, LINKAREER_TITLE_REQUIRED):
-                    continue
-                is_finance_role = (
-                    is_fin_markets
-                    or any(k in cats for k in ["자산운용", "펀드", "증권/투자", "IB/M&A"])
-                    or has_any_kw(t_upper, ["PRIVATE EQUITY", "PE", "자산운용", "주식운용", "채권운용", "퀀트", "QUANT"])
-                )
-
-                # 금융 자산운용/투자/S&T 직무는 퀀트·운용 관점에서 허용(단 Financial Markets S&T 외 일반 영업은 차단)
-                if is_finance_role:
-                    fin_bl = ["회계", "세무", "디자인", "디자이너", "인사", "총무", "마케터", "사업개발", "BUSINESS DEVELOPMENT"]
-                    if not is_fin_markets:
-                        fin_bl.extend(["영업", "SALES", "마케팅"])
-                    if has_any_kw(title_no_org_upper, fin_bl):
-                        continue
-                elif not is_valid_tech_job(title, f"{org} {cats}"):
-                    continue
-
                 before = len(results)
-                if is_finance_role:
-                    add_item(node, "kofia", "금융권 채용", lead_tag="금융권")
+                if category == "kofia":
+                    add_item(node, category, "증권사 채용", lead_tag="증권")
                     finance_count += len(results) - before
                 else:
-                    add_item(node, "intern", "인턴/신입")
+                    add_item(node, category, "인턴/신입")
                 recruit_count += len(results) - before
 
-    # 공모전은 마지막 페이지까지, 일반 대외활동은 기존 범위를 유지한다.
+    # 일반 대외활동 탭에도 올라온 공모전·해커톤은 유지한다.
     contest_count = 0
     for act_type_id in ("3", "1"):
         type_filter = f'{{ status: OPEN, activityTypeID: "{act_type_id}" }}'
@@ -1748,14 +1330,10 @@ def crawl_linkareer(contests_only=False, failed=None) -> List[Dict[str, Any]]:
                     seen_ids.add(node["id"])
                     results.append(contest_sources.linkareer(node))
                     contest_count += 1
-                elif not contests_only:
-                    cats = " ".join(c.get("name", "") for c in (node.get("categories") or []))
-                    if is_valid_activity(title, f"{node.get('organizationName') or ''} {cats}"):
-                        add_item(node, "activity", "대외활동/교육")
             if len(nodes) < 100:
                 break
 
-    print(f"  -> Linkareer 채용 {recruit_count}건(금융권 {finance_count}건) · 공모전/대외활동 {contest_count}건 선별 완료")
+    print(f"  -> Linkareer 채용 {recruit_count}건(증권사 {finance_count}건) · 공모전 후보 {contest_count}건 선별 완료")
     return results
 
 
@@ -1768,14 +1346,6 @@ SARAMIN_API = "https://oapi.saramin.co.kr/job-search"
 SARAMIN_QUERIES = [  # (상위직무 코드, 직무명, 요청 건수)
     ("2", "IT개발·데이터", 100),
     ("17", "금융·보험", 50),
-]
-SARAMIN_FINANCE_TITLE_KW = [
-    "운용", "리서치", "애널리스트", "ANALYST", "퀀트", "QUANT", "트레이딩", "TRADING", "딜링", "리스크", "RISK",
-    "IB", "투자", "증권", "자산", "펀드", "파생", "채권", "외환", "데이터", "DATA", "IT", "디지털", "금융공학",
-    "신용평가",
-]
-SARAMIN_FINANCE_BLACKLIST = FINANCE_ROLE_BLACKLIST + [
-    "설계사", "FC", "대출", "상담", "TM", "추심", "보험", "GA", "텔러", "창구", "콜센터", "사무보조", "경리",
 ]
 
 
@@ -1873,26 +1443,13 @@ def crawl_saramin() -> List[Dict[str, Any]]:
             url = job.get("url") or f"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx={job_id}"
             location = _saramin_text((position.get("location") or {}).get("name")).split(",")[0]
             item_id = f"saramin-{job_id}"
-            t_upper = title.upper()
-
-            if job_mid_cd == "17":
-                if has_any_kw(t_upper, SARAMIN_FINANCE_BLACKLIST):
-                    continue
-                if not (has_any_kw(t_upper, SARAMIN_FINANCE_TITLE_KW) or has_any_kw(company.upper(), FINANCE_ORG_KEYWORDS)):
-                    continue
-                if any(k in company for k in ["은행", "뱅크"]):
-                    org_tag = "은행"
-                elif has_any_kw(company.upper(), ["증권", "자산운용", "투자", "운용", "선물", "SECURITIES"]):
-                    org_tag = "증권"
-                else:
-                    org_tag = "금융"
-                item = _bank_item(item_id, title, company or "사람인 등록 기업", "사람인", url, TODAY_STR,
-                                  deadline, deadline is None, label, org_tag=org_tag)
+            if not job_scope.job_category(company):
+                continue
+            if job_scope.is_brokerage(company):
+                item = _bank_item(item_id, title, company, "사람인", url, TODAY_STR, deadline, deadline is None, label)
                 item["location"] = location or "국내"
             else:
-                if not is_valid_dev_title(title):
-                    continue
-                item = _dev_item(item_id, title, company or "사람인 등록 기업", "사람인", url, deadline, label, location)
+                item = _dev_item(item_id, title, company, "사람인", url, deadline, label, location)
             results.append(item)
             picked += 1
         print(f"  -> 사람인 {mid_name} {len(jobs)}건 중 {picked}건 선별")
@@ -2010,7 +1567,6 @@ def merge_duplicate_items(primary: Dict[str, Any], secondary: Dict[str, Any]) ->
     source_priority = {
         "금융투자협회(KOFIA)": 4,
         "금융사 채용사이트": 4,
-        "공공기관 채용(ALIO)": 4,
         "점핏(Jumpit)": 3,
         "원티드": 3,
         "토스 채용": 3,
@@ -2087,7 +1643,7 @@ def run_kofia_only() -> None:
                     prev.extend(json.load(f).get("items", []) or [])
             except Exception as e:
                 print(f"{name} 로드 오류: {e}")
-    items = crawl_kofia(prev)
+    items = [job for item in crawl_kofia(prev) if (job := job_scope.in_scope(item))]
     if not KOFIA_STATUS["ok"]:
         print("KOFIA 상세 조회에 실패해 kofia.json을 갱신하지 않습니다.")
         sys.exit(1)
@@ -2168,9 +1724,12 @@ def main(contests_only=False) -> None:
         raise RuntimeError(f"공모전 ID 중복으로 저장을 중단합니다. 중복 ID {', '.join(duplicates)}")
     contests.save_report(Path(base_dir) / "state", current, rejected, NOW)
     print(f"  -> 공모전·해커톤 {len(current)}건, 장부에만 기록 {len(rejected)}건")
-    # 1단계: 유효기간 및 마감 텍스트 필터링
+    # 1단계: 모든 출처에 같은 채용사·직무·기한 기준을 적용한다.
     valid_items: List[Dict[str, Any]] = []
-    for item in all_items:
+    for raw in all_items:
+        item = job_scope.in_scope(raw)
+        if not item:
+            continue
         dl = item.get("deadline")
         if dl and not item.get("isAlwaysOpen"):
             try:
@@ -2185,7 +1744,7 @@ def main(contests_only=False) -> None:
 
         valid_items.append(item)
 
-    # 2단계: 크로스 플랫폼 스마트 중복 제거 및 단일화
+    # 2단계: 같은 분류 안에서만 여러 출처의 중복 채용을 합친다.
     deduped: List[Dict[str, Any]] = []
     seen_indices = set()
 
@@ -2203,6 +1762,8 @@ def main(contests_only=False) -> None:
             if j in seen_indices:
                 continue
             item_b = valid_items[j]
+            if item_a["category"] != item_b["category"]:
+                continue
             org_b = clean_org_for_dedup(item_b.get("organization", ""))
             title_b = clean_title_for_dedup(item_b.get("title", ""), org_b)
             tok_b = _title_core_tokens(item_b.get("title", ""), org_b)
@@ -2242,7 +1803,7 @@ def main(contests_only=False) -> None:
         deduped.append(merged_item)
 
     if contests_only:
-        deduped = [x for x in prev_items if x["category"] not in contests.CATEGORIES]
+        deduped = [job for item in prev_items if (job := job_scope.in_scope(item))]
     deduped.extend(current)
 
     def sort_key(x: Dict[str, Any]):
@@ -2276,6 +1837,8 @@ def main(contests_only=False) -> None:
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(output_payload, f, ensure_ascii=False, indent=2)
 
+    print(f"[7/7] 대기업·IT {sum(x['category'] == 'intern' for x in deduped)}건, "
+          f"증권사 {sum(x['category'] == 'kofia' for x in deduped)}건, 공모전·해커톤 {len(current)}건")
     print(f"\n✅ 총 {len(deduped)}건의 맞춤형 공고 데이터가 {output_path} 에 저장되었습니다.")
 
 

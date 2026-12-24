@@ -28,6 +28,9 @@ EXCLUDED = re.compile(
 YOUTH = re.compile(r"초등|중학|중등|고교|고등학생|고등부|고등학교|중고생|중고등|어린이|청소년|초[·중]고|중[·/]고|children in stem", re.I)
 GENERAL = re.compile(r"누구나|대학(?:생|교|\(원\))|학부생|일반인|제한\s*없|성인|예비창업")
 COMPETITION = re.compile(r"공모|경진|해커톤|hackathon|챌린지|challenge|대회|올림피아드|콘테스트|competition|데모\s*데이|피칭|(?<![a-z])IR(?![a-z])|[액엑]셀러레이|배치\s*\d+기|투자\s*유치", re.I)
+CONTEST_TITLE = re.compile(
+    r"공모전|아이디어\s*공모|경진|해커톤|메이커톤|데이터톤|아이디어톤|톤\s*대회|챌린지|대회|올림피아드|"
+    r"콘테스트|어워드|어워즈|등단전|hackathon|datathon|ideathon|challenge|competition|contest|awards?", re.I)
 DEVPOST = re.compile(r"(?<![a-z0-9])devpost(?:\.com)?(?![a-z0-9])", re.I)
 
 
@@ -180,6 +183,8 @@ def prepare(candidates, previous, now, fetch):
     expired = set()
     for item in candidates:
         why = reason(item)
+        if not why and not CONTEST_TITLE.search(item["title"]):
+            why = "대회 외"
         if why:
             if why != "제외 출처":
                 rejected[item["id"]] = why

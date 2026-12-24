@@ -41,18 +41,11 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     [progressEntries]
   );
 
-  // 캘린더에 표시할 대상 공고 (내 진행 목록에만 있는 직접 등록 일정도 포함)
+  // 일반 달력에는 목록 필터를 적용한다. 지난 지원·직접 등록 일정은 내 진행 모드에서 보존한다.
   const calendarItems = useMemo(() => {
-    const mergedMap = new Map<string, OpportunityItem>();
-    if (!onlyMyProgress) {
-      for (const it of items) {
-        mergedMap.set(it.id, it);
-      }
-    }
-    for (const entry of progressEntries) {
-      if (!mergedMap.has(entry.id)) mergedMap.set(entry.id, entry.snapshot);
-    }
-    return Array.from(mergedMap.values());
+    if (!onlyMyProgress) return items;
+    const latest = new Map(items.map(item => [item.id, item]));
+    return progressEntries.map(entry => latest.get(entry.id) ?? entry.snapshot);
   }, [items, progressEntries, onlyMyProgress]);
 
   const cells = useMemo(() => buildCalendarGrid(viewYear, viewMonth), [viewYear, viewMonth]);
@@ -165,7 +158,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-emerald-200" />
             <span>내가 진행 중</span>
           </div>
-          {(['intern', 'hackathon', 'contest', 'kofia', 'activity'] as const).map((catKey) => {
+          {(['intern', 'kofia', 'contest', 'hackathon'] as const).map((catKey) => {
             const meta = CATEGORY_META[catKey];
             return (
               <div key={catKey} className="flex items-center gap-1.5">
