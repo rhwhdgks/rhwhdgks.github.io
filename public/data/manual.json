@@ -1,5 +1,49 @@
 [
   {
+    "id": "linkareer-365130",
+    "aliases": [
+      "devevent-3608",
+      "hackable-1474",
+      "hackable-1541"
+    ],
+    "category": "hackathon",
+    "title": "2027 제2회 Superb AI X BDAI Vision AI 해커톤",
+    "organization": "Superb AI × BDAI",
+    "source": "링커리어",
+    "sourceUrl": "https://linkareer.com/activity/365130",
+    "officialUrl": "https://bdai.co.kr/lectures/contest/18/?tab=overview&section=schedule",
+    "deadlineAt": "2026-12-24T18:00:00+09:00",
+    "timeline": [
+      "12.24 18:00 정원 도달로 참가 신청 조기 마감",
+      "1.10 기존 참가자 팀 구성 마감"
+    ]
+  },
+  {
+    "id": "linkareer-372944",
+    "aliases": [
+      "hackable-1894"
+    ],
+    "category": "hackathon",
+    "title": "CAU AI 창업 해커톤",
+    "organization": "중앙대학교 캠퍼스타운 · 스타트런",
+    "source": "링커리어",
+    "sourceUrl": "https://linkareer.com/activity/372944",
+    "officialUrl": "https://forms.gle/1FFpjPvKxya1V4q1A",
+    "startDate": "2026-12-22",
+    "deadline": "2027-01-03",
+    "eligibility": "AI 관련 전공 대학생·대학원생, AI 기반 예비·초기 창업기업 및 종사자 등",
+    "reward": "대상·최우수상·우수상 각 1팀, AI 크레딧, 전문가 멘토링, 수료증",
+    "location": "중앙대학교 102관 11층 세미나실",
+    "timeline": [
+      "온라인 사전교육 · 일정 개별 안내",
+      "1.9 ~ 1.10 해커톤, 피칭 및 시상식"
+    ],
+    "evidence": [
+      "모집기간 : ~ 27. 1. 3(일)",
+      "AI 관련 전공 대학(원)생, AI 기반 예비/초기 창업기업 및 종사자"
+    ]
+  },
+  {
     "id": "linkareer-368430",
     "aliases": [
       "devevent-3664",

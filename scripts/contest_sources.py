@@ -192,7 +192,7 @@ def k_startup():
                 if not reason(x):
                     detail = clean(fetch(url))
                     period = re.search(r"신청기간 (\d{4}\.\d\d\.\d\d)\(.\) (\d\d:\d\d) ~ (\d{4}\.\d\d\.\d\d)\(.\) (\d\d:\d\d)", detail)
-                    target = field(r"신청대상 (.{2,300}?) 신청 시 요청", detail)
+                    target = field(r"신청대상 (.{2,300}?) (?:제외대상|신청 시 요청)", detail)
                     if target:
                         x["eligibility"] = target
                         if "기업" in target and "예비창업" not in target:

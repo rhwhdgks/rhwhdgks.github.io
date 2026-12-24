@@ -17,6 +17,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 if __package__:
@@ -2161,6 +2162,10 @@ def main(contests_only=False) -> None:
                 and not current_ids.intersection(contests.identities(old)) and not contests.closed(old, NOW)):
             candidates.append({**old, "stale": True})
     current, rejected = contests.prepare(candidates, prev_items, NOW, contest_sources.fetch)
+    id_counts = Counter(key for item in current for key in contests.identities(item))
+    duplicates = sorted(key for key, count in id_counts.items() if count > 1)
+    if duplicates:
+        raise RuntimeError(f"공모전 ID 중복으로 저장을 중단합니다. 중복 ID {', '.join(duplicates)}")
     contests.save_report(Path(base_dir) / "state", current, rejected, NOW)
     print(f"  -> 공모전·해커톤 {len(current)}건, 장부에만 기록 {len(rejected)}건")
     # 1단계: 유효기간 및 마감 텍스트 필터링
@@ -2239,8 +2244,6 @@ def main(contests_only=False) -> None:
     if contests_only:
         deduped = [x for x in prev_items if x["category"] not in contests.CATEGORIES]
     deduped.extend(current)
-    if len({x["id"] for x in current}) != len(current):
-        raise RuntimeError("공모전 ID 중복으로 저장을 중단합니다.")
 
     def sort_key(x: Dict[str, Any]):
         dl = x.get("deadline")

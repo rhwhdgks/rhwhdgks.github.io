@@ -68,6 +68,41 @@ class ContestRules(unittest.TestCase):
         self.assertFalse(contests.same_event(listing("1", "[Track 1] AI Challenge Korea"),
                                              listing("2", "[Track 2] AI Challenge Korea")))
 
+    def test_previous_aliases_with_conflicting_deadlines(self):
+        previous = [listing("a", aliases=["b", "c"], firstSeen="2026-12-10")]
+        directory = listing("a", deadline="2027-01-08")
+        official = listing("b", deadlineAt="2027-01-10T23:59+09:00", aliases=["d"],
+                           officialUrl="https://example.org/notice", eligibility="학생",
+                           evidence=["1월 10일 마감", "학생 대상"])
+        for candidates in ([directory, official], [official, directory], [listing("c"), official]):
+            with self.subTest(ids=[x["id"] for x in candidates]):
+                items, _ = contests.prepare(candidates, previous, NOW, lambda url: "1월 10일 마감 · 학생 대상")
+                self.assertEqual(len(items), 1)
+                self.assertEqual(items[0]["id"], "a")
+                self.assertEqual(items[0]["aliases"], ["b", "c", "d"])
+                self.assertEqual(items[0]["firstSeen"], "2026-12-10")
+                self.assertEqual(items[0]["deadlineAt"], "2027-01-10T23:59:00+09:00")
+                self.assertEqual(items[0]["verification"], "원문 확인")
+        # 과거에 같은 대회로 확인된 적이 없는 동명 모집은 마감이 다르면 분리한다.
+        self.assertEqual(len(contests.prepare([directory, listing("b")], [], NOW, None)[0]), 2)
+
+    def test_previous_aliases_linked_by_a_new_source(self):
+        previous = [listing("a", aliases=["b"], firstSeen="2026-12-13"),
+                    listing("c", aliases=["d"], firstSeen="2026-12-10")]
+        candidates = [listing("a"), listing("c", deadline="2027-01-08"),
+                      listing("e", aliases=["b", "d"], deadline="2027-01-10")]
+        items, _ = contests.prepare(candidates, previous, NOW, None)
+        self.assertEqual(len(items), 1)
+        self.assertCountEqual(contests.identities(items[0]), ["a", "b", "c", "d", "e"])
+        self.assertEqual(items[0]["firstSeen"], "2026-12-10")
+
+    def test_closed_deadline_covers_previous_aliases(self):
+        previous = [listing("a", aliases=["b"])]
+        candidates = [listing("a", deadlineAt=NOW.isoformat()), listing("b")]
+        self.assertEqual(contests.prepare(candidates, previous, NOW, None)[0], [])
+        dated = listing("a", deadline="2026-12-17", aliases=["b"], evidence=["12월 17일 마감", "학생 대상"])
+        self.assertEqual(contests.prepare([dated, listing("b")], [], NOW, None)[0], [])
+
     def test_registration_not_event_date(self):
         self.assertIsNone(sources.explicit_deadline("대회 종료 2027.01.17"))
         self.assertIsNone(sources.explicit_deadline("신청 기간 2026.12.10"))
@@ -76,6 +111,36 @@ class ContestRules(unittest.TestCase):
         page = {"props": {"pageProps": {"fallbackData": [{"dev_event": [event]}]}}}
         with patch.object(sources, "fetch", return_value='<script id="__NEXT_DATA__">' + json.dumps(page) + '</script>'):
             self.assertEqual(list(sources.dev_event()), [])
+
+    def test_kstartup_deadline_with_separate_exclusions(self):
+        page = ('<div class="middle"><a onclick="go_view(1)"><p class="tit">창업경진대회</p></a>'
+                '<span class="list">전국</span><span class="list">주최사</span><span class="list">대학생</span>'
+                '<span class="list">시작일자 2026-12-14</span><span class="list">마감일자 2027-01-10</span></div>')
+        detail = ("신청기간 2026.12.14(월) 11:00 ~ 2027.01.10(일) 23:59 까지 "
+                  "신청대상 대학생 및 휴학생 제외대상 직장인 신청 시 요청하는 정보")
+        with patch.object(sources, "fetch", side_effect=[page, detail]):
+            candidates = list(sources.k_startup())
+        item, = contests.prepare(candidates, [], NOW, lambda url: detail)[0]
+        self.assertEqual(item["eligibility"], "대학생 및 휴학생")
+        self.assertEqual(item["deadlineAt"], "2027-01-10T23:59:00+09:00")
+        self.assertEqual(item["verification"], "원문 확인")
+
+    def test_duplicate_guard_runs_before_writing_history(self):
+        with tempfile.TemporaryDirectory() as root:
+            data = Path(root) / "public/data"
+            data.mkdir(parents=True)
+            path = data / "opportunities.json"
+            before = json.dumps(dict(items=[listing()], updatedAt="09:00"))
+            path.write_text(before)
+            bad = [listing("a", aliases=["shared"]), listing("b", aliases=["shared"])]
+            with patch.object(crawler, "__file__", str(Path(root) / "scripts/crawler.py")), \
+                    patch.object(sources, "collect", return_value=([], set())), \
+                    patch.object(crawler, "crawl_linkareer", return_value=[]), \
+                    patch.object(contests, "prepare", return_value=(bad, {})):
+                with self.assertRaisesRegex(RuntimeError, "shared"):
+                    crawler.main(True)
+            self.assertEqual(path.read_text(), before)
+            self.assertFalse((Path(root) / "state").exists())
 
     def test_linkareer_detail(self):
         info = dict(id="demo", title="AI 공모전", recruitCloseAt=1826377199999,

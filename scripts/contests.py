@@ -177,6 +177,7 @@ def merge(a, b):
 
 def prepare(candidates, previous, now, fetch):
     accepted, rejected = [], {}
+    expired = set()
     for item in candidates:
         why = reason(item)
         if why:
@@ -190,6 +191,9 @@ def prepare(candidates, previous, now, fetch):
             continue
         if closed(x, now) or not x["deadline"] and not x.get("applicationPending"):
             rejected[x["id"]] = "마감" if x["deadline"] else "접수일 미확인"
+            # 접수 시각 또는 원문 근거가 있는 마감일은 다른 출처의 같은 공고에도 적용한다.
+            if x["deadline"] and (x["deadlineAt"] or x.get("evidence")):
+                expired.update(identities(x))
             continue
         # 수동 검토한 공식 공고에 한해 일정과 자격 문구가 여전히 있는지 확인한다.
         evidence = x.get("evidence", [])
@@ -204,11 +208,17 @@ def prepare(candidates, previous, now, fetch):
 
     # 자격·출품 형식이 확인된 경우 다른 플랫폼의 같은 모집도 제외한다.
     blocked = [x for x in candidates if rejected.get(x["id"]) == "대상 외" or x.get("excludedFormat")]
-    expired = {key for x in candidates if rejected.get(x["id"]) == "마감" and x.get("deadlineAt")
-               for key in identities(x)}
+    previous_ids = {key: v for v in previous if v["category"] in CATEGORIES for key in identities(v)}
     result = []
     for x in accepted:
-        if expired.intersection(identities(x)):
+        # 출처별 마감이 달라져도 이전에 한 공고였던 ID들은 병합 전에 연결한다.
+        # 병합 후에만 대표 ID를 복원하면 여러 행이 같은 ID를 받을 수 있다.
+        keys = set(identities(x))
+        for key in identities(x):
+            if key in previous_ids:
+                keys.update(identities(previous_ids[key]))
+        x["aliases"] = sorted(keys - {x["id"]})
+        if expired.intersection(keys):
             rejected[x["id"]] = "마감"
             continue
         match = next((other for other in blocked if same_event(x, other)), None)
@@ -224,13 +234,16 @@ def prepare(candidates, previous, now, fetch):
     if {"devevent-3691", "devevent-3692"} <= {x["id"] for x in result}:
         result = [x for x in result if not {"linkareer-371415", "linkareer-370965", "hackable-1766",
                                            "hackable-1799"}.intersection(identities(x))]
-    previous_ids = {key: v for v in previous if v["category"] in CATEGORIES for key in identities(v)}
     for x in result:
-        old = next((previous_ids[k] for k in identities(x) if k in previous_ids), None)
-        x["firstSeen"] = (old or {}).get("firstSeen") or (now.date().isoformat() if not old else None)
-        if old:
-            x["aliases"] = sorted((set(identities(x)) | set(identities(old))) - {old["id"]})
-            x["id"] = old["id"]
+        history = [previous_ids[k] for k in identities(x) if k in previous_ids]
+        if not history:
+            x["firstSeen"] = now.date().isoformat()
+            continue
+        dates = [old.get("firstSeen") for old in history]
+        x["firstSeen"] = min(dates) if all(dates) else None
+        canonical = history[0]["id"]
+        x["aliases"] = sorted(set(identities(x)) - {canonical})
+        x["id"] = canonical
     return sorted(result, key=lambda v: v.get("deadlineAt") or (v.get("deadline") or "9999-12-31") + "T23:59:59"), rejected
 
 
