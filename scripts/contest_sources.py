@@ -8,8 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 if __package__:
     from .contests import KST, COMPETITION, clean, reason
+    from .contest_scope import reward_excerpt
 else:
     from contests import KST, COMPETITION, clean, reason
+    from contest_scope import reward_excerpt
 
 
 def fetch(url):
@@ -26,6 +28,12 @@ def field(pattern, body):
 def candidate(key, title, org, source, url, start, end, **details):
     return dict(id=key, title=title, organization=org or "주최 확인 필요", category="contest",
                 source=source, sourceUrl=url, startDate=start, deadline=end, **details)
+
+
+def set_reward(item, text):
+    reward = reward_excerpt(text)
+    if reward:
+        item["reward"] = reward
 
 
 def epoch(value):
@@ -47,6 +55,7 @@ def linkareer(node):
     x = candidate("linkareer-" + key, node["title"].strip(), org, "링커리어", "https://linkareer.com/activity/" + key,
                      epoch(node.get("recruitStartAt")), epoch(node.get("recruitCloseAt")),
                      officialUrl=homepage, applicationUrl=application, eligibility=target)
+    set_reward(x, detail)
     if not application and re.search(r"(?:신청|접수|지원)\s*링크.{0,8}(?:추후|예정|미공개)", detail):
         x["applicationPending"] = True
     if re.search(r"숏폼\s*영상|이미지나 영상을 만들어|영상\s*콘텐츠\s*제작|뮤직비디오\s*제작|CM송\s*제작", detail):
@@ -108,6 +117,10 @@ def wevity():
                         x["startDate"], x["deadline"] = dates.groups()
                     x["eligibility"] = field(r"응모대상</span>(.*?)</li>", detail)
                     x["officialUrl"] = field(r'홈페이지</span>\s*<a href="([^"]+)"', detail)
+                    # 목록의 총상금은 범위일 수 있어 단일 액수와 실제 1등 상금만 비교한다.
+                    total = field(r"총\s*상금</span>(.*?)</li>", detail)
+                    first = field(r"1등\s*상금</span>(.*?)</li>", detail)
+                    set_reward(x, f"총상금 {total} 1등 상금 {first}")
                 except Exception as exc:
                     print(f"  - {x['id']} 상세 확인 필요 ({type(exc).__name__})")
             yield x
@@ -148,7 +161,12 @@ def hackable():
             x = candidate("hackable-" + key, title, "", "해커블", host + path, None, None)
             if not reason(x):
                 try:
-                    detail = clean(fetch(x["sourceUrl"]))
+                    raw = fetch(x["sourceUrl"])
+                    detail = clean(raw)
+                    x["applicationUrl"] = field(r'<a [^>]*?href="([^"]+)"[^>]*>\s*공식 페이지에서 신청하기', raw)
+                    x["eligibility"] = field(r"참가 대상 (.{2,240}?) (?:상금·혜택|참가비|진행 방식)", detail)
+                    award = field(r"상금·혜택 (.{2,300}?) (?:참가비|진행 방식|신청 방법)", detail)
+                    set_reward(x, re.sub(r"^총\s*(?=\d)", "총상금 ", award))
                     dates = re.search(r"접수기간\s*:\s*(\d{4}\.\d\d\.\d\d)\s*~\s*(\d{4}\.\d\d\.\d\d)", detail)
                     if dates:
                         x["startDate"], x["deadline"] = (d.replace(".", "-") for d in dates.groups())
@@ -195,8 +213,7 @@ def k_startup():
                     target = field(r"신청대상 (.{2,300}?) (?:제외대상|신청 시 요청)", detail)
                     if target:
                         x["eligibility"] = target
-                        if "기업" in target and "예비창업" not in target:
-                            x["studentEligible"] = False
+                    set_reward(x, detail)
                     if period and target and period[3].replace(".", "-") == x["deadline"]:
                         x["startAt"] = period[1].replace(".", "-") + "T" + period[2]
                         x["deadlineAt"] = x["deadline"] + "T" + period[4]

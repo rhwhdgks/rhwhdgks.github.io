@@ -1,17 +1,15 @@
 {
   "updatedAt": "2026-12-24 22:50 KST",
-  "contestUpdatedAt": "2026-12-24 22:50 KST",
-  "totalCount": 75,
+  "contestUpdatedAt": "2026-12-24 23:13 KST",
+  "totalCount": 52,
   "contestSourcesToReview": [],
   "sourceCounts": {
     "금융투자협회(KOFIA)": 4,
-    "더팀스": 1,
-    "링커리어": 31,
     "기업 채용사이트": 18,
-    "해커블": 5,
-    "위비티(Wevity)": 5,
-    "Dev Event": 7,
-    "K-Startup": 1,
+    "링커리어": 23,
+    "해커블": 1,
+    "Dev Event": 2,
+    "위비티(Wevity)": 1,
     "금융사 채용사이트": 2,
     "토스 채용": 1
   },
@@ -35,55 +33,6 @@
       "reward": "인턴십",
       "summary": "■ 지원자격 및 직무내용 1) 지원자격 - 신입/경력채용(1~2년 경력, 사원급) - 학력 무관 / 전공제한 없음 - 금융관련 규정상 채용에 결격 사유가 없는 자 2) 직무내용 - 채권/CP 매매 및 결제 등 Back Office 업무 - 전표처리 및 매매관련 업무 지원 - 기타 문서관리, 비품관리 등 서무업무 전반 3) 모집인원 : 0명 4) 고용형태 : 계약직(3개월 인턴 후 채용 협의)...",
       "isFeatured": true
-    },
-    {
-      "id": "theteams-365700",
-      "title": "제 3회 스마트그리드 아이디어 공모전",
-      "organization": "한국스마트그리드협회",
-      "category": "contest",
-      "source": "더팀스",
-      "sourceUrl": "https://www.theteams.kr/activities/page/365700/lc",
-      "startDate": null,
-      "deadline": "2026-12-25",
-      "aliases": [
-        "linkareer-365700"
-      ],
-      "startAt": null,
-      "deadlineAt": null,
-      "officialUrl": null,
-      "applicationUrl": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "linkareer-372228",
-      "title": "청년이음 | 서천 청년정책 아이디어 공모전",
-      "organization": "서천군",
-      "category": "contest",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/372228",
-      "startDate": "2026-12-07",
-      "deadline": "2026-12-25",
-      "officialUrl": "https://www.instagram.com/share/JZabqPTwK",
-      "applicationUrl": "https://www.instagram.com/share/JZabqPTwK",
-      "eligibility": "대학생",
-      "startAt": null,
-      "deadlineAt": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "theteams-372228"
-      ],
-      "firstSeen": "2026-12-18"
     },
     {
       "id": "gh-daangn-8220771003",
@@ -180,28 +129,6 @@
       "isFeatured": true
     },
     {
-      "id": "hackable-1749",
-      "title": "[서울시립대학교 캠퍼스타운] 2027년 서울 임팩트 트랙 시스템 창업경진대회 참여기업 모집",
-      "organization": "서울시립대학교 캠퍼스타운",
-      "category": "contest",
-      "source": "해커블",
-      "sourceUrl": "https://hackable.co.kr/project/startup-competition/1749-seoulsiripdaehakgyo-kaempeoseutaun-2027-seoul-impaekteu-teuraek-siseutem-2026",
-      "startDate": "2026-12-10",
-      "deadline": "2026-12-27",
-      "startAt": null,
-      "deadlineAt": null,
-      "officialUrl": null,
-      "applicationUrl": null,
-      "tags": [
-        "창업"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-18"
-    },
-    {
       "id": "kofia-43582",
       "title": "[유안타증권] 대표이사실 중국어 통번역 신입/경력직원 채용(~12/28)",
       "organization": "유안타증권",
@@ -242,31 +169,6 @@
       "reward": "증권사 채용",
       "summary": "한화투자증권 | [한화투자증권] 리서치센터 기업분석팀 RA(Research Assistant) | 직무: 경영기획/전략",
       "isFeatured": true
-    },
-    {
-      "id": "wevity-112996",
-      "title": "2027 제주들불축제 전국 아이디어 공모",
-      "organization": "제주들불축제사무국",
-      "category": "contest",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&gp=1&ix=112996",
-      "startDate": "2026-12-15",
-      "deadline": "2026-12-28",
-      "eligibility": "제한없음",
-      "officialUrl": "https://firefestivaljeju.info.festiv.kr/posts/158",
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": "https://firefestivaljeju.com/",
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "linkareer-372699"
-      ],
-      "firstSeen": "2026-12-24"
     },
     {
       "id": "linkareer-372919",
@@ -348,38 +250,6 @@
       "isFeatured": true
     },
     {
-      "id": "linkareer-365034",
-      "aliases": [
-        "hackable-1565",
-        "wevity-112488"
-      ],
-      "category": "contest",
-      "title": "2026 슈만 챌린지 · 한-EU 파트너십 정책 아이디어 공모전",
-      "organization": "주한유럽연합대표부",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/365034",
-      "officialUrl": "https://www.eeas.europa.eu/delegations/south-korea/gongmo-2026-syuman-chaellinji-eu-han-pateuneosib-ganghwaleul-wihan-jeongchaeg-aidieo-gongmojeon_ko?s=179",
-      "deadline": "2026-12-30",
-      "eligibility": "국내 대학·대학원 재학생 및 휴학생. 전공 제한 없음",
-      "reward": "대상 브뤼셀 연수 전액 지원, 우수상 태블릿 등 부상과 상장",
-      "timeline": [],
-      "evidence": [
-        "2026년 12월 30일",
-        "국내 대학(원)생 (전공 무관)"
-      ],
-      "startDate": null,
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "원문 확인",
-      "firstSeen": "2026-12-18"
-    },
-    {
       "id": "kofia-43658",
       "title": "[부국증권] 금융솔루션부문 신입직원 채용 공고",
       "organization": "부국증권",
@@ -421,157 +291,37 @@
       "isFeatured": true
     },
     {
-      "id": "wevity-112988",
-      "title": "한전KPS Interesting KPS - 윤리·인권 아이디어 공모전",
-      "organization": "한전KPS",
-      "category": "contest",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&gp=1&ix=112988",
-      "startDate": "2026-12-14",
-      "deadline": "2026-12-31",
-      "eligibility": "제한없음",
-      "officialUrl": "https://www.kps.co.kr/web/Board/49414/detailView.do?pageIndex=1&menu=2467",
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-24"
-    },
-    {
-      "id": "hackable-1747",
-      "title": "컴투스 제우스: 오만의 신 '아르콘의 AI디어 어워즈'",
-      "organization": "컴투스 <제우스: 오만의 신>",
-      "category": "contest",
-      "source": "해커블",
-      "sourceUrl": "https://hackable.co.kr/project/ai-contest/1747-areukonui-ai-dieo-eowojeu-2026",
-      "startDate": "2026-12-10",
-      "deadline": "2026-12-31",
-      "startAt": null,
-      "deadlineAt": null,
-      "officialUrl": null,
-      "applicationUrl": null,
-      "tags": [
-        "AI"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-24"
-    },
-    {
       "id": "hackable-1710",
-      "title": "CUBE 2027 AI 신약 설계 공모전 (총상금 1,000만원)",
-      "organization": "커넥츠 (Curieus)",
       "category": "contest",
+      "title": "CUBE 2027 AI 신약 설계 공모전",
+      "organization": "커넥츠 (Curieus)",
       "source": "해커블",
       "sourceUrl": "https://hackable.co.kr/project/ai-hackathon/1710-curieus-biosimulation-exercise-2027-cube-2027-2026",
+      "officialUrl": "https://tech.curieus.net/assets/files/cube2027/cube2027_guide.pdf?v=2",
+      "applicationUrl": "https://tech.curieus.net/cube2027",
       "startDate": "2026-12-01",
-      "deadline": "2026-12-31",
-      "startAt": null,
-      "deadlineAt": null,
-      "officialUrl": null,
-      "applicationUrl": null,
-      "tags": [
-        "AI"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "linkareer-366316",
-      "category": "contest",
-      "title": "'울산항 해상 벙커링 솔루션' 아이디어 공모전 개최",
-      "organization": "울산항만공사",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/366316",
-      "officialUrl": "https://www.upa.or.kr/portal/board/post/view.do?bcIdx=676&mid=0601000000&&idx=16863",
-      "startDate": "2026-11-23",
-      "deadlineAt": "2026-12-31T23:59:59+09:00",
-      "eligibility": "대한민국 국민 개인·팀, 팀원 수 제한 없음",
-      "reward": "총 3팀에 상금 1,000만 원",
+      "deadlineAt": "2026-12-31T18:00:00+09:00",
+      "eligibility": "챌린지 리그는 대학생 이상, 전공 제한 없이 개인 또는 3인 이내 팀으로 참여",
+      "reward": "모집요강 기준 총상금 1,000만 원 중 챌린지 리그 600만 원, 대상 300만 원. 영문 페이지와 금액이 달라 재확인 필요",
+      "rewardNeedsReview": true,
       "timeline": [
-        "1.8 23:59:59 결과물 제출 마감",
-        "1월 서면심사 결과",
-        "2월 발표심사 및 시상 예정"
-      ],
-      "evidence": [
-        "12. 31.(목) 23:59:59까지",
-        "팀 구성 인원에 제한 없음"
+        "12.31 18:00 참가 신청 마감. 조기 마감 가능",
+        "1.13 18:00 결과물 제출 마감",
+        "1.22 심사 결과 발표"
       ],
       "startAt": null,
       "deadline": "2026-12-31",
-      "applicationUrl": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "원문 확인",
-      "aliases": [],
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "linkareer-370697",
-      "title": "[총상금 140만원!] AI 실무 역량도 쌓고 수상경력도 얻자! 2027년 AI 직무 실무 과제 경진대회",
-      "organization": "우석대학교",
-      "category": "hackathon",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/370697",
-      "startDate": "2026-12-14",
-      "deadline": "2027-01-01",
-      "officialUrl": "https://naver.me/GrgiTsSM",
-      "applicationUrl": "https://naver.me/GrgiTsSM",
-      "eligibility": "대학생, 직장인/일반인",
-      "startAt": null,
-      "deadlineAt": null,
       "tags": [
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "확인 필요",
       "aliases": [],
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "devevent-3689",
-      "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
-      "organization": "한국기술교육대학교 앵커사업단",
-      "category": "contest",
-      "source": "Dev Event",
-      "sourceUrl": "https://devevent.app/event/detail/3689",
-      "startDate": "2026-12-08",
-      "deadline": "2027-01-02",
-      "officialUrl": "https://walla.my/v/tl4z1eDix3EfJ11qyOrR",
-      "location": "온라인 · 오프라인",
-      "timeline": [],
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": "https://walla.my/v/tl4z1eDix3EfJ11qyOrR",
-      "tags": [
-        "AI",
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "hackable-1745",
-        "linkareer-370190",
-        "wevity-112805"
-      ],
-      "eligibility": "대학생",
-      "firstSeen": "2026-12-18"
+      "firstSeen": "2026-12-18",
+      "contestHighlights": [
+        "상금 재확인"
+      ]
     },
     {
       "id": "naver-30005818",
@@ -595,44 +345,6 @@
       "aliases": [
         "linkareer-372997"
       ]
-    },
-    {
-      "id": "linkareer-372944",
-      "aliases": [
-        "devevent-3725",
-        "hackable-1894"
-      ],
-      "category": "hackathon",
-      "title": "CAU AI 창업 해커톤",
-      "organization": "중앙대학교 캠퍼스타운 · 스타트런",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/372944",
-      "officialUrl": "https://forms.gle/1FFpjPvKxya1V4q1A",
-      "startDate": "2026-12-22",
-      "deadline": "2027-01-03",
-      "eligibility": "AI 관련 전공 대학생·대학원생, AI 기반 예비·초기 창업기업 및 종사자 등",
-      "reward": "대상·최우수상·우수상 각 1팀, AI 크레딧, 전문가 멘토링, 수료증",
-      "location": "중앙대학교 102관 11층 세미나실",
-      "timeline": [
-        "온라인 사전교육 · 일정 개별 안내",
-        "1.9 ~ 1.10 해커톤, 피칭 및 시상식"
-      ],
-      "evidence": [
-        "모집기간 : ~ 27. 1. 3(일)",
-        "AI 관련 전공 대학(원)생, AI 기반 예비/초기 창업기업 및 종사자"
-      ],
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": null,
-      "tags": [
-        "AI",
-        "창업",
-        "해커톤·SW 개발"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "원문 확인",
-      "firstSeen": "2026-12-24"
     },
     {
       "id": "linkareer-373003",
@@ -699,60 +411,13 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "원문 확인",
-      "firstSeen": null
-    },
-    {
-      "id": "devevent-3690",
-      "title": "HACK:ON 겨울 AI 해커톤",
-      "organization": "HACK:ON",
-      "category": "hackathon",
-      "source": "Dev Event",
-      "sourceUrl": "https://devevent.app/event/detail/3690",
-      "startDate": "2026-12-06",
-      "deadline": "2027-01-04",
-      "officialUrl": "https://hackon.kr/e/629ff289",
-      "location": "오프라인",
-      "timeline": [],
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": null,
-      "tags": [
-        "AI",
-        "해커톤·SW 개발"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "devevent-3714",
-      "title": "AICD Global Hackathon 2027: App + Agent (한국 예선)",
-      "organization": "AI Community Days (AICD)",
-      "category": "hackathon",
-      "source": "Dev Event",
-      "sourceUrl": "https://devevent.app/event/detail/3714",
-      "startDate": "2026-12-01",
-      "deadline": "2027-01-06",
-      "officialUrl": "https://aicommunitydays.ai/hackathon/south-korea",
-      "location": "온라인",
-      "timeline": [],
-      "startAt": null,
-      "deadlineAt": "2027-01-06T07:59:00+09:00",
-      "applicationUrl": null,
-      "tags": [
-        "해커톤·SW 개발"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "hackable-1854"
-      ],
-      "firstSeen": "2026-12-18"
+      "firstSeen": null,
+      "contestHighlights": [
+        "채용 혜택",
+        "주요 기관 주최"
+      ]
     },
     {
       "id": "devevent-3692",
@@ -786,10 +451,14 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "원문 확인",
       "aliases": [],
-      "firstSeen": "2026-12-18"
+      "firstSeen": "2026-12-18",
+      "contestHighlights": [
+        "총상금 2,000만 원",
+        "주요 기관 주최"
+      ]
     },
     {
       "id": "devevent-3691",
@@ -823,10 +492,14 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "원문 확인",
       "aliases": [],
-      "firstSeen": "2026-12-18"
+      "firstSeen": "2026-12-18",
+      "contestHighlights": [
+        "총상금 1,200만 원",
+        "주요 기관 주최"
+      ]
     },
     {
       "id": "kofia-43690",
@@ -909,65 +582,13 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "원문 확인",
-      "firstSeen": null
-    },
-    {
-      "id": "linkareer-371069",
-      "title": "제6회 전국 장애-비장애 대학(원)생 창업경진대회",
-      "organization": "한경국립대학교",
-      "category": "contest",
-      "source": "K-Startup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179992",
-      "startDate": "2026-12-14",
-      "deadline": "2027-01-10",
-      "officialUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179992",
-      "eligibility": "창업에 관심 있는 전국 4년제·전문대·대학원 재학생(휴학생 및 졸업예정자 포함)이라면 전공이나 기술 경험과 관계없이 누구나 지원할 수 있습니다. 팀은 5인 이내(총 20팀 선발)로 구성하되 장애학생을 최소 1명 이상 반드시 포함해야 하며, 팀장과 본선 발표는 장애학생이 맡습니다. 아직 팀원이 없더라도 개별 신청 후 주최 측이 운영하는 오픈채팅방을 통해 함께할 팀원을 찾을 수 있습니다.",
-      "startAt": "2026-12-14T11:00:00+09:00",
-      "deadlineAt": "2027-01-10T23:59:00+09:00",
-      "evidence": [
-        "신청기간 2026.12.14(월) 11:00 ~ 2027.01.10(일) 23:59",
-        "창업에 관심 있는 전국 4년제·전문대·대학원 재학생(휴학생 및 졸"
-      ],
-      "applicationUrl": null,
-      "tags": [
-        "창업"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "원문 확인",
-      "aliases": [
-        "hackable-1774",
-        "kstartup-179992",
-        "wevity-112862"
-      ],
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "linkareer-373390",
-      "title": "NEXT PRODUCT : 피지컬 AI 메이커톤",
-      "organization": "makeitall",
-      "category": "contest",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/373390",
-      "startDate": "2026-12-22",
-      "deadline": "2027-01-10",
-      "officialUrl": null,
-      "applicationUrl": "https://event-us.kr/m/141765/66851",
-      "eligibility": "대학생",
-      "startAt": null,
-      "deadlineAt": null,
-      "tags": [
-        "AI"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "hackable-1908"
-      ],
-      "firstSeen": "2026-12-24"
+      "firstSeen": null,
+      "contestHighlights": [
+        "채용 혜택",
+        "총상금 4,000만 원"
+      ]
     },
     {
       "id": "naver-30005886",
@@ -1012,66 +633,6 @@
       "isFeatured": true
     },
     {
-      "id": "wevity-110750",
-      "aliases": [
-        "linkareer-348653"
-      ],
-      "category": "contest",
-      "title": "상주시 대표축제 대국민 아이디어 공모전",
-      "organization": "상주시",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&gp=1&ix=110750",
-      "officialUrl": "https://sangjufestival.com/",
-      "startAt": "2026-10-01T09:00:00+09:00",
-      "deadlineAt": "2027-01-15T18:00:00+09:00",
-      "eligibility": "만 19세 이상 국민. 개인·팀·법인·단체 참가 가능",
-      "reward": "대상 3,000만 원, 최우수상 2,000만 원, 우수상 1,000만 원",
-      "timeline": [
-        "1월 서류심사",
-        "2월 온라인 투표 및 PPT 평가",
-        "2월 말 결과 발표·시상 예정"
-      ],
-      "evidence": [
-        "2027년 1월 15일(금) 18:00",
-        "만 19세 이상, 개인 또는 팀 단위 참가 가능"
-      ],
-      "startDate": "2026-10-01",
-      "deadline": "2027-01-15",
-      "applicationUrl": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "원문 확인",
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "linkareer-364670",
-      "title": "[사회복지공동모금회] 사랑의열매 배분사업 아이디어 공모전",
-      "organization": "사회복지공동모금회",
-      "category": "contest",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/364670",
-      "startDate": "2026-11-16",
-      "deadline": "2027-01-15",
-      "officialUrl": "https://www.chest-contest.co.kr/",
-      "applicationUrl": "https://www.chest-contest.co.kr/",
-      "eligibility": "대상 제한 없음",
-      "startAt": null,
-      "deadlineAt": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "linkareer-364773"
-      ],
-      "firstSeen": "2026-12-18"
-    },
-    {
       "id": "naver-30005632",
       "title": "NAVER Global Internship, Summer 2027",
       "organization": "NAVER",
@@ -1089,29 +650,6 @@
       "reward": "인턴/신입",
       "summary": "NAVER | NAVER Global Internship, Summer 2027 | 인턴",
       "isFeatured": true
-    },
-    {
-      "id": "linkareer-371042",
-      "title": "한국토지주택공사(LH) 신도시 혁신 아이디어 공모전",
-      "organization": "한국토지주택공사",
-      "category": "contest",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/371042",
-      "startDate": "2026-12-14",
-      "deadline": "2027-01-22",
-      "officialUrl": "https://www.lh.or.kr/",
-      "applicationUrl": "https://www.lh.or.kr/",
-      "eligibility": "대상 제한 없음",
-      "startAt": null,
-      "deadlineAt": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-18"
     },
     {
       "id": "linkareer-371394",
@@ -1148,168 +686,14 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "원문 확인",
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "hackable-1891",
-      "title": "Twilio Voice AI Hackathon",
-      "organization": "Twilio",
-      "category": "hackathon",
-      "source": "해커블",
-      "sourceUrl": "https://hackable.co.kr/project/ai-hackathon/1891-twilio-voice-ai-hackathon-2027",
-      "startDate": "2026-12-02",
-      "deadline": "2027-01-26",
-      "startAt": null,
-      "deadlineAt": null,
-      "officialUrl": null,
-      "applicationUrl": null,
-      "tags": [
-        "AI",
-        "해커톤·SW 개발"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-24"
-    },
-    {
-      "id": "devevent-3701",
-      "aliases": [
-        "hackable-1779"
-      ],
-      "category": "hackathon",
-      "title": "Speed Demon II: Golden Gate Grand Prix — 느린 언어 최적화 온라인 해커톤",
-      "organization": "Hackathon Raptors",
-      "source": "Dev Event",
-      "sourceUrl": "https://devevent.app/event/detail/3701",
-      "officialUrl": "https://speeddemon.dev/2027/kr/",
-      "deadlineAt": "2027-01-29T23:59:00+09:00",
-      "eligibility": "만 18세 이상, 팀당 1~4명. 영어로 진행",
-      "reward": "상금·보너스 및 Korea Cup 타이틀",
-      "timeline": [
-        "1.30 00:00 개막",
-        "하루 연습 후 48시간 레이스"
-      ],
-      "evidence": [
-        "2027년 1월 29일(금) 23:59",
-        "만 18세 이상"
-      ],
-      "location": "온라인",
-      "startDate": null,
-      "startAt": null,
-      "deadline": "2027-01-29",
-      "applicationUrl": null,
-      "tags": [
-        "해커톤·SW 개발"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "원문 확인",
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "wevity-112710",
-      "title": "캠퍼스 불편수집소 대학생 창업 아이디어 공모전",
-      "organization": "캠퍼스 불편수집소",
-      "category": "contest",
-      "source": "위비티(Wevity)",
-      "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=88&gbn=view&gp=1&ix=112710",
-      "startDate": "2027-01-04",
-      "deadline": "2027-01-29",
-      "eligibility": "대학생",
-      "officialUrl": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112710",
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": null,
-      "tags": [
-        "창업",
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "hackable-1780",
-        "linkareer-369081"
-      ],
-      "firstSeen": "2026-12-18"
-    },
-    {
-      "id": "hackable-1889",
-      "title": "2027 KIC중국 NextTech 창업대회 참가기업 모집",
-      "organization": "글로벌혁신센터(KIC중국)",
-      "category": "contest",
-      "source": "해커블",
-      "sourceUrl": "https://hackable.co.kr/project/startup-competition/1889-kic-jungguk-nexttech-changeopdaehoe-chamgagieop-mojip-2027",
-      "startDate": "2026-12-09",
-      "deadline": "2027-01-31",
-      "startAt": null,
-      "deadlineAt": null,
-      "officialUrl": null,
-      "applicationUrl": null,
-      "tags": [
-        "창업"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-24"
-    },
-    {
-      "id": "linkareer-371144",
-      "title": "첫선 — 제1회 AI 창작·메이커 등단전",
-      "organization": "실속플러스 · 첫선 운영팀",
-      "category": "contest",
-      "source": "Dev Event",
-      "sourceUrl": "https://devevent.app/event/detail/3702",
-      "startDate": "2026-12-12",
-      "deadline": "2027-01-31",
-      "officialUrl": "https://silsokplus.com/expo?ref=devevent",
-      "location": "온라인",
-      "timeline": [],
-      "startAt": null,
-      "deadlineAt": null,
-      "applicationUrl": "https://cheotseon.com/",
-      "tags": [
-        "AI"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "contestkorea-202612030016",
-        "devevent-3702",
-        "hackable-1787"
-      ],
-      "eligibility": "대학생, 직장인/일반인",
-      "firstSeen": null
-    },
-    {
-      "id": "linkareer-372885",
-      "title": "[충북국제개발협력센터 ODA 공모전] 충청북도 지역자원을 활용한 '국제개발협력 아이디어 공모전'",
-      "organization": "청주대학교 산학협력단 충북국제개발협력센터",
-      "category": "contest",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/372885",
-      "startDate": "2027-01-04",
-      "deadline": "2027-02-07",
-      "officialUrl": "https://cbidcc.imweb.me/",
-      "applicationUrl": "https://cbidcc.imweb.me/notice/?idx=177139781&bmode=view",
-      "eligibility": "대상 제한 없음",
-      "startAt": null,
-      "deadlineAt": null,
-      "tags": [
-        "기획"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-24"
+      "firstSeen": "2026-12-18",
+      "contestHighlights": [
+        "채용 혜택",
+        "총상금 1,000만 원",
+        "주요 기관 주최"
+      ]
     },
     {
       "id": "linkareer-366397",
@@ -1485,6 +869,51 @@
       ]
     },
     {
+      "id": "linkareer-369913",
+      "aliases": [
+        "devevent-3720",
+        "wevity-112947"
+      ],
+      "category": "contest",
+      "title": "제3회 컴투스 글로벌 게임개발 공모전 ‘컴:온’",
+      "fields": [
+        "AI",
+        "해커톤·SW 개발"
+      ],
+      "organization": "컴투스",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/369913",
+      "officialUrl": "https://on.com2us.com/?p=82250",
+      "applicationUrl": "https://contest.com2us.com/gamecontest/guide",
+      "startDate": "2026-12-23",
+      "deadline": "2027-02-25",
+      "eligibility": "만 14세 이상, 개인 또는 최대 10명. 일반 게임과 AI 게임 부문으로 나뉘며 출시작이나 기존에 수상금·개발지원금을 받은 작품은 제외",
+      "reward": "총상금 4,000만 원, 수상자 컴투스 입사 지원 시 가산점과 멘토링",
+      "location": "온라인 접수",
+      "timeline": [
+        "2.25까지 참가 신청서, 기획서 및 5분 이내 플레이 영상 제출",
+        "1차 심사 후 공개 투표와 최종 게임 빌드 테스트·발표 평가. 세부 일정 미확인"
+      ],
+      "evidence": [
+        "2026.12.23 – 2027.02.25",
+        "만 14세 이상 개인 또는 10인 이내 팀"
+      ],
+      "startAt": null,
+      "deadlineAt": null,
+      "tags": [
+        "해커톤·SW 개발",
+        "AI"
+      ],
+      "isAlwaysOpen": false,
+      "checkedAt": "2026-12-24T23:13+09:00",
+      "verification": "원문 확인",
+      "firstSeen": "2026-12-24",
+      "contestHighlights": [
+        "채용 혜택",
+        "총상금 4,000만 원"
+      ]
+    },
+    {
       "id": "linkareer-367973",
       "title": "[LG경영개발원] NLP Research Engineer Internship",
       "organization": "LG경영개발원",
@@ -1539,9 +968,13 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-24T22:50+09:00",
+      "checkedAt": "2026-12-24T23:13+09:00",
       "verification": "원문 확인",
-      "firstSeen": "2026-12-18"
+      "firstSeen": "2026-12-18",
+      "contestHighlights": [
+        "채용 혜택",
+        "주요 기관 주최"
+      ]
     },
     {
       "id": "linkareer-372162",

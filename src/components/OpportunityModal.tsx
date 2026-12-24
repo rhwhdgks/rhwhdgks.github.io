@@ -50,7 +50,7 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
   const dday = getDdayInfo(item.deadline, item.isAlwaysOpen);
   const contest = isContest(item);
   const inProgress = Boolean(progressStage);
-  const fit = analyzeOpportunityFit(item);
+  const fit = contest ? null : analyzeOpportunityFit(item);
 
   return (
     <div
@@ -70,12 +70,12 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
             <span className={`px-2.5 py-1 text-xs rounded-lg border ${dday.badgeStyle}`}>
               {contestClosed(item) ? '마감' : contest && !item.deadline ? '마감 미정' : dday.label}
             </span>
-            <span
+            {fit && <span
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border ${fit.levelBadgeClass}`}
             >
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
               <span>적합도 {fit.matchScore}%</span>
-            </span>
+            </span>}
             {progressStage && (
               <span
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${PROGRESS_STAGE_META[progressStage].badgeClass}`}
@@ -109,8 +109,8 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
           </div>
         </div>
 
-        {/* 탭 네비게이션: 공고 상세 vs 내 스택 맞춤 분석 */}
-        <div className="flex items-center px-2 sm:px-6 border-b border-slate-200 bg-white shrink-0">
+        {/* 직무 분석은 채용 공고에만 제공한다. */}
+        {fit && <div className="flex items-center px-2 sm:px-6 border-b border-slate-200 bg-white shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('details')}
@@ -137,11 +137,11 @@ export const OpportunityModal: React.FC<OpportunityModalProps> = ({
               {fit.matchScore}%
             </span>
           </button>
-        </div>
+        </div>}
 
         {/* 본문 스크롤 영역 */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
-          {activeTab === 'details' ? (
+          {!fit || activeTab === 'details' ? (
             /* [탭 1] 공고 상세 정보 */
             <>
               <div>

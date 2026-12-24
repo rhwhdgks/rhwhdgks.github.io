@@ -6,15 +6,23 @@ import re
 import urllib.parse
 from pathlib import Path
 
+if __package__:
+    from . import contest_scope
+else:
+    import contest_scope
+
 KST = dt.timezone(dt.timedelta(hours=9))
 CATEGORIES = {"contest", "hackathon"}
 FIELDS = {
-    "AI": r"(?<![a-z])(?:AI|ML|LLM|RAG|GenAI|NLP|VLM)(?![a-z])|인공지능|딥러닝|머신러닝|인공\s*지능|에이전트|데이터|data science|machine learning",
+    "AI": r"(?<![a-z])(?:AI|ML|LLM|RAG|GenAI|NLP|VLM)(?![a-z]|디어)|딥러닝|머신러닝|인공\s*지능|에이전트|machine learning",
+    "데이터": r"데이터|데이타|data\s*(?:science|analytics|analysis)|datathon|통계\s*분석",
     "창업": r"창업|스타트업|start[ -]?up|[액엑]셀러레이|벤처기업|디캠프\s*배치|사업화\s*지원|투자\s*유치",
     "기획": r"아이디어|서비스\s*기획|기획\s*공모|사업\s*기획|비즈니스\s*모델|(?<![a-z])BM(?![a-z])",
-    "금융": r"금융|핀테크|fintech|트레이딩|퀀트|quant(?![a-z])|증권|파생상품|주식|자산운용|투자전략|모의\s*투자",
-    "투자대회": r"(?<![a-z])IR(?![a-z])|피칭|pitch(?:ing)?|데모\s*데이|demo\s*day|투자\s*(?:유치|대회)|모의\s*투자",
-    "해커톤·SW 개발": r"해커톤|hackathon|소프트웨어|(?<![a-z])(?:SW|IT)(?![a-z])|알고리즘|코딩|프로그래밍|앱\s*개발|웹\s*개발|개발자|바이브코딩|데이터\s*분석|software",
+    "금융": r"금융|핀테크|fintech|finance|financial|트레이딩|퀀트|quant(?:itative)?(?![a-z])|증권|파생상품|주식(?!회사)|"
+           r"자산\s*운용|투자\s*(?:전략|분석|리서치)|기업\s*(?:가치|분석)|채권|보험계리|포트폴리오\s*운용|모의\s*투자|\bETF\b",
+    "투자대회": r"(?:모의|실전)\s*투자|투자\s*(?:대회|경진|왕)|trading|investment\s*(?:challenge|competition)",
+    "해커톤·SW 개발": r"해커톤|hackathon|소프트웨어|(?<![a-z])(?:SW|IT)(?![a-z])|알고리즘|코딩|프로그래밍|"
+                  r"(?:앱|웹|게임|서비스)\s*개발|개발자|software|programming|coding",
 }
 EXCLUDED = re.compile(
     r"music|video|marketing|digital art|poster|film|브랜딩|필름|(?<![a-z])PR(?![a-z])|플레이 콘텐츠|"
@@ -56,6 +64,15 @@ def fields(title):
     return [name for name, pattern in FIELDS.items() if re.search(pattern, title, re.I)]
 
 
+def subject_tags(item):
+    # '[키움증권] 동아리 공모전'처럼 기관명에만 있는 분야 단어를 제거한다.
+    title = item["title"]
+    host = item.get("organization")
+    if host:
+        title = re.sub(r"^\s*\[?" + re.escape(host) + r"(?:\]|\s+)", "", title, flags=re.I)
+    return list(dict.fromkeys(fields(title) + [f for f in item.get("fields", []) if f in FIELDS]))
+
+
 # 모집 요강의 대상이 특정 학교로 제한된 회차. 같은 행사의 다른 출처도 함께 거른다.
 INELIGIBLE = {
     "linkareer-370690",  # https://bageljam-campus.bagelcode.ai/snu-2027 서울대 학생
@@ -79,9 +96,9 @@ def reason(item):
         return "대상 외"
     if ((YOUTH.search(title) or YOUTH.search(target)) and not GENERAL.search(title + " " + target)
             or re.search(r"선생님|대학원생\s*(?:만|전용)|석박사\s*전용|대상\s*외", target + " " + title)
-            or item.get("eligible") is False):
+            or item.get("eligible") is False or contest_scope.enterprise_only(item)):
         return "대상 외"
-    if item.get("excludedFormat") or EXCLUDED.search(title) or not (fields(title) or set(item.get("fields", [])) & FIELDS.keys()):
+    if item.get("excludedFormat") or EXCLUDED.search(title) or not subject_tags(item):
         return "제외 분야"
     return None
 
@@ -117,9 +134,11 @@ def normalize(item, now):
         x[key] = value if value and len(value) > 10 else None
     for key in ("officialUrl", "applicationUrl"):
         x[key] = link(x.get(key))
-    x["tags"] = list(dict.fromkeys(fields(x["title"]) + [f for f in x.get("fields", []) if f in FIELDS]))
+    x["tags"] = subject_tags(x)
+    if not x.get("reward") and (reward := contest_scope.reward_excerpt(x["title"])):
+        x["reward"] = reward
     tech = re.search(r"해커톤|hackathon", x["title"], re.I) or (
-        any(f in x["tags"] for f in ("AI", "해커톤·SW 개발")) and
+        any(f in x["tags"] for f in ("AI", "데이터", "해커톤·SW 개발")) and
         not any(f in x["tags"] for f in ("창업", "기획", "투자대회")) and
         re.search(r"경진|챌린지|challenge|코딩|올림피아드|competition", x["title"], re.I))
     x["category"] = "hackathon" if tech else "contest"
@@ -146,10 +165,18 @@ def identities(x):
     return [x["id"], *x.get("aliases", [])]
 
 
+def track(item):
+    found = re.search(r"(?:track|트랙)\s*[-:#]?\s*(\d+|[A-Z](?![a-z]))", item["title"], re.I)
+    return found[1].lower() if found else None
+
+
 def same_event(a, b):
     if set(identities(a)) & set(identities(b)):
         return True
     if a.get("deadline") and b.get("deadline") and a["deadline"] != b["deadline"]:
+        return False
+    # 통합 안내 페이지가 특정 트랙의 신청 URL을 대표 링크로 쓸 수 있다.
+    if track(a) != track(b):
         return False
     for url in (a.get("officialUrl"), a.get("applicationUrl")):
         if url and url in (b.get("officialUrl"), b.get("applicationUrl")):
@@ -170,6 +197,8 @@ def merge(a, b):
     best, other = sorted((a, b), key=rank, reverse=True)
     out = dict(best)
     if out.get("verification") != "원문 확인":
+        if contest_scope.major_organizer(other["organization"]) and not contest_scope.major_organizer(out["organization"]):
+            out["organization"] = other["organization"]
         for key in ("officialUrl", "applicationUrl", "startDate", "eligibility", "reward", "timeline", "location"):
             if not out.get(key) and other.get(key):
                 out[key] = other[key]
@@ -180,12 +209,15 @@ def merge(a, b):
 
 def prepare(candidates, previous, now, fetch):
     accepted, rejected = [], {}
+    blocked = []
     expired = set()
     for item in candidates:
         why = reason(item)
         if not why and not CONTEST_TITLE.search(item["title"]):
             why = "대회 외"
         if why:
+            if why in ("대상 외", "제외 출처") or item.get("excludedFormat"):
+                blocked.append(item)
             if why != "제외 출처":
                 rejected[item["id"]] = why
             continue
@@ -212,7 +244,6 @@ def prepare(candidates, previous, now, fetch):
         accepted.append(x)
 
     # 자격·출품 형식이 확인된 경우 다른 플랫폼의 같은 모집도 제외한다.
-    blocked = [x for x in candidates if rejected.get(x["id"]) == "대상 외" or x.get("excludedFormat")]
     previous_ids = {key: v for v in previous if v["category"] in CATEGORIES for key in identities(v)}
     result = []
     for x in accepted:
@@ -228,7 +259,8 @@ def prepare(candidates, previous, now, fetch):
             continue
         match = next((other for other in blocked if same_event(x, other)), None)
         if match:
-            rejected[x["id"]] = rejected[match["id"]]
+            if match["id"] in rejected:
+                rejected[x["id"]] = rejected[match["id"]]
             continue
         # 같은 공식 URL과 같은 제목으로 각각 발견된 행이 하나로 이어질 수도 있다.
         matches = [i for i, existing in enumerate(result) if same_event(existing, x)]
@@ -236,9 +268,10 @@ def prepare(candidates, previous, now, fetch):
             x = merge(result.pop(i), x)
         result.append(x)
     # 트랙별 개별 접수 공고가 전부 있을 때만 통합 모집 공고를 생략한다.
-    if {"devevent-3691", "devevent-3692"} <= {x["id"] for x in result}:
-        result = [x for x in result if not {"linkareer-371415", "linkareer-370965", "hackable-1766",
-                                           "hackable-1799"}.intersection(identities(x))]
+    tracks = {"devevent-3691", "devevent-3692"}
+    summaries = {"linkareer-371415", "linkareer-370965", "hackable-1766", "hackable-1799"}
+    if tracks <= {key for x in result for key in identities(x)}:
+        result = [x for x in result if tracks.intersection(identities(x)) or not summaries.intersection(identities(x))]
     for x in result:
         history = [previous_ids[k] for k in identities(x) if k in previous_ids]
         if not history:
@@ -249,6 +282,8 @@ def prepare(candidates, previous, now, fetch):
         canonical = history[0]["id"]
         x["aliases"] = sorted(set(identities(x)) - {canonical})
         x["id"] = canonical
+    # 같은 대회의 주최 정보와 혜택이 다른 출처에 있을 수 있어 병합된 공고를 한 번만 판정한다.
+    result = contest_scope.select(result, rejected)
     return sorted(result, key=lambda v: v.get("deadlineAt") or (v.get("deadline") or "9999-12-31") + "T23:59:59"), rejected
 
 

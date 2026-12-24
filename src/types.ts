@@ -22,6 +22,7 @@ export interface OpportunityItem {
   applicationUrl?: string | null;
   applicationPending?: boolean;
   verification?: '원문 확인' | '확인 필요';
+  contestHighlights?: string[];
   firstSeen?: string | null;
   checkedAt?: string;
   eligibility?: string;
@@ -135,7 +136,7 @@ export const CATEGORY_META: Record<CategoryType, CategoryMeta> = {
     id: 'contest',
     label: '공모전 · 해커톤',
     shortLabel: '공모전',
-    description: 'AI, 창업, 기획, 금융, 투자대회, 해커톤·SW 개발',
+    description: '금융·투자, AI·데이터, SW 개발 실전 대회',
     badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     dotClass: 'bg-emerald-600',
   },

@@ -18,6 +18,9 @@ export function ContestDetails({ item }: { item: OpportunityItem }) {
         {!verified && <p className="text-xs text-amber-800">주최 측 공지에서 접수 기한과 참가 자격을 다시 확인하세요.</p>}
       </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+        {!!item.contestHighlights?.length && <>
+          <dt className="font-semibold">선별 이유</dt><dd>{item.contestHighlights.join(' · ')}</dd>
+        </>}
         <dt className="font-semibold">참가 자격</dt><dd>{item.eligibility || '확인 필요'}</dd>
         <dt className="font-semibold">혜택</dt><dd>{item.reward || '미확인'}</dd>
         <dt className="font-semibold">장소</dt><dd>{item.location || '미확인'}</dd>

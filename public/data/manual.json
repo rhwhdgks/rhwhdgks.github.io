@@ -1,5 +1,43 @@
 [
   {
+    "id": "linkareer-369913",
+    "aliases": ["devevent-3720", "wevity-112947"],
+    "category": "contest",
+    "title": "제3회 컴투스 글로벌 게임개발 공모전 ‘컴:온’",
+    "fields": ["AI", "해커톤·SW 개발"],
+    "organization": "컴투스",
+    "source": "링커리어",
+    "sourceUrl": "https://linkareer.com/activity/369913",
+    "officialUrl": "https://on.com2us.com/?p=82250",
+    "applicationUrl": "https://contest.com2us.com/gamecontest/guide",
+    "startDate": "2026-12-23",
+    "deadline": "2027-02-25",
+    "eligibility": "만 14세 이상, 개인 또는 최대 10명. 일반 게임과 AI 게임 부문으로 나뉘며 출시작이나 기존에 수상금·개발지원금을 받은 작품은 제외",
+    "reward": "총상금 4,000만 원, 수상자 컴투스 입사 지원 시 가산점과 멘토링",
+    "location": "온라인 접수",
+    "timeline": [
+      "2.25까지 참가 신청서, 기획서 및 5분 이내 플레이 영상 제출",
+      "1차 심사 후 공개 투표와 최종 게임 빌드 테스트·발표 평가. 세부 일정 미확인"
+    ],
+    "evidence": ["2026.12.23 – 2027.02.25", "만 14세 이상 개인 또는 10인 이내 팀"]
+  },
+  {
+    "id": "hackable-1710",
+    "category": "contest",
+    "title": "CUBE 2027 AI 신약 설계 공모전",
+    "organization": "커넥츠 (Curieus)",
+    "source": "해커블",
+    "sourceUrl": "https://hackable.co.kr/project/ai-hackathon/1710-curieus-biosimulation-exercise-2027-cube-2027-2026",
+    "officialUrl": "https://tech.curieus.net/assets/files/cube2027/cube2027_guide.pdf?v=2",
+    "applicationUrl": "https://tech.curieus.net/cube2027",
+    "startDate": "2026-12-01",
+    "deadlineAt": "2026-12-31T18:00:00+09:00",
+    "eligibility": "챌린지 리그는 대학생 이상, 전공 제한 없이 개인 또는 3인 이내 팀으로 참여",
+    "reward": "모집요강 기준 총상금 1,000만 원 중 챌린지 리그 600만 원, 대상 300만 원. 영문 페이지와 금액이 달라 재확인 필요",
+    "rewardNeedsReview": true,
+    "timeline": ["12.31 18:00 참가 신청 마감. 조기 마감 가능", "1.13 18:00 결과물 제출 마감", "1.22 심사 결과 발표"]
+  },
+  {
     "id": "linkareer-365130",
     "aliases": [
       "devevent-3608",

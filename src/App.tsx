@@ -40,7 +40,14 @@ type Tab = typeof TABS[number];
 const TAB_HASH = { all: '', intern: '#companies', kofia: '#securities', contest: '#contests' };
 
 type TrackFilter = 'all' | JobTrack;
-const CONTEST_FIELDS = ['AI', '창업', '기획', '금융', '투자대회', '해커톤·SW 개발'];
+const CONTEST_FIELDS: Record<string, string[]> = {
+  '금융·투자': ['금융', '투자대회'],
+  'AI·데이터': ['AI', '데이터'],
+  'SW 개발·해커톤': ['해커톤·SW 개발'],
+};
+const inContestField = (item: OpportunityItem, field: string) =>
+  field === '전체' || CONTEST_FIELDS[field].some(tag => item.tags.includes(tag));
+const hasHiringBenefit = (item: OpportunityItem) => item.contestHighlights?.includes('채용 혜택');
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 목록용 짧은 마감 표기 */
@@ -100,6 +107,7 @@ export function App() {
   const [selectedSource, setSelectedSource] = useState<string>('all');
   const [contestField, setContestField] = useState('전체');
   const [contestStatus, setContestStatus] = useState('전체');
+  const [onlyHiringBenefit, setOnlyHiringBenefit] = useState(false);
   const [now, setNow] = useState(Date.now);
   const contestsTab = selectedCategory === 'contest';
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -375,7 +383,8 @@ export function App() {
         return false;
       }
       if (contestsTab) {
-        if (!isContest(item) || (contestField !== '전체' && !item.tags.includes(contestField))) return false;
+        if (!isContest(item) || !inContestField(item, contestField)) return false;
+        if (onlyHiringBenefit && !hasHiringBenefit(item)) return false;
         if (contestStatus === '오늘 신규' && item.firstSeen !== kstDay(now)) return false;
         if (contestStatus === '접수 예정' && !contestUpcoming(item) && !item.applicationPending) return false;
         if (contestStatus === '원문 확인' && item.verification !== '원문 확인') return false;
@@ -396,6 +405,7 @@ export function App() {
           item.location || '',
           item.eligibility || '',
           item.reward || '',
+          ...(item.contestHighlights || []),
           ...(item.tags || []),
         ]
           .join(' ')
@@ -450,7 +460,7 @@ export function App() {
     });
   }, [
     sourceItems,
-    contestsTab, contestField, contestStatus, now,
+    contestsTab, contestField, contestStatus, onlyHiringBenefit, now,
     searchQuery,
     hideClosed,
     onlyUrgent,
@@ -469,6 +479,7 @@ export function App() {
     setSelectedCategory('all');
     setContestField('전체');
     setContestStatus('전체');
+    setOnlyHiringBenefit(false);
     setSortBy('fit-desc');
     setSelectedSource('all');
     setHideClosed(true);
@@ -571,6 +582,7 @@ export function App() {
                           setTrackFilter('all');
                           setContestField('전체');
                           setContestStatus('전체');
+                          setOnlyHiringBenefit(false);
                         }
                         setSelectedSource('all');
                         history.replaceState(null, '', location.pathname + location.search + TAB_HASH[catId]);
@@ -591,9 +603,9 @@ export function App() {
                 <>
                   <div className="segmented" role="group" aria-label="공모전 분야">
                     <span className="seg-label">분야</span>
-                    {['전체', ...CONTEST_FIELDS].map(field => (
+                    {['전체', ...Object.keys(CONTEST_FIELDS)].map(field => (
                       <button key={field} type="button" aria-pressed={contestField === field} onClick={() => setContestField(field)}>
-                        {field}<span className="count">{sourceItems.filter(x => field === '전체' || x.tags.includes(field)).length}</span>
+                        {field}<span className="count">{sourceItems.filter(x => inContestField(x, field)).length}</span>
                       </button>
                     ))}
                   </div>
@@ -683,7 +695,7 @@ export function App() {
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     className="w-full px-3 py-2.5 rounded-md border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   >
-                    <option value="fit-desc">직무 적합도순</option>
+                    {!contestsTab && <option value="fit-desc">직무 적합도순</option>}
                     <option value="deadline-asc">마감 임박순</option>
                     <option value="latest">최신 등록순</option>
                     <option value="deadline-desc">마감 여유순</option>
@@ -717,6 +729,11 @@ export function App() {
                 </details>
 
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-slate-600">
+                  {contestsTab && <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                    <input type="checkbox" checked={onlyHiringBenefit} onChange={e => setOnlyHiringBenefit(e.target.checked)}
+                      className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                    <span>채용 혜택만 보기 ({sourceItems.filter(hasHiringBenefit).length})</span>
+                  </label>}
                   {!contestsTab && <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
@@ -812,7 +829,7 @@ export function App() {
                   const dday = getDdayInfo(item.deadline, item.isAlwaysOpen);
                   const isBookmarked = bookmarkedIds.includes(item.id);
                   const progressEntry = progressMap.get(item.id);
-                  const fit = analyzeOpportunityFit(item);
+                  const fit = isContest(item) ? null : analyzeOpportunityFit(item);
 
                   const badge = getPostingBadge(item, internTypeMap.get(item.id) ?? null);
 
@@ -853,7 +870,9 @@ export function App() {
                           {isContest(item) && <span>{item.tags.join(' · ')}</span>}
                           <span>{item.source}{item.stale && ' (이전 수집)'}</span>
                           {item.location && <span>{item.location}</span>}
-                          <span title={`직무 적합도 · ${fit.targetRole}`}>적합도 {fit.matchScore}%</span>
+                          {fit
+                            ? <span title={`직무 적합도 · ${fit.targetRole}`}>적합도 {fit.matchScore}%</span>
+                            : item.contestHighlights?.map(reason => <span key={reason} className="font-semibold text-emerald-800">{reason}</span>)}
                         </p>
                       </div>
                       <div className="row-actions">

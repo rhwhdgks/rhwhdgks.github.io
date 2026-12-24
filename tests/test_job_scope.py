@@ -93,8 +93,8 @@ class JobScope(unittest.TestCase):
             self.assertEqual(payload["sourceCounts"], {"테스트": 2})
 
     def test_contest_only_excludes_noncompetitive_programs(self):
-        rows = [contest_sources.candidate(str(i), title, "기관", "출처", "https://example.org", None, "2099-01-01")
+        rows = [contest_sources.candidate(str(i), title, "한국거래소", "출처", "https://example.org", None, "2099-01-01")
                 for i, title in enumerate(["창업 경진대회", "대학생 AI 해커톤", "금융 아이디어 공모전",
                                            "창업기업 투자유치 지원사업", "디캠프 배치 11기", "AI 창업 포럼 참가 공모"])]
         records, _ = contests.prepare(rows, [], dt.datetime.now(contests.KST), None)
-        self.assertEqual({r["id"] for r in records}, {"0", "1", "2"})
+        self.assertEqual({r["id"] for r in records}, {"1", "2"})
