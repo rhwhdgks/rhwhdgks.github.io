@@ -1,7 +1,46 @@
 {
-  "updatedAt": "2026-12-24 13:31 KST",
-  "updatedAtUtc": "2026-12-24T04:32:43+00:00",
+  "updatedAt": "2026-12-24 19:31 KST",
+  "updatedAtUtc": "2026-12-24T10:32:43+00:00",
   "items": [
+    {
+      "id": "kofia-43691",
+      "title": "미래에셋증권 리서치센터 RA AS채용(국내.글로벌 제약바이오 총 1명)",
+      "organization": "미래에셋증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43691",
+      "startDate": "2026-12-23",
+      "deadline": "2026-12-29",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "미래에셋증권 리서치센터 RA AS채용(국내.글로벌 제약바이오 총 1명) 미래에셋증권 리서치센터 RA AS(아르바이트) 직원을 모집합니다. ▶ 모집분야 및 자격요건 - 모집분야 및 모집인원 : RA 1명 (국내.글로벌 제약바이오 총 1명) - 업무내용 : 자료조사, 조사분석자료 작성 보조, 데이터 업데이트, 외부 세미나 자료 및 유관부서 협조자료 작성 보조 및 사내 및 사외요청지원 및 협업업무...",
+      "isFeatured": true
+    },
+    {
+      "id": "kofia-43690",
+      "title": "[케이알투자증권] 채권부문 전략금융본부 인턴(채권세틀업무) 채용",
+      "organization": "KR투자증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43690",
+      "startDate": "2026-12-24",
+      "deadline": "2027-01-08",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "인턴",
+        "운용/리서치"
+      ],
+      "location": "서울",
+      "reward": "인턴십",
+      "summary": "1. 채용 개요 - 채용 분야: 채권부문 전략금융본부 인턴 - 담당업무: 채권세틀업무 - 인원: 1명 2. 주요 업무 - 채권 및 단기금융상품(CD, CP, 전단채) 전산 매매입력 - 채권 발행 인수업무 - 채권 대차거래 및 REPO거래 운용 - 본부 손익관리 및 운용포지션 관리 - 기타 지출결의 및 문서관리 등 사무지원사용방 3. 근무조건 - 고용형태: 인턴 6개월 → 평가 후 기간제 전환...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43677",
       "title": "[메리츠대체투자운용(주)] 투자운용본부 채용공고 (인턴, 사원, 대리급 ~27.01.03)",
