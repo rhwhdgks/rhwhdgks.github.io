@@ -1,13 +1,14 @@
 {
-  "updatedAt": "2026-12-25 02:35 KST",
-  "contestUpdatedAt": "2026-12-25 02:35 KST",
-  "totalCount": 48,
+  "updatedAt": "2026-12-25 14:08 KST",
+  "contestUpdatedAt": "2026-12-25 14:08 KST",
+  "totalCount": 46,
   "contestSourcesToReview": [
+    "기업마당",
     "더팀스"
   ],
   "sourceCounts": {
-    "기업 채용사이트": 18,
-    "링커리어": 20,
+    "기업 채용사이트": 13,
+    "링커리어": 23,
     "금융투자협회(KOFIA)": 3,
     "해커블": 1,
     "Dev Event": 2,
@@ -297,7 +298,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -393,7 +394,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -433,7 +434,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -474,7 +475,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -564,7 +565,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -672,7 +673,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -728,53 +729,52 @@
       "isFeatured": true
     },
     {
-      "id": "kakao-P-14593",
-      "title": "Foundation Model Research Engineer_인턴",
+      "id": "linkareer-367450",
+      "title": "[카카오] Multimodal LLM Application Research Engineer_인턴",
       "organization": "카카오",
       "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://careers.kakao.com/jobs/P-14593",
+      "source": "링커리어",
+      "jobFields": [
+        "시스템/ERP개발",
+        "AI/ML엔지니어"
+      ],
+      "sourceUrl": "https://linkareer.com/activity/367450",
       "startDate": "2026-12-25",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
         "인턴",
-        "대기업",
         "시스템/ERP개발",
         "AI/ML엔지니어"
       ],
-      "location": "판교",
+      "location": "국내",
       "reward": "인턴/신입",
-      "summary": "카카오 | Foundation Model Research Engineer_인턴 | 인턴",
-      "isFeatured": true,
-      "aliases": [
-        "linkareer-367446"
-      ]
+      "summary": "카카오 | [카카오] Multimodal LLM Application Research Engineer_인턴 | 직무: 시스템/ERP개발, AI/ML엔지니어",
+      "isFeatured": true
     },
     {
-      "id": "kakao-P-14595",
-      "title": "Multimodal LLM Application Research Engineer_인턴",
+      "id": "linkareer-367446",
+      "title": "[카카오] Foundation Model Research Engineer_인턴",
       "organization": "카카오",
       "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://careers.kakao.com/jobs/P-14595",
+      "source": "링커리어",
+      "jobFields": [
+        "시스템/ERP개발",
+        "AI/ML엔지니어"
+      ],
+      "sourceUrl": "https://linkareer.com/activity/367446",
       "startDate": "2026-12-25",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
         "인턴",
-        "AI/데이터",
-        "대기업",
         "시스템/ERP개발",
         "AI/ML엔지니어"
       ],
-      "location": "판교",
+      "location": "국내",
       "reward": "인턴/신입",
-      "summary": "카카오 | Multimodal LLM Application Research Engineer_인턴 | 인턴",
-      "isFeatured": true,
-      "aliases": [
-        "linkareer-367450"
-      ]
+      "summary": "카카오 | [카카오] Foundation Model Research Engineer_인턴 | 직무: 시스템/ERP개발, AI/ML엔지니어",
+      "isFeatured": true
     },
     {
       "id": "linkareer-369913",
@@ -813,7 +813,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -876,7 +876,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-25T02:35+09:00",
+      "checkedAt": "2026-12-25T14:08+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -929,29 +929,6 @@
       "isFeatured": true
     },
     {
-      "id": "kakao-P-14581",
-      "title": "생성형 모델 Research Engineer (Post-training) (신입/경력)",
-      "organization": "카카오",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://careers.kakao.com/jobs/P-14581",
-      "startDate": "2026-12-25",
-      "deadline": "2027-03-24",
-      "isAlwaysOpen": false,
-      "tags": [
-        "신입",
-        "대기업",
-        "AI/ML엔지니어"
-      ],
-      "location": "판교",
-      "reward": "인턴/신입",
-      "summary": "카카오 | 생성형 모델 Research Engineer (Post-training) (신입/경력) | 신입",
-      "isFeatured": true,
-      "aliases": [
-        "linkareer-373535"
-      ]
-    },
-    {
       "id": "greeting-kakaomobility-249579",
       "title": "[Assistant] 자율주행개발팀 데이터 라벨링 업무 보조",
       "organization": "카카오모빌리티",
@@ -979,6 +956,28 @@
       "aliases": [
         "linkareer-373436"
       ]
+    },
+    {
+      "id": "linkareer-373535",
+      "title": "[카카오] 생성형 모델 Research Engineer (Post-training) (신입/경력)",
+      "organization": "카카오",
+      "category": "intern",
+      "source": "링커리어",
+      "jobFields": [
+        "AI/ML엔지니어"
+      ],
+      "sourceUrl": "https://linkareer.com/activity/373535",
+      "startDate": "2026-12-25",
+      "deadline": "2027-03-24",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "AI/ML엔지니어"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "카카오 | [카카오] 생성형 모델 Research Engineer (Post-training) (신입/경력) | 직무: AI/ML엔지니어",
+      "isFeatured": true
     },
     {
       "id": "linkareer-373475",
@@ -1075,46 +1074,6 @@
       "location": "판교/서울",
       "reward": "인턴/신입",
       "summary": "토스 | Treasury Manager (Junior) | 주니어",
-      "isFeatured": true
-    },
-    {
-      "id": "kakao-P-14558",
-      "title": "LLM Research Engineer (Post-training) (신입/경력)",
-      "organization": "카카오",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://careers.kakao.com/jobs/P-14558",
-      "startDate": "2026-12-25",
-      "deadline": null,
-      "isAlwaysOpen": true,
-      "tags": [
-        "신입",
-        "AI/데이터",
-        "대기업"
-      ],
-      "location": "판교",
-      "reward": "인턴/신입",
-      "summary": "카카오 | LLM Research Engineer (Post-training) (신입/경력) | 신입",
-      "isFeatured": true
-    },
-    {
-      "id": "kakao-P-14559",
-      "title": "LLM Research Engineer (Pre-training) (신입/경력)",
-      "organization": "카카오",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://careers.kakao.com/jobs/P-14559",
-      "startDate": "2026-12-25",
-      "deadline": null,
-      "isAlwaysOpen": true,
-      "tags": [
-        "신입",
-        "AI/데이터",
-        "대기업"
-      ],
-      "location": "판교",
-      "reward": "인턴/신입",
-      "summary": "카카오 | LLM Research Engineer (Pre-training) (신입/경력) | 신입",
       "isFeatured": true
     },
     {
