@@ -1,9 +1,8 @@
 {
-  "updatedAt": "2026-12-26 14:06 KST",
-  "contestUpdatedAt": "2026-12-26 18:37 KST",
+  "updatedAt": "2026-12-27 01:47 KST",
+  "contestUpdatedAt": "2026-12-27 01:47 KST",
   "totalCount": 48,
   "contestSourcesToReview": [
-    "DACON",
     "더팀스"
   ],
   "sourceCounts": {
@@ -24,7 +23,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=8220771003",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-27",
       "isAlwaysOpen": false,
       "tags": [
@@ -48,7 +47,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=6338693003",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-27",
       "isAlwaysOpen": false,
       "tags": [
@@ -71,7 +70,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=8228207003",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-27",
       "isAlwaysOpen": false,
       "tags": [
@@ -99,7 +98,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/372634",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-27",
       "isAlwaysOpen": false,
       "tags": [
@@ -140,7 +139,7 @@
         "경영기획/전략"
       ],
       "sourceUrl": "https://linkareer.com/activity/371748",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-28",
       "isAlwaysOpen": false,
       "tags": [
@@ -161,7 +160,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/372919",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -180,7 +179,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/372803",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -201,7 +200,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/372785",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -221,7 +220,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/372646",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -261,7 +260,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/368342",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -298,7 +297,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -313,7 +312,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005818",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-01-03",
       "isAlwaysOpen": false,
       "tags": [
@@ -339,7 +338,7 @@
         "QA/기술지원"
       ],
       "sourceUrl": "https://linkareer.com/activity/373003",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-01-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -394,7 +393,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -434,7 +433,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -475,7 +474,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -514,7 +513,7 @@
         "시장조사/리서치"
       ],
       "sourceUrl": "https://linkareer.com/activity/373165",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-01-08",
       "isAlwaysOpen": false,
       "tags": [
@@ -565,7 +564,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -580,7 +579,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005886",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-01-12",
       "isAlwaysOpen": false,
       "tags": [
@@ -606,7 +605,7 @@
         "자산운용/펀드"
       ],
       "sourceUrl": "https://linkareer.com/activity/373500",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-01-13",
       "isAlwaysOpen": false,
       "tags": [
@@ -626,7 +625,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005632",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-01-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -673,7 +672,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -693,7 +692,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/366651",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-02-22",
       "isAlwaysOpen": false,
       "tags": [
@@ -716,7 +715,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/367061",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-02-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -735,7 +734,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14593",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -759,7 +758,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14595",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -814,7 +813,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -832,7 +831,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/367973",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-02-28",
       "isAlwaysOpen": false,
       "tags": [
@@ -877,7 +876,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-26T18:37+09:00",
+      "checkedAt": "2026-12-27T01:47+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -895,7 +894,7 @@
         "데이터분석"
       ],
       "sourceUrl": "https://linkareer.com/activity/372162",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-03-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -917,7 +916,7 @@
         "데이터분석"
       ],
       "sourceUrl": "https://linkareer.com/activity/373281",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-03-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -936,7 +935,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14581",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -959,7 +958,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/249579",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -989,7 +988,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/373475",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -1007,7 +1006,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.lg.com/apply/detail?id=1002176",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": "2027-03-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1067,7 +1066,7 @@
       "category": "intern",
       "source": "토스 채용",
       "sourceUrl": "https://toss.im/career/job-detail?gh_jid=8099818003",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1085,7 +1084,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14558",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1105,7 +1104,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14559",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1125,7 +1124,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8475745",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1145,7 +1144,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/248047",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1165,7 +1164,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/235177",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1190,7 +1189,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/214480",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1214,7 +1213,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/236791",
-      "startDate": "2026-12-26",
+      "startDate": "2026-12-27",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
