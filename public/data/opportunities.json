@@ -1,12 +1,12 @@
 {
   "updatedAt": "2026-12-28 14:22 KST",
-  "contestUpdatedAt": "2026-12-28 14:22 KST",
-  "totalCount": 45,
+  "contestUpdatedAt": "2026-12-28 20:02 KST",
+  "totalCount": 46,
   "contestSourcesToReview": [
     "더팀스"
   ],
   "sourceCounts": {
-    "링커리어": 21,
+    "링커리어": 22,
     "금융투자협회(KOFIA)": 2,
     "해커블": 1,
     "기업 채용사이트": 15,
@@ -184,7 +184,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -280,7 +280,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -320,7 +320,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -361,7 +361,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -451,7 +451,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -524,9 +524,38 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "확인 필요",
       "aliases": [],
+      "firstSeen": "2026-12-28",
+      "contestHighlights": [
+        "대상 1팀: 500만원"
+      ]
+    },
+    {
+      "id": "linkareer-373621",
+      "title": "제 1회 밸류파인더 X 한국투자신탁운용 ACE ETF 대학생 리서치 챌린지 대회: ACE를 찾아라! ACE ETF에서 발견하는 새로운 투자 기회",
+      "organization": "독립리서치 밸류파인더",
+      "category": "contest",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/373621",
+      "startDate": "2026-12-24",
+      "deadline": "2027-01-14",
+      "officialUrl": "https://valuefinder.co.kr/",
+      "applicationUrl": null,
+      "eligibility": "대학생",
+      "reward": "대상 1팀: 500만원",
+      "startAt": null,
+      "deadlineAt": null,
+      "tags": [
+        "금융"
+      ],
+      "isAlwaysOpen": false,
+      "checkedAt": "2026-12-28T20:02+09:00",
+      "verification": "확인 필요",
+      "aliases": [
+        "hackable-1951"
+      ],
       "firstSeen": "2026-12-28",
       "contestHighlights": [
         "대상 1팀: 500만원"
@@ -586,7 +615,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -727,7 +756,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -790,7 +819,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T14:22+09:00",
+      "checkedAt": "2026-12-28T20:02+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
