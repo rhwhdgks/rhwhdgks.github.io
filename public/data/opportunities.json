@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-28 14:22 KST",
-  "contestUpdatedAt": "2026-12-28 20:02 KST",
+  "updatedAt": "2026-12-29 06:24 KST",
+  "contestUpdatedAt": "2026-12-29 06:24 KST",
   "totalCount": 46,
   "contestSourcesToReview": [
     "더팀스"
   ],
   "sourceCounts": {
-    "링커리어": 22,
-    "금융투자협회(KOFIA)": 2,
+    "링커리어": 21,
+    "금융투자협회(KOFIA)": 3,
     "해커블": 1,
     "기업 채용사이트": 15,
     "Dev Event": 2,
@@ -17,29 +17,6 @@
   },
   "items": [
     {
-      "id": "linkareer-371748",
-      "title": "[한화투자증권] 리서치센터 기업분석팀 RA(Research Assistant)",
-      "organization": "한화투자증권",
-      "category": "kofia",
-      "source": "링커리어",
-      "jobFields": [
-        "경영기획/전략"
-      ],
-      "sourceUrl": "https://linkareer.com/activity/371748",
-      "startDate": "2026-12-28",
-      "deadline": "2026-12-28",
-      "isAlwaysOpen": false,
-      "tags": [
-        "증권",
-        "인턴",
-        "경영기획/전략"
-      ],
-      "location": "국내",
-      "reward": "증권사 채용",
-      "summary": "한화투자증권 | [한화투자증권] 리서치센터 기업분석팀 RA(Research Assistant) | 직무: 경영기획/전략",
-      "isFeatured": true
-    },
-    {
       "id": "linkareer-372919",
       "title": "[NAVER CLOUD] 음성·언어처리 AI 기술 연구 (체험형 인턴)",
       "organization": "네이버클라우드 주식회사",
@@ -47,7 +24,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/372919",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -66,7 +43,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/372803",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -87,7 +64,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/372785",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -107,7 +84,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/372646",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2026-12-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -147,7 +124,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/368342",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -184,7 +161,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -199,7 +176,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005818",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-01-03",
       "isAlwaysOpen": false,
       "tags": [
@@ -225,7 +202,7 @@
         "QA/기술지원"
       ],
       "sourceUrl": "https://linkareer.com/activity/373003",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-01-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -280,7 +257,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -320,7 +297,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -361,7 +338,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -400,7 +377,7 @@
         "시장조사/리서치"
       ],
       "sourceUrl": "https://linkareer.com/activity/373165",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-01-08",
       "isAlwaysOpen": false,
       "tags": [
@@ -451,7 +428,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -460,13 +437,32 @@
       ]
     },
     {
+      "id": "kofia-43713",
+      "title": "[유안타증권] 신탁솔루션팀 신입/경력직원 채용(~1/12)",
+      "organization": "유안타증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43713",
+      "startDate": "2026-12-28",
+      "deadline": "2027-01-12",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "[유안타증권] 신탁솔루션팀 신입/경력직원 채용(~1/12) [모집분야] · 신입(전문직) · 경력(전문직) [주요업무] · SPC 업무 수탁 실무(유동화증권 발행 및 자금관리) · 재산 신탁 실무(금전채권신탁, 유가증권신탁 등) · 각종 보고 업무 및 마감 업무 [자격요건] · 국내외 전문대학 이상 학위 취득자(2027년 2월 졸업예정자 가능) [우대사항] · 금융권 실무경험 보유자 · 금융...",
+      "isFeatured": true
+    },
+    {
       "id": "naver-30005886",
       "title": "[NAVER] HCI Research Scientist (인턴)",
       "organization": "NAVER",
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005886",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-01-12",
       "isAlwaysOpen": false,
       "tags": [
@@ -492,7 +488,7 @@
         "자산운용/펀드"
       ],
       "sourceUrl": "https://linkareer.com/activity/373500",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-01-13",
       "isAlwaysOpen": false,
       "tags": [
@@ -524,7 +520,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -542,7 +538,7 @@
       "startDate": "2026-12-24",
       "deadline": "2027-01-14",
       "officialUrl": "https://valuefinder.co.kr/",
-      "applicationUrl": null,
+      "applicationUrl": "https://valuefinder.co.kr/",
       "eligibility": "대학생",
       "reward": "대상 1팀: 500만원",
       "startAt": null,
@@ -551,7 +547,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -568,7 +564,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005632",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-01-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -615,7 +611,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -623,30 +619,6 @@
         "총상금 1,000만 원",
         "주요 기관 주최"
       ]
-    },
-    {
-      "id": "linkareer-366651",
-      "title": "[LG경영개발원] Large Language Model Research Scientist Internship",
-      "organization": "LG경영개발원",
-      "category": "intern",
-      "source": "링커리어",
-      "jobFields": [
-        "데이터분석",
-        "AI/ML엔지니어"
-      ],
-      "sourceUrl": "https://linkareer.com/activity/366651",
-      "startDate": "2026-12-28",
-      "deadline": "2027-02-22",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "데이터분석",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "LG경영개발원 | [LG경영개발원] Large Language Model Research Scientist Internship | 직무: 데이터분석, AI/ML엔지니어",
-      "isFeatured": true
     },
     {
       "id": "linkareer-367061",
@@ -658,7 +630,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/367061",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-02-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -677,7 +649,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14593",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -701,7 +673,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14595",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-02-25",
       "isAlwaysOpen": false,
       "tags": [
@@ -756,7 +728,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -774,7 +746,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/367973",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-02-28",
       "isAlwaysOpen": false,
       "tags": [
@@ -819,7 +791,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-28T20:02+09:00",
+      "checkedAt": "2026-12-29T06:24+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -837,7 +809,7 @@
         "데이터분석"
       ],
       "sourceUrl": "https://linkareer.com/activity/372162",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -859,7 +831,7 @@
         "데이터분석"
       ],
       "sourceUrl": "https://linkareer.com/activity/373281",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -878,7 +850,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14581",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -901,7 +873,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/249579",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -931,7 +903,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/373475",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -943,6 +915,28 @@
       "isFeatured": true
     },
     {
+      "id": "linkareer-373970",
+      "title": "[42dot] Driving AI Engineer (Auto-labeling)",
+      "organization": "포티투닷",
+      "category": "intern",
+      "source": "링커리어",
+      "jobFields": [
+        "AI/ML엔지니어"
+      ],
+      "sourceUrl": "https://linkareer.com/activity/373970",
+      "startDate": "2026-12-29",
+      "deadline": "2027-03-28",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "AI/ML엔지니어"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "포티투닷 | [42dot] Driving AI Engineer (Auto-labeling) | 직무: AI/ML엔지니어",
+      "isFeatured": true
+    },
+    {
       "id": "linkareer-373877",
       "title": "[LG AI연구원] AI Sandbox Infrastructure Engineer for Large Language Model",
       "organization": "LG AI연구원",
@@ -950,7 +944,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/373877",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-28",
       "isAlwaysOpen": false,
       "tags": [
@@ -968,7 +962,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.lg.com/apply/detail?id=1002176",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": "2027-03-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1028,7 +1022,7 @@
       "category": "intern",
       "source": "토스 채용",
       "sourceUrl": "https://toss.im/career/job-detail?gh_jid=8099818003",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1046,7 +1040,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14558",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1066,7 +1060,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14559",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1086,7 +1080,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8475745",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1106,7 +1100,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/248047",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1126,7 +1120,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/235177",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1151,7 +1145,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/214480",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1175,7 +1169,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/236791",
-      "startDate": "2026-12-28",
+      "startDate": "2026-12-29",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
