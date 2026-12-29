@@ -1,7 +1,26 @@
 {
-  "updatedAt": "2026-12-29 13:30 KST",
-  "updatedAtUtc": "2026-12-29T04:31:28+00:00",
+  "updatedAt": "2026-12-29 19:30 KST",
+  "updatedAtUtc": "2026-12-29T10:31:20+00:00",
   "items": [
+    {
+      "id": "kofia-43725",
+      "title": "[유진투자증권] 결제업무팀 업무직원 채용",
+      "organization": "유진투자증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43725",
+      "startDate": "2026-12-29",
+      "deadline": "2027-01-12",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입 가능"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "1. 모집 부문 : 결제업무팀(사원급) ※ 자세한 내용은 당사 채용사이트 채용 공고 참고 ● 국내 및 해외 주식 결제업무 - 국내주식 결제 및 권리 관리 - 해외주식 결제 지시, 권리 관리, 외화 자금 관리 - 유가증권 관리 등 ※ 계약직 채용 후 평가에 따라 정규직 전환 [자격 요건] - 학력 무관 - 신입 또는 유관기관 업무경력 3년 미만 - 해외여행에 결격 사유가 없는 자 [우대 사항]...",
+      "isFeatured": true
+    },
     {
       "id": "kofia-43720",
       "title": "[한국투자증권] 리서치본부 인턴 모집 공고",
