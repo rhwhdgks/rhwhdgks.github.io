@@ -1,10 +1,8 @@
 {
   "updatedAt": "2026-12-29 15:27 KST",
-  "contestUpdatedAt": "2026-12-29 15:27 KST",
+  "contestUpdatedAt": "2026-12-29 19:40 KST",
   "totalCount": 44,
-  "contestSourcesToReview": [
-    "더팀스"
-  ],
+  "contestSourcesToReview": [],
   "sourceCounts": {
     "링커리어": 21,
     "금융투자협회(KOFIA)": 4,
@@ -161,7 +159,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -257,7 +255,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -317,7 +315,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -358,7 +356,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -448,7 +446,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -540,7 +538,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -567,7 +565,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -654,7 +652,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -700,7 +698,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -763,7 +761,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-29T15:27+09:00",
+      "checkedAt": "2026-12-29T19:40+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
