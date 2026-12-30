@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-30 03:38 KST",
-  "contestUpdatedAt": "2026-12-30 03:38 KST",
-  "totalCount": 51,
+  "updatedAt": "2026-12-30 14:32 KST",
+  "contestUpdatedAt": "2026-12-30 14:32 KST",
+  "totalCount": 53,
   "contestSourcesToReview": [
     "더팀스"
   ],
   "sourceCounts": {
-    "링커리어": 21,
-    "금융투자협회(KOFIA)": 5,
+    "링커리어": 22,
+    "금융투자협회(KOFIA)": 6,
     "해커블": 1,
     "기업 채용사이트": 18,
     "Dev Event": 2,
@@ -161,7 +161,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -257,7 +257,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -284,7 +284,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1963",
@@ -348,7 +348,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -389,7 +389,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -479,13 +479,33 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
         "채용 혜택",
         "총상금 4,000만 원"
       ]
+    },
+    {
+      "id": "kofia-43734",
+      "title": "[유화증권] 정보시스템팀 신입·경력 채용 공고",
+      "organization": "유화증권",
+      "category": "kofia",
+      "source": "금융투자협회(KOFIA)",
+      "sourceUrl": "https://www.kofia.or.kr/brd/m_96/view.do?seq=43734",
+      "startDate": "2026-12-30",
+      "deadline": "2027-01-10",
+      "isAlwaysOpen": false,
+      "tags": [
+        "금융권",
+        "신입",
+        "금융IT/보안"
+      ],
+      "location": "서울",
+      "reward": "신입/인턴 채용",
+      "summary": "1) 모집부문: 정보시스템팀(신입·경력) 2) 채용인원 : 0명 3) 주요 업무 ※ 인프라 및 보안 운영 - 서버 및 PC 운영 관리 - 네트워크 운영 관리 - 보안 장비 운영 관리 - IP폰 및 녹취 운영 관리 4) 자격요건 - 대학교 졸업(4년) 이상 - IT 관련학과 졸업 및 예정자 - 경력직의 경우, 서버/네트워크/보안 각 업무별 경력 5년 이하 지원 가능 5) 우대사항 - 서버/네트...",
+      "isFeatured": true
     },
     {
       "id": "gh-daangn-7562298003",
@@ -619,7 +639,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -646,7 +666,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -733,7 +753,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -779,35 +799,13 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
         "채용 혜택",
         "총상금 4,000만 원"
       ]
-    },
-    {
-      "id": "linkareer-367973",
-      "title": "[LG경영개발원] NLP Research Engineer Internship",
-      "organization": "LG경영개발원",
-      "category": "intern",
-      "source": "링커리어",
-      "jobFields": [
-        "AI/ML엔지니어"
-      ],
-      "sourceUrl": "https://linkareer.com/activity/367973",
-      "startDate": "2026-12-30",
-      "deadline": "2027-02-28",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "LG경영개발원 | [LG경영개발원] NLP Research Engineer Internship | 직무: AI/ML엔지니어",
-      "isFeatured": true
     },
     {
       "id": "linkareer-367983",
@@ -842,7 +840,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T03:38+09:00",
+      "checkedAt": "2026-12-30T14:32+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -1004,6 +1002,50 @@
       "location": "국내",
       "reward": "인턴/신입",
       "summary": "LG AI연구원 | [LG AI연구원] AI Sandbox Infrastructure Engineer for Large Language Model",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-374470",
+      "title": "[토스] AI Engineer (Brain, AIOC)",
+      "organization": "비바리퍼블리카",
+      "category": "intern",
+      "source": "링커리어",
+      "jobFields": [
+        "AI/ML엔지니어"
+      ],
+      "sourceUrl": "https://linkareer.com/activity/374470",
+      "startDate": "2026-12-30",
+      "deadline": "2027-03-30",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "AI/ML엔지니어"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "비바리퍼블리카 | [토스] AI Engineer (Brain, AIOC) | 직무: AI/ML엔지니어",
+      "isFeatured": true
+    },
+    {
+      "id": "linkareer-374432",
+      "title": "[토스] Project Staff (Tech)",
+      "organization": "비바리퍼블리카",
+      "category": "intern",
+      "source": "링커리어",
+      "jobFields": [
+        "IT기획/PM/PO"
+      ],
+      "sourceUrl": "https://linkareer.com/activity/374432",
+      "startDate": "2026-12-30",
+      "deadline": "2027-03-30",
+      "isAlwaysOpen": false,
+      "tags": [
+        "신입",
+        "IT기획/PM/PO"
+      ],
+      "location": "국내",
+      "reward": "인턴/신입",
+      "summary": "비바리퍼블리카 | [토스] Project Staff (Tech) | 직무: IT기획/PM/PO",
       "isFeatured": true
     },
     {
