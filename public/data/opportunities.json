@@ -1,100 +1,21 @@
 {
-  "updatedAt": "2026-12-30 14:32 KST",
-  "contestUpdatedAt": "2026-12-30 19:28 KST",
-  "totalCount": 53,
+  "updatedAt": "2026-12-31 03:19 KST",
+  "contestUpdatedAt": "2026-12-31 03:19 KST",
+  "totalCount": 48,
   "contestSourcesToReview": [
     "더팀스"
   ],
   "sourceCounts": {
-    "링커리어": 22,
     "금융투자협회(KOFIA)": 6,
+    "링커리어": 18,
     "해커블": 1,
-    "기업 채용사이트": 18,
+    "기업 채용사이트": 17,
     "Dev Event": 2,
     "위비티(Wevity)": 1,
     "금융사 채용사이트": 2,
     "토스 채용": 1
   },
   "items": [
-    {
-      "id": "linkareer-372919",
-      "title": "[NAVER CLOUD] 음성·언어처리 AI 기술 연구 (체험형 인턴)",
-      "organization": "네이버클라우드 주식회사",
-      "category": "intern",
-      "source": "링커리어",
-      "jobFields": [],
-      "sourceUrl": "https://linkareer.com/activity/372919",
-      "startDate": "2026-12-30",
-      "deadline": "2026-12-30",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "네이버클라우드 주식회사 | [NAVER CLOUD] 음성·언어처리 AI 기술 연구 (체험형 인턴)",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-372803",
-      "title": "[NAVER CLOUD] AI Factory(MLOps) 플랫폼 서비스 기획 (체험형 인턴)",
-      "organization": "네이버클라우드 주식회사",
-      "category": "intern",
-      "source": "링커리어",
-      "jobFields": [],
-      "sourceUrl": "https://linkareer.com/activity/372803",
-      "startDate": "2026-12-30",
-      "deadline": "2026-12-30",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "네이버클라우드 주식회사 | [NAVER CLOUD] AI Factory(MLOps) 플랫폼 서비스 기획 (체험형 인턴)",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-372785",
-      "title": "[NAVER CLOUD] 실시간 음성 대화 모델 기술 연구 (체험형 인턴)",
-      "organization": "네이버클라우드 주식회사",
-      "category": "intern",
-      "source": "링커리어",
-      "jobFields": [
-        "AI/ML엔지니어"
-      ],
-      "sourceUrl": "https://linkareer.com/activity/372785",
-      "startDate": "2026-12-30",
-      "deadline": "2026-12-30",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴",
-        "AI/ML엔지니어"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "네이버클라우드 주식회사 | [NAVER CLOUD] 실시간 음성 대화 모델 기술 연구 (체험형 인턴) | 직무: AI/ML엔지니어",
-      "isFeatured": true
-    },
-    {
-      "id": "linkareer-372646",
-      "title": "[NAVER CLOUD] AX·Cloud 프로젝트 운영 혁신 (체험형 인턴)",
-      "organization": "NAVER",
-      "category": "intern",
-      "source": "링커리어",
-      "jobFields": [],
-      "sourceUrl": "https://linkareer.com/activity/372646",
-      "startDate": "2026-12-30",
-      "deadline": "2026-12-30",
-      "isAlwaysOpen": false,
-      "tags": [
-        "인턴"
-      ],
-      "location": "국내",
-      "reward": "인턴/신입",
-      "summary": "NAVER | [NAVER CLOUD] AX·Cloud 프로젝트 운영 혁신 (체험형 인턴)",
-      "isFeatured": true
-    },
     {
       "id": "kofia-43658",
       "title": "[부국증권] 금융솔루션부문 신입직원 채용 공고",
@@ -124,7 +45,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/368342",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2026-12-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -161,7 +82,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -176,7 +97,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005818",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-03",
       "isAlwaysOpen": false,
       "tags": [
@@ -202,7 +123,7 @@
         "QA/기술지원"
       ],
       "sourceUrl": "https://linkareer.com/activity/373003",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-04",
       "isAlwaysOpen": false,
       "tags": [
@@ -257,7 +178,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -284,47 +205,6 @@
       "reward": "인턴십",
       "summary": "안녕하세요. 한국투자증권 리서치본부에서 인턴을 모집합니다. ■ 역할과 업무 - 리서치본부 지원업무 (리서치본부 운영 및 사내 업무처리, RA 직무 아님) ■ 지원자격 - 학부 휴학 중인 학생 또는 학사 졸업예정자, 기 졸업자 - 금융관련 규정상 채용에 결격 사유가 없는 자 ■ 근무조건 - 근무시간: 오전 7시30분 ~ 오후 4시30분 (점심시간 1시간 포함), 주 5일 출근 - 근무기간: 6...",
       "isFeatured": true
-    },
-    {
-      "id": "devevent-3691",
-      "category": "hackathon",
-      "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
-      "organization": "과학기술정보통신부",
-      "source": "Dev Event",
-      "sourceUrl": "https://devevent.app/event/detail/3691",
-      "officialUrl": "https://aifactory.space/ko/competitions/9332",
-      "startAt": "2026-12-11T13:00:00+09:00",
-      "deadlineAt": "2027-01-07T18:00:00+09:00",
-      "eligibility": "최대 6명. 대표는 한국 국적자이며 기관 소속 시 국내 기관에 한함. 대표는 박사 취득 7년 이내 신진연구자 또는 이공계 학·석·박사(재학·휴학 등 포함)",
-      "reward": "총상금 1,200만 원",
-      "timeline": [
-        "12.17 14:00 사전설명회",
-        "1.7 18:00 연구계획서 제출·팀 병합 마감",
-        "1.21 18:00 본선 진출 발표",
-        "2.1 09:00 ~ 2.22 18:00 본선 결과물 제출",
-        "3.29 18:00 최종 결과 발표",
-        "4.9 시상식 예정 · 시각 추후 안내"
-      ],
-      "evidence": [
-        "참가 접수 2026.12.11 13:00 ~ 2027.01.07 18:00",
-        "팀은 대표 포함 최대 6명까지"
-      ],
-      "location": "시상식 · 일산 KINTEX",
-      "startDate": "2026-12-11",
-      "deadline": "2027-01-07",
-      "applicationUrl": null,
-      "tags": [
-        "AI"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
-      "verification": "원문 확인",
-      "aliases": [],
-      "firstSeen": "2026-12-18",
-      "contestHighlights": [
-        "총상금 1,200만 원",
-        "주요 기관 주최"
-      ]
     },
     {
       "id": "devevent-3692",
@@ -358,12 +238,53 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
       "contestHighlights": [
         "총상금 2,000만 원",
+        "주요 기관 주최"
+      ]
+    },
+    {
+      "id": "devevent-3691",
+      "category": "hackathon",
+      "title": "[Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
+      "organization": "과학기술정보통신부",
+      "source": "Dev Event",
+      "sourceUrl": "https://devevent.app/event/detail/3691",
+      "officialUrl": "https://aifactory.space/ko/competitions/9332",
+      "startAt": "2026-12-11T13:00:00+09:00",
+      "deadlineAt": "2027-01-07T18:00:00+09:00",
+      "eligibility": "최대 6명. 대표는 한국 국적자이며 기관 소속 시 국내 기관에 한함. 대표는 박사 취득 7년 이내 신진연구자 또는 이공계 학·석·박사(재학·휴학 등 포함)",
+      "reward": "총상금 1,200만 원",
+      "timeline": [
+        "12.17 14:00 사전설명회",
+        "1.7 18:00 연구계획서 제출·팀 병합 마감",
+        "1.21 18:00 본선 진출 발표",
+        "2.1 09:00 ~ 2.22 18:00 본선 결과물 제출",
+        "3.29 18:00 최종 결과 발표",
+        "4.9 시상식 예정 · 시각 추후 안내"
+      ],
+      "evidence": [
+        "참가 접수 2026.12.11 13:00 ~ 2027.01.07 18:00",
+        "팀은 대표 포함 최대 6명까지"
+      ],
+      "location": "시상식 · 일산 KINTEX",
+      "startDate": "2026-12-11",
+      "deadline": "2027-01-07",
+      "applicationUrl": null,
+      "tags": [
+        "AI"
+      ],
+      "isAlwaysOpen": false,
+      "checkedAt": "2026-12-31T03:19+09:00",
+      "verification": "원문 확인",
+      "aliases": [],
+      "firstSeen": "2026-12-18",
+      "contestHighlights": [
+        "총상금 1,200만 원",
         "주요 기관 주최"
       ]
     },
@@ -397,7 +318,7 @@
         "시장조사/리서치"
       ],
       "sourceUrl": "https://linkareer.com/activity/373165",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-08",
       "isAlwaysOpen": false,
       "tags": [
@@ -448,7 +369,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -483,7 +404,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://about.daangn.com?gh_jid=7562298003",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-10",
       "isAlwaysOpen": false,
       "tags": [
@@ -519,7 +440,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1963",
@@ -581,7 +502,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005886",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-12",
       "isAlwaysOpen": false,
       "tags": [
@@ -607,7 +528,7 @@
         "자산운용/펀드"
       ],
       "sourceUrl": "https://linkareer.com/activity/373500",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-13",
       "isAlwaysOpen": false,
       "tags": [
@@ -639,7 +560,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -666,7 +587,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -683,7 +604,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005888",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-17",
       "isAlwaysOpen": false,
       "tags": [
@@ -706,7 +627,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005632",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-01-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -753,7 +674,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -799,7 +720,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -840,7 +761,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T19:28+09:00",
+      "checkedAt": "2026-12-31T03:19+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -858,7 +779,7 @@
         "데이터분석"
       ],
       "sourceUrl": "https://linkareer.com/activity/372162",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-18",
       "isAlwaysOpen": false,
       "tags": [
@@ -880,7 +801,7 @@
         "데이터분석"
       ],
       "sourceUrl": "https://linkareer.com/activity/373281",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-23",
       "isAlwaysOpen": false,
       "tags": [
@@ -899,7 +820,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14581",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -922,7 +843,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/249579",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -952,7 +873,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/373475",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-24",
       "isAlwaysOpen": false,
       "tags": [
@@ -973,7 +894,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/373970",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-28",
       "isAlwaysOpen": false,
       "tags": [
@@ -993,7 +914,7 @@
       "source": "링커리어",
       "jobFields": [],
       "sourceUrl": "https://linkareer.com/activity/373877",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-28",
       "isAlwaysOpen": false,
       "tags": [
@@ -1014,7 +935,7 @@
         "AI/ML엔지니어"
       ],
       "sourceUrl": "https://linkareer.com/activity/374470",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -1036,7 +957,7 @@
         "IT기획/PM/PO"
       ],
       "sourceUrl": "https://linkareer.com/activity/374432",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-30",
       "isAlwaysOpen": false,
       "tags": [
@@ -1055,7 +976,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.lg.com/apply/detail?id=1002176",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": "2027-03-31",
       "isAlwaysOpen": false,
       "tags": [
@@ -1115,7 +1036,7 @@
       "category": "intern",
       "source": "토스 채용",
       "sourceUrl": "https://toss.im/career/job-detail?gh_jid=8099818003",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1133,7 +1054,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14593",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1152,7 +1073,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14595",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1172,7 +1093,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14558",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1192,7 +1113,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://careers.kakao.com/jobs/P-14559",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1212,7 +1133,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8257933",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1226,33 +1147,13 @@
       "isFeatured": true
     },
     {
-      "id": "gh-coupang-8475745",
-      "title": "[쿠팡] Data Protection & Governance (주니어)",
-      "organization": "쿠팡",
-      "category": "intern",
-      "source": "기업 채용사이트",
-      "sourceUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8475745",
-      "startDate": "2026-12-30",
-      "deadline": null,
-      "isAlwaysOpen": true,
-      "tags": [
-        "주니어",
-        "AI/데이터",
-        "대기업"
-      ],
-      "location": "서울",
-      "reward": "인턴/신입",
-      "summary": "쿠팡 | [쿠팡] Data Protection & Governance (주니어) | 주니어",
-      "isFeatured": true
-    },
-    {
       "id": "greeting-kakaopay-248047",
       "title": "[어시스턴트] BDA 광고 데이터 산출 업무 지원",
       "organization": "카카오페이",
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/248047",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1272,7 +1173,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/235177",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1297,7 +1198,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaopay.career.greetinghr.com/ko/o/214480",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
@@ -1321,7 +1222,7 @@
       "category": "intern",
       "source": "기업 채용사이트",
       "sourceUrl": "https://kakaomobility.career.greetinghr.com/ko/o/236791",
-      "startDate": "2026-12-30",
+      "startDate": "2026-12-31",
       "deadline": null,
       "isAlwaysOpen": true,
       "tags": [
