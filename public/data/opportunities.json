@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-30 14:32 KST",
-  "contestUpdatedAt": "2026-12-30 14:32 KST",
+  "contestUpdatedAt": "2026-12-30 19:28 KST",
   "totalCount": 53,
   "contestSourcesToReview": [
     "더팀스"
@@ -161,7 +161,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -257,43 +257,12 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
         "채용 혜택",
         "주요 기관 주최"
-      ]
-    },
-    {
-      "id": "linkareer-373954",
-      "title": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집",
-      "organization": "국립공주대학교 앵커사업단",
-      "category": "contest",
-      "source": "링커리어",
-      "sourceUrl": "https://linkareer.com/activity/373954",
-      "startDate": "2026-12-28",
-      "deadline": "2027-01-04",
-      "officialUrl": "https://forms.gle/Jy4CsFQ3Y6heQY8j6",
-      "applicationUrl": "https://forms.gle/Jy4CsFQ3Y6heQY8j6",
-      "eligibility": "대상 제한 없음",
-      "startAt": null,
-      "deadlineAt": null,
-      "tags": [
-        "AI",
-        "창업"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
-      "verification": "확인 필요",
-      "aliases": [
-        "hackable-1963",
-        "wevity-113103"
-      ],
-      "reward": "총상금 1천만원",
-      "firstSeen": "2026-12-28",
-      "contestHighlights": [
-        "총상금 1천만원"
       ]
     },
     {
@@ -348,7 +317,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -389,7 +358,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -479,7 +448,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -529,6 +498,37 @@
       "isFeatured": true,
       "aliases": [
         "linkareer-374364"
+      ]
+    },
+    {
+      "id": "linkareer-373954",
+      "title": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집",
+      "organization": "국립공주대학교 앵커사업단",
+      "category": "contest",
+      "source": "링커리어",
+      "sourceUrl": "https://linkareer.com/activity/373954",
+      "startDate": "2026-12-28",
+      "deadline": "2027-01-10",
+      "officialUrl": "https://forms.gle/Jy4CsFQ3Y6heQY8j6",
+      "applicationUrl": "https://forms.gle/Jy4CsFQ3Y6heQY8j6",
+      "eligibility": "대상 제한 없음",
+      "startAt": null,
+      "deadlineAt": null,
+      "tags": [
+        "AI",
+        "창업"
+      ],
+      "isAlwaysOpen": false,
+      "checkedAt": "2026-12-30T19:28+09:00",
+      "verification": "확인 필요",
+      "aliases": [
+        "hackable-1963",
+        "wevity-113103"
+      ],
+      "reward": "총상금 1천만원",
+      "firstSeen": "2026-12-28",
+      "contestHighlights": [
+        "총상금 1천만원"
       ]
     },
     {
@@ -639,7 +639,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -666,7 +666,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -753,7 +753,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -799,7 +799,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -840,7 +840,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-30T14:32+09:00",
+      "checkedAt": "2026-12-30T19:28+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
