@@ -1,13 +1,13 @@
 {
   "updatedAt": "2026-12-31 14:34 KST",
-  "contestUpdatedAt": "2026-12-31 14:34 KST",
-  "totalCount": 51,
+  "contestUpdatedAt": "2026-12-31 19:27 KST",
+  "totalCount": 50,
   "contestSourcesToReview": [
+    "고려대 정보대학",
     "더팀스"
   ],
   "sourceCounts": {
     "금융투자협회(KOFIA)": 6,
-    "해커블": 1,
     "기업 채용사이트": 17,
     "링커리어": 21,
     "Dev Event": 2,
@@ -34,39 +34,6 @@
       "reward": "신입/인턴 채용",
       "summary": "■ 지원자격 및 직무내용 1) 지원자격 - 신입/채용(사원급) - 전공제한 없음 - 금융관련 규정상 채용에 결격 사유가 없는 자 2) 직무내용 - 채권 중개 및 운용 3) 모집인원 : 0명 4) 고용형태 : 계약직 5) 근무지 : 서울(여의도 부국증권 본사) ■ 우대사항 - 국가보훈대상자는 관계 법령에 따라 우대 - 금융기관 경력 및 금융 관련 자격증 보유자 우대 ■ 전형 방법 서류전형-> ...",
       "isFeatured": true
-    },
-    {
-      "id": "hackable-1710",
-      "category": "contest",
-      "title": "CUBE 2027 AI 신약 설계 공모전",
-      "organization": "커넥츠 (Curieus)",
-      "source": "해커블",
-      "sourceUrl": "https://hackable.co.kr/project/ai-hackathon/1710-curieus-biosimulation-exercise-2027-cube-2027-2026",
-      "officialUrl": "https://tech.curieus.net/assets/files/cube2027/cube2027_guide.pdf?v=2",
-      "applicationUrl": "https://tech.curieus.net/cube2027",
-      "startDate": "2026-12-01",
-      "deadlineAt": "2026-12-31T18:00:00+09:00",
-      "eligibility": "챌린지 리그는 대학생 이상, 전공 제한 없이 개인 또는 3인 이내 팀으로 참여",
-      "reward": "모집요강 기준 총상금 1,000만 원 중 챌린지 리그 600만 원, 대상 300만 원. 영문 페이지와 금액이 달라 재확인 필요",
-      "rewardNeedsReview": true,
-      "timeline": [
-        "12.31 18:00 참가 신청 마감. 조기 마감 가능",
-        "1.13 18:00 결과물 제출 마감",
-        "1.22 심사 결과 발표"
-      ],
-      "startAt": null,
-      "deadline": "2026-12-31",
-      "tags": [
-        "AI"
-      ],
-      "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
-      "verification": "확인 필요",
-      "aliases": [],
-      "firstSeen": "2026-12-18",
-      "contestHighlights": [
-        "상금 재확인"
-      ]
     },
     {
       "id": "naver-30005818",
@@ -156,7 +123,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -216,7 +183,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -257,7 +224,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -347,7 +314,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -418,7 +385,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1963",
@@ -538,7 +505,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -565,7 +532,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -652,7 +619,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -698,7 +665,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -739,7 +706,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2026-12-31T14:34+09:00",
+      "checkedAt": "2026-12-31T19:27+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
