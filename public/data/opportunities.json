@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01 03:29 KST",
-  "contestUpdatedAt": "2027-01-01 03:29 KST",
+  "updatedAt": "2027-01-01 14:54 KST",
+  "contestUpdatedAt": "2027-01-01 14:54 KST",
   "totalCount": 50,
   "contestSourcesToReview": [
     "고려대 정보대학",
@@ -104,7 +104,7 @@
         "기획"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -164,7 +164,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -205,7 +205,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "원문 확인",
       "aliases": [],
       "firstSeen": "2026-12-18",
@@ -295,7 +295,7 @@
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "원문 확인",
       "firstSeen": null,
       "contestHighlights": [
@@ -366,7 +366,7 @@
         "창업"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1963",
@@ -492,7 +492,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "확인 필요",
       "aliases": [],
       "firstSeen": "2026-12-28",
@@ -519,7 +519,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "확인 필요",
       "aliases": [
         "hackable-1951"
@@ -600,15 +600,16 @@
       ],
       "startAt": null,
       "deadlineAt": null,
-      "applicationUrl": null,
+      "applicationUrl": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
       "tags": [
         "AI",
         "금융",
         "해커톤·SW 개발"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
-      "verification": "원문 확인",
+      "checkedAt": "2027-01-01T14:54+09:00",
+      "verification": "확인 필요",
+      "location": "온라인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
         "채용 혜택",
@@ -653,7 +654,7 @@
         "AI"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
@@ -694,7 +695,7 @@
         "금융"
       ],
       "isAlwaysOpen": false,
-      "checkedAt": "2027-01-01T03:29+09:00",
+      "checkedAt": "2027-01-01T14:54+09:00",
       "verification": "원문 확인",
       "firstSeen": "2026-12-18",
       "contestHighlights": [
